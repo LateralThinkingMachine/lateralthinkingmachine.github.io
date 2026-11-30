@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ffffff">
     <title>AtoposDB — Technischer Überblick</title>
-    <meta name="description" content="Erkunden Sie AtoposDBs vorgesehenes temporales Graphmodell, gemeinsames Agentengedächtnis, die Historie von Belegen, Graphrepräsentationen und Szenario-Workflows.">
+    <meta name="description" content="Prüfen Sie AtoposDBs vorgeschlagene Belegdatensätze, historische Ansichten, Nachweise zu Agenteneingaben und Entscheidungsabhängigkeiten. Entwicklungsziele und öffentliche Verfügbarkeit werden getrennt ausgewiesen.">
     <link rel="canonical" href="https://lateralthinkingmachines.ai/de/overview/">
     <link rel="alternate" hreflang="en" href="https://lateralthinkingmachines.ai/overview/">
     <link rel="alternate" hreflang="ja" href="https://lateralthinkingmachines.ai/ja/overview/">
@@ -20,16 +20,16 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Lateral Thinking Machines">
     <meta property="og:title" content="AtoposDB — Technischer Überblick">
-    <meta property="og:description" content="Erkunden Sie AtoposDBs vorgesehenes temporales Graphmodell, gemeinsames Agentengedächtnis, die Historie von Belegen, Graphrepräsentationen und Szenario-Workflows.">
+    <meta property="og:description" content="Prüfen Sie AtoposDBs vorgeschlagene Belegdatensätze, historische Ansichten, Nachweise zu Agenteneingaben und Entscheidungsabhängigkeiten. Entwicklungsziele und öffentliche Verfügbarkeit werden getrennt ausgewiesen.">
     <meta property="og:url" content="https://lateralthinkingmachines.ai/de/overview/">
     <meta property="og:image" content="https://lateralthinkingmachines.ai/assets/ltm-banner-6000x2000.png">
     <meta property="og:image:alt" content="Lateral Thinking Machines — Infrastruktur für Langzeitgedächtnis und Kontext von KI-Agenten">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="AtoposDB — Technischer Überblick">
-    <meta name="twitter:description" content="Erkunden Sie AtoposDBs vorgesehenes temporales Graphmodell, gemeinsames Agentengedächtnis, die Historie von Belegen, Graphrepräsentationen und Szenario-Workflows.">
+    <meta name="twitter:description" content="Prüfen Sie AtoposDBs vorgeschlagene Belegdatensätze, historische Ansichten, Nachweise zu Agenteneingaben und Entscheidungsabhängigkeiten. Entwicklungsziele und öffentliche Verfügbarkeit werden getrennt ausgewiesen.">
     <meta name="twitter:image" content="https://lateralthinkingmachines.ai/assets/ltm-banner-6000x2000.png">
     <link rel="icon" type="image/png" sizes="1254x1254" href="/favicon-layered-l.png">
-    <link rel="stylesheet" href="/styles.css?v=20261126-icons">
+    <link rel="stylesheet" href="/styles.css?v=20261130-evidence">
     <script src="/navigation.js" defer></script>
     
   </head>
@@ -51,6 +51,7 @@
             <a href="/de/#enny">Enny</a>
             <a href="/de/#why-memory">Warum AtoposDB</a>
             <a href="/de/overview/" aria-current="page">Technischer Überblick</a>
+            <a href="/research/ai-memory/" hreflang="en">KI-Gedächtnisstudie (Englisch)</a>
             <a class="menu-github" href="https://github.com/LateralThinkingMachine">GitHub</a>
             <a class="x-link" href="https://x.com/atoposdb" aria-label="Folgen Sie Lateral Thinking Machines auf X" title="Folgen Sie Lateral Thinking Machines auf X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>
           </nav>
@@ -97,6 +98,8 @@
       <nav class="overview-toc wrap" aria-label="In diesem Überblick">
         <h2>In diesem Überblick</h2>
         <ul>
+          <li><a href="#correction-contract">Eine Korrektur, vier verschiedene Fragen.</a></li>
+          <li><a href="#why-the-connections">Warum diese Verbindungen zusammenführen?</a></li>
           <li><a href="#continuity-title">Setzen Sie die Arbeit fort. Bewahren Sie den Kontext.</a></li>
           <li><a href="#collaboration-title">Gemeinsames Gedächtnis für KI-Agenten.</a></li>
           <li><a href="#reconstruction-title">Rekonstruieren Sie frühere Entscheidungen.</a></li>
@@ -114,6 +117,46 @@
           <p>Menschen und Agenten können Wissen aufbauen, es über Sitzungen und Anbieter hinweg mitnehmen, in einem Projekt teilen und nachvollziehen, wie spätere Belege frühere Schlussfolgerungen verändern.</p>
           <p>Wir entwickeln AtoposDB als Engine, als integrierbare Komponenten und als vollständigen Arbeitsbereich für die Zusammenarbeit.</p>
         </section>
+        <section class="overview-section" id="technical-example" aria-labelledby="correction-contract">
+          <p class="eyebrow">Illustratives Beispiel des Entwurfs</p>
+          <h2 id="correction-contract">Eine Korrektur, vier verschiedene Fragen.</h2>
+          <p>Das vorgeschlagene Datensatzformat macht die beabsichtigte Semantik nachvollziehbar. Die folgenden Daten dienen der Veranschaulichung; sie sind weder eine veröffentlichte API noch das Ergebnis einer ausgeführten Abfrage oder eines Produktbenchmarks.</p>
+          <p class="technical-note">Alle Uhrzeiten beziehen sich auf den 1. Dezember 2026 in Japan (UTC+09:00). Beide Quellversionen beschreiben dieselbe Bestellung und denselben Gültigkeitszeitraum. Donnerstag ist der 3. Dezember, der folgende Montag der 7. Dezember. Die Zeitgrenze bezieht sich darauf, wann das System eine Version erfasst hat, unabhängig vom Zeitraum, den diese Version beschreibt.</p>
+          <h3 id="sample-records-title">Vorgeschlagene Beispieldatensätze</h3>
+          <div class="table-scroll" role="region" aria-labelledby="sample-records-title" tabindex="0">
+            <table class="evidence-table">
+              <thead><tr><th scope="col">Datensatz</th><th scope="col">Erfasst / beobachtet</th><th scope="col">Beispielinhalt</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>message-7@1</code></th><td><time>09:00</time></td><td>Ursprünglich geschätzter Liefertermin: 3. Dezember. Diese Quellversion liegt der Empfehlung für Freitag zugrunde.</td></tr>
+                <tr><th scope="row"><code>context-3</code></th><td><time>09:00:30</time></td><td>Erfasste Anfrageinhalte an der unterstützten Schnittstelle zur Modelleingabe: source_version=message-7@1; delivery_date=2026-12-03. Der Nachweis bewahrt diese übergebenen Inhalte; er trifft keine Aussage darüber, was das Modell verstanden hat.</td></tr>
+                <tr><th scope="row"><code>reply-12</code></th><td><time>09:01</time></td><td>Empfehlung für Freitag; reply_to=message-7@1. Eine spätere Änderung lässt diesen Bezug unverändert.</td></tr>
+                <tr><th scope="row"><code>launch-17</code></th><td><time>09:01</time></td><td>Die vorgeschlagene Entscheidung zum Produktstart enthält evidence=message-7@1. Diese ausdrückliche Verknüpfung bildet die Grundlage, um betroffene Arbeit zu erkennen.</td></tr>
+                <tr><th scope="row"><code>message-7@2</code></th><td><time>09:05</time></td><td>Korrigierter geschätzter Liefertermin: 7. Dezember; supersedes=message-7@1. Die frühere Version bleibt im Rahmen der Aufbewahrungs- und Zugriffsregeln verfügbar.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 id="expected-answers-title">Erwartete Antworten nach dem vorgeschlagenen Entwurf</h3>
+          <div class="table-scroll" role="region" aria-labelledby="expected-answers-title" tabindex="0">
+            <table class="evidence-table answers-table">
+              <thead><tr><th scope="col">Fragestellung</th><th scope="col">Erwartete Antwort und ihre Aussagegrenze</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Was ist jetzt über diesen Zeitraum erfasst?</th><td>message-7@2: Die Lieferung wird am 7. Dezember erwartet. Das ist die aktuell erfasste Schätzung, kein Beleg dafür, dass die Lieferung tatsächlich erfolgt ist.</td></tr>
+                <tr><th scope="row">Was war vor 09:03 erfasst?</th><td>message-7@1: Die Lieferung wurde am 3. Dezember erwartet. Eine Abfrage mit der früheren Erfassungszeit als Grenze schließt die um 09:05 eingegangene Korrektur aus.</td></tr>
+                <tr><th scope="row">Welche Eingabe hat den antwortenden Agenten erreicht?</th><td>context-3 erfasst Version 1 und die Schätzung für den 3. Dezember an der angegebenen Schnittstelle zur Modelleingabe. Ein Datenbank-Snapshot allein kann diese Eingabe nicht belegen; ohne die Erfassung bleibt die Antwort unbekannt.</td></tr>
+                <tr><th scope="row">Welche aufgezeichnete Arbeit muss überprüft werden?</th><td>launch-17 hängt von Version 1 ab. Die geänderte Ausgangslage macht diese Entscheidung daher zu einem Kandidaten für die Überprüfung. Die ursprüngliche Antwort bleibt Version 1 zugeordnet; daraus folgen weder eine automatische Genehmigung noch eine externe Aktion.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="technical-note">Historische Ansichten setzen voraus, dass die relevanten Versionen erfasst und aufbewahrt wurden. Aktuelle Berechtigungen gelten weiterhin. Nachweise decken nur die beobachtete Integrationsschnittstelle ab; sie belegen weder korrekte Nutzung noch identisches Agentenwissen oder nicht aufgezeichnete Abhängigkeiten.</p>
+          <p><a class="text-link" href="/de/#correction-example">Das Korrekturbeispiel erkunden</a></p>
+        </section>
+        <section class="overview-section" aria-labelledby="why-the-connections">
+          <h2 id="why-the-connections">Warum diese Verbindungen zusammenführen?</h2>
+          <p>Teams können diesen Ablauf aus versioniertem Speicher, aufbewahrten Dateien, Informationsabruf, Nachrichten und Anwendungslogik zusammensetzen. Solche Ansätze können ausreichen, wenn Verlauf und Abhängigkeiten überschaubar und unkompliziert sind.</p>
+          <p>AtoposDB soll die Verbindungen zwischen Quellversionen, temporalen Ansichten, aufgezeichneten Entscheidungen, Abhängigkeiten und an Agenten übergebenem Kontext in einer zusammenhängenden Datenbank und Arbeitsumgebung erhalten. Dadurch soll weniger manuelle Rekonstruktion nötig sein, wenn sich Belege ändern oder ein anderer unterstützter Agent die Arbeit fortsetzt.</p>
+          <p class="technical-note">Das ist eine Entwurfsthese. Der öffentliche Vergleich bewertet dokumentierte Schnittstellen und belegt keine gemessene Überlegenheit von AtoposDB. Verbesserungen bei Kosten, Zuverlässigkeit und Arbeitsabläufen müssen durch funktionsfähige Demonstrationen mit klar definiertem Umfang und fundierte Vergleiche belegt werden.</p>
+          <p><a class="text-link" href="/research/ai-memory/" hreflang="en">Die KI-Gedächtnisstudie lesen (Englisch)</a></p>
+        </section>
         <section class="overview-section" aria-labelledby="continuity-title">
           <h2 id="continuity-title">Setzen Sie die Arbeit fort. Bewahren Sie den Kontext.</h2>
           <p>Verknüpfen Sie aufgezeichnetes Wissen mit der Arbeit, aus der es entstanden ist, damit Menschen und Agenten sie über Sitzungen, Kanäle und Anbieter hinweg fortsetzen können. Bewahren Sie die Belege, Entscheidungen und Korrekturen, die Erfahrung in wiederverwendbares Fachwissen verwandeln.</p>
@@ -122,11 +165,11 @@
         <section class="overview-section" aria-labelledby="collaboration-title">
           <h2 id="collaboration-title">Gemeinsames Gedächtnis für KI-Agenten.</h2>
           <p>Geben Sie Agenten Zugriff auf das Projektwissen, das sie benötigen. Teilen Sie Kontext, Entscheidungen und Belege, während individuelles Gedächtnis und Projektgedächtnis klar voneinander abgegrenzt bleiben.</p>
-          <p>Verknüpfen Sie Wissen, Entscheidungen und Belege, damit Agenten auf Grundlage eines gemeinsamen Verständnisses arbeiten können.</p>
+          <p>Geben Sie berechtigten Agenten Zugriff auf eine gemeinsame, versionierte Aufzeichnung der Projektbelege. Gemeinsamer Zugriff garantiert weder identische Interpretationen noch korrekte Anwendung.</p>
         </section>
         <section class="overview-section" aria-labelledby="reconstruction-title">
           <h2 id="reconstruction-title">Rekonstruieren Sie den Kontext früherer Entscheidungen.</h2>
-          <p>Vollziehen Sie anhand der Aufzeichnungen nach, welches Wissen, welche Entscheidungen und welche Belege früheren Arbeiten zugrunde lagen. Rekonstruieren Sie den damaligen Wissensstand und untersuchen Sie, wie spätere Belege die Schlussfolgerungen verändert haben.</p>
+          <p>Verfolgen Sie das aufgezeichnete Wissen, die Entscheidungen und die Belege hinter früheren Arbeiten. Rekonstruieren Sie, was das System damals erfasst hatte, und untersuchen Sie anschließend spätere Korrekturen zum selben Zeitraum.</p>
         </section>
         <section class="overview-section" aria-labelledby="awareness-title">
           <h2 id="awareness-title">Geben Sie Ihren KI-Agenten das Situationsverständnis, das sie brauchen.</h2>
@@ -169,7 +212,7 @@
           <h2 id="development-title">Was Sie heute erkunden können.</h2>
         </div>
         <div class="status-grid">
-          <div><h3>Öffentlich verfügbar</h3><p>Ein Produkt- und Techniküberblick, ein beispielhafter Arbeitsablauf und unsere Entwicklungsrichtungen.</p></div>
+          <div><h3>Öffentlich verfügbar</h3><p>Die KI-Gedächtnisstudie und ihre Quellen, ein technischer Überblick, ein illustratives Korrekturbeispiel und öffentlich beschriebene Entwicklungsrichtungen.</p></div>
           <div><h3>In Entwicklung</h3><p>Die Datenbank-Engine, Integrationskomponenten und der Arbeitsbereich für die Zusammenarbeit. Graph-Repräsentationslernen und Szenario-Workflows sind Entwicklungsrichtungen.</p></div>
         </div>
         <p class="status-note">Diese Website beschreibt das Produkt, das wir entwickeln. Öffentliche Engine-Downloads und ausführbare Beispiele werden hier verlinkt, sobald sie verfügbar sind.</p>
@@ -191,6 +234,7 @@
       <a class="footer-brand" href="#top" aria-label="Lateral Thinking Machines, nach oben"><img class="footer-logo" src="/assets/ltm-logo-monochrome.svg" width="155" height="58" alt=""></a>
       <p>© 2026 Lateral Thinking Machines</p>
       <a href="/de/overview/">Technischer Überblick</a>
+      <a href="/research/ai-memory/" hreflang="en">KI-Gedächtnisstudie (Englisch)</a>
       <div class="footer-social">
         <a href="https://github.com/LateralThinkingMachine">GitHub</a>
         <a class="x-link" href="https://x.com/atoposdb" aria-label="Folgen Sie Lateral Thinking Machines auf X" title="Folgen Sie Lateral Thinking Machines auf X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>

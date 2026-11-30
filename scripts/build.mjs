@@ -34,7 +34,7 @@ for (const locale of locales) {
       alternateLinks, languageLinks,
       homeCurrent: overview ? '' : 'aria-current="page"',
       overviewCurrent: overview ? 'aria-current="page"' : '',
-      pageScripts: overview ? '' : '<script src="/enny.js" defer></script>\n    <script src="/headline.js" defer></script>',
+      pageScripts: overview ? '' : '<script src="/enny.js" defer></script>',
     };
     const values = { ...copy, lang: locale.tag, canonical: origin + route(locale, page), ogLocale: locale.og, homeUrl: locale.path, overviewUrl: locale.path + 'overview/' };
     if (overview) Object.assign(values, { pageTitle: copy.overviewPageTitle, metaDescription: copy.overviewMeta, ogTitle: copy.overviewPageTitle, ogDescription: copy.overviewMeta, twitterDescription: copy.overviewMeta });
@@ -49,6 +49,6 @@ for (const locale of locales) {
     await writeFile(path.join(directory, 'index.html'), render(layout));
   }
 }
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${pages.flatMap(page => locales.map(l => `  <url>\n    <loc>${origin}${route(l, page)}</loc>\n${alternateEntries(page).map(a => `    <xhtml:link rel="alternate" hreflang="${a.tag}" href="${a.url}"/>`).join('\n')}\n  </url>`)).join('\n')}\n</urlset>\n`;
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${pages.flatMap(page => locales.map(l => `  <url>\n    <loc>${origin}${route(l, page)}</loc>\n${alternateEntries(page).map(a => `    <xhtml:link rel="alternate" hreflang="${a.tag}" href="${a.url}"/>`).join('\n')}\n  </url>`)).join('\n')}\n  <url>\n    <loc>${origin}/research/ai-memory/</loc>\n  </url>\n</urlset>\n`;
 await writeFile(path.join(root, 'sitemap.xml'), sitemap);
 console.log(`Generated ${locales.length * pages.length} static pages and sitemap.xml.`);

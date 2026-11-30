@@ -28,28 +28,35 @@
         <div class="hero-copy">
           <div class="hero-kicker">
             <p class="eyebrow">{{heroEyebrow}}</p>
+            <span class="development-badge">{{statusBuildingTitle}}</span>
           </div>
-          <h1 id="hero-title" class="rotating-headline" data-headline>
-            <span class="visually-hidden">{{accessibleHeroTitle}}</span>
-            <span class="headline-message" data-active aria-hidden="true">{{headline1}}</span>
-            <span class="headline-message" aria-hidden="true">{{headline2}}</span>
-            <span class="headline-message" aria-hidden="true">{{headline3}}</span>
-            <span class="headline-message" aria-hidden="true">{{headline4}}</span>
-            <span class="headline-message" aria-hidden="true">{{headline5}}</span>
-            <span class="headline-message" aria-hidden="true">{{headline6}}</span>
-            <span class="headline-message" aria-hidden="true">{{headline7}}</span>
-            <span class="headline-message" aria-hidden="true">{{headline8}}</span>
-            <span class="headline-message" aria-hidden="true">{{headline9}}</span>
-            <span class="headline-message" aria-hidden="true">{{headline10}}</span>
-            <span class="headline-message" aria-hidden="true">{{headline11}}</span>
-            <span class="headline-message" aria-hidden="true">{{headline12}}</span>
-            <span class="headline-message" aria-hidden="true">{{headline13}}</span>
-          </h1>
+          <h1 id="hero-title">{{heroTitle}}</h1>
           <p class="hero-description">{{heroDescription}}</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="{{overviewUrl}}">{{readOverview}}</a>
-            <a class="text-link" href="https://github.com/LateralThinkingMachine/atoposdb">{{followDevelopment}}</a>
+            <a class="button button-primary" href="#correction-example">{{exploreCorrection}}</a>
+            <a class="text-link" href="/research/ai-memory/" hreflang="en">{{readResearch}}</a>
           </div>
+        </div>
+      </section>
+
+      <section class="example wrap section-rule" id="correction-example" aria-labelledby="example-title">
+        <div class="section-heading">
+          <p class="eyebrow">{{exampleEyebrow}}</p>
+          <h2 id="example-title">{{exampleTitle}}</h2>
+          <p class="section-intro">{{exampleIntro}}</p>
+        </div>
+        <ol class="workflow">
+          <li><h3>{{exampleStep1Title}}</h3><p>{{exampleStep1Copy}}</p></li>
+          <li><h3>{{exampleStep2Title}}</h3><p>{{exampleStep2Copy}}</p></li>
+          <li><h3>{{exampleStep3Title}}</h3><p>{{exampleStep3Copy}}</p></li>
+          <li><h3>{{exampleStep4Title}}</h3><p>{{exampleStep4Copy}}</p></li>
+          <li><h3>{{exampleStep5Title}}</h3><p>{{exampleStep5Copy}}</p></li>
+        </ol>
+        <p class="example-note">{{exampleBoundary}}</p>
+        <div class="example-links">
+          <a class="text-link" href="{{overviewUrl}}#correction-contract">{{inspectExample}}</a>
+          <a class="text-link" href="https://x.com/AtoposDB/status/2127223897406022002" hreflang="en">{{readPost1}}</a>
+          <a class="text-link" href="https://x.com/AtoposDB/status/2127224560177287408" hreflang="en">{{readPost2}}</a>
         </div>
       </section>
 
@@ -75,19 +82,6 @@
         </div>
       </section>
 
-      <section class="example wrap section-rule" id="example" aria-labelledby="example-title">
-        <div class="section-heading">
-          <p class="eyebrow">{{exampleEyebrow}}</p>
-          <h2 id="example-title">{{exampleTitle}}</h2>
-          <p class="section-intro">{{exampleIntro}}</p>
-        </div>
-        <ol class="workflow">
-          <li><h3>{{exampleStep1Title}}</h3><p>{{exampleStep1Copy}}</p></li>
-          <li><h3>{{exampleStep2Title}}</h3><p>{{exampleStep2Copy}}</p></li>
-          <li><h3>{{exampleStep3Title}}</h3><p>{{exampleStep3Copy}}</p></li>
-          <li><h3>{{exampleStep4Title}}</h3><p>{{exampleStep4Copy}}</p></li>
-        </ol>
-      </section>
 
       <section class="capabilities wrap section-rule" id="why-memory" aria-labelledby="why-title">
         <div class="section-heading">
@@ -135,6 +129,15 @@
         </div>
       </section>
 
+      <section class="research wrap section-rule" id="research" aria-labelledby="research-title">
+        <div class="section-heading">
+          <p class="eyebrow">{{researchNav}}</p>
+          <h2 id="research-title">{{researchTitle}}</h2>
+          <p class="section-intro">{{researchCopy}}</p>
+          <a class="button button-secondary" href="/research/ai-memory/" hreflang="en">{{readResearch}}</a>
+        </div>
+      </section>
+
       <section class="development wrap section-rule" id="development-status" aria-labelledby="development-title">
         <div class="section-heading">
           <p class="eyebrow">{{statusEyebrow}}</p>
@@ -152,6 +155,7 @@
         <div><h2 id="follow-title">{{followTitle}}</h2><p>{{overviewClosing}}</p></div>
         <div class="follow-actions">
           <a class="button button-primary" href="{{overviewUrl}}">{{readOverview}}</a>
+          <a class="text-link" href="/research/ai-memory/" hreflang="en">{{readResearch}}</a>
           <a class="text-link" href="https://github.com/LateralThinkingMachine/atoposdb">{{followDevelopment}}</a>
           <a class="text-link" href="https://github.com/LateralThinkingMachine/atoposdb/issues">{{questionsLink}}</a>
         </div>

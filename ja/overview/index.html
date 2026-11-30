@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ffffff">
     <title>AtoposDB — 技術概要</title>
-    <meta name="description" content="AtoposDBで計画しているテンポラルグラフモデル、エージェント間の共有記憶、根拠の履歴、グラフ表現、シナリオを扱うワークフローをご紹介します。">
+    <meta name="description" content="AtoposDBで計画している根拠の記録、履歴参照、エージェント入力の受け渡し記録、判断の依存関係を説明します。設計方針と公開状況を区別して示します。">
     <link rel="canonical" href="https://lateralthinkingmachines.ai/ja/overview/">
     <link rel="alternate" hreflang="en" href="https://lateralthinkingmachines.ai/overview/">
     <link rel="alternate" hreflang="ja" href="https://lateralthinkingmachines.ai/ja/overview/">
@@ -20,16 +20,16 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Lateral Thinking Machines">
     <meta property="og:title" content="AtoposDB — 技術概要">
-    <meta property="og:description" content="AtoposDBで計画しているテンポラルグラフモデル、エージェント間の共有記憶、根拠の履歴、グラフ表現、シナリオを扱うワークフローをご紹介します。">
+    <meta property="og:description" content="AtoposDBで計画している根拠の記録、履歴参照、エージェント入力の受け渡し記録、判断の依存関係を説明します。設計方針と公開状況を区別して示します。">
     <meta property="og:url" content="https://lateralthinkingmachines.ai/ja/overview/">
     <meta property="og:image" content="https://lateralthinkingmachines.ai/assets/ltm-banner-6000x2000.png">
     <meta property="og:image:alt" content="Lateral Thinking Machines — AIエージェントのための長期記憶とコンテキストの基盤">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="AtoposDB — 技術概要">
-    <meta name="twitter:description" content="AtoposDBで計画しているテンポラルグラフモデル、エージェント間の共有記憶、根拠の履歴、グラフ表現、シナリオを扱うワークフローをご紹介します。">
+    <meta name="twitter:description" content="AtoposDBで計画している根拠の記録、履歴参照、エージェント入力の受け渡し記録、判断の依存関係を説明します。設計方針と公開状況を区別して示します。">
     <meta name="twitter:image" content="https://lateralthinkingmachines.ai/assets/ltm-banner-6000x2000.png">
     <link rel="icon" type="image/png" sizes="1254x1254" href="/favicon-layered-l.png">
-    <link rel="stylesheet" href="/styles.css?v=20261126-icons">
+    <link rel="stylesheet" href="/styles.css?v=20261130-evidence">
     <script src="/navigation.js" defer></script>
     
   </head>
@@ -51,6 +51,7 @@
             <a href="/ja/#enny">Enny</a>
             <a href="/ja/#why-memory">AtoposDBの意義</a>
             <a href="/ja/overview/" aria-current="page">技術概要</a>
+            <a href="/research/ai-memory/" hreflang="en">AI Memory比較調査（英語）</a>
             <a class="menu-github" href="https://github.com/LateralThinkingMachine">GitHub</a>
             <a class="x-link" href="https://x.com/atoposdb" aria-label="XでLateral Thinking Machinesをフォロー" title="XでLateral Thinking Machinesをフォロー"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>
           </nav>
@@ -97,6 +98,8 @@
       <nav class="overview-toc wrap" aria-label="この概要の内容">
         <h2>この概要の内容</h2>
         <ul>
+          <li><a href="#correction-contract">一つの訂正から、四つの異なる問いへ。</a></li>
+          <li><a href="#why-the-connections">これらのつながりを一緒に保つ理由。</a></li>
           <li><a href="#continuity-title">仕事を続ける。文脈を引き継ぐ。</a></li>
           <li><a href="#collaboration-title">AIエージェント間で共有する記憶。</a></li>
           <li><a href="#reconstruction-title">過去の判断を再構成する。</a></li>
@@ -114,6 +117,46 @@
           <p>人とエージェントが知識を蓄積し、セッションやプロバイダーを越えて引き継ぎ、プロジェクトで共有する。そして、新たな根拠が過去の結論をどう変えるかを確認できます。</p>
           <p>AtoposDBは、エンジン、統合可能なコンポーネント、そして一体型の共同作業スペースとして開発を進めています。</p>
         </section>
+        <section class="overview-section" id="technical-example" aria-labelledby="correction-contract">
+          <p class="eyebrow">設計を説明する例</p>
+          <h2 id="correction-contract">一つの訂正から、四つの異なる問いへ。</h2>
+          <p>以下の記録形式案は、設計上の意味を確認するためのものです。説明用のサンプルデータであり、公開済みAPI、実行済みクエリの結果、製品ベンチマークではありません。</p>
+          <p class="technical-note">時刻はすべて2026年12月1日の日本時間（UTC+09:00）です。二つの原文の版は、同じ注文と同じ適用期間について述べています。木曜日は12月3日、翌週の月曜日は12月7日です。過去を見るための記録時点は、その版が説明する期間とは別に扱います。</p>
+          <h3 id="sample-records-title">記録形式案の例</h3>
+          <div class="table-scroll" role="region" aria-labelledby="sample-records-title" tabindex="0">
+            <table class="evidence-table">
+              <thead><tr><th scope="col">記録</th><th scope="col">記録・観測時刻</th><th scope="col">内容の例</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>message-7@1</code></th><td><time>09:00</time></td><td>当初の到着予定は12月3日です。金曜日の提案はこの原文の版を根拠とします。</td></tr>
+                <tr><th scope="row"><code>context-3</code></th><td><time>09:00:30</time></td><td>対応するモデル入力境界で取得したリクエスト内容：source_version=message-7@1、delivery_date=2026-12-03。この記録は渡した内容を保持するもので、モデルが理解したことを示すものではありません。</td></tr>
+                <tr><th scope="row"><code>reply-12</code></th><td><time>09:01</time></td><td>金曜日の提案。reply_to=message-7@1。後の編集によって、この返信先は変更されません。</td></tr>
+                <tr><th scope="row"><code>launch-17</code></th><td><time>09:01</time></td><td>発売判断案の根拠をevidence=message-7@1として記録します。この明示的な関連付けを基に、影響を受ける作業を特定します。</td></tr>
+                <tr><th scope="row"><code>message-7@2</code></th><td><time>09:05</time></td><td>訂正後の到着予定は12月7日です。supersedes=message-7@1。以前の版は保持とアクセスの規則の範囲内で参照できます。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 id="expected-answers-title">この設計で想定する回答</h3>
+          <div class="table-scroll" role="region" aria-labelledby="expected-answers-title" tabindex="0">
+            <table class="evidence-table answers-table">
+              <thead><tr><th scope="col">問い</th><th scope="col">想定する回答とその範囲</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">その期間について、現在は何が記録されているか？</th><td>message-7@2：到着予定は12月7日です。現在記録されている予定を示しており、実際の到着を証明するものではありません。</td></tr>
+                <tr><th scope="row">09:03より前には何が記録されていたか？</th><td>message-7@1：到着予定は12月3日でした。記録時点を09:03より前に限定すると、09:05に入った訂正は含まれません。</td></tr>
+                <tr><th scope="row">回答するエージェントには、どの入力が届いたか？</th><td>context-3は、指定したモデル入力境界で第1版と12月3日の予定を取得した記録です。データベースのスナップショットだけでは、その入力を確定できません。取得記録がなければ不明です。</td></tr>
+                <tr><th scope="row">記録済みのどの作業を見直す必要があるか？</th><td>launch-17は第1版に依存しているため、前提の変更により見直し候補になります。元の返信は第1版に結び付いたままです。自動の承認や外部での実行は行いません。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="technical-note">履歴を参照するには、対象の版が取得され、保持されている必要があります。現在の権限も適用されます。受け渡し記録が示せるのは観測した連携境界までです。正しい利用、エージェント全員の同一知識、未記録の依存関係を証明するものではありません。</p>
+          <p><a class="text-link" href="/ja/#correction-example">訂正の例を見る</a></p>
+        </section>
+        <section class="overview-section" aria-labelledby="why-the-connections">
+          <h2 id="why-the-connections">これらのつながりを一緒に保つ理由。</h2>
+          <p>版管理されたストレージ、保存ファイル、検索、メッセージング、アプリケーションのロジックを組み合わせても、この流れは構築できます。履歴や依存関係が少なく単純な場合には、それで十分なこともあります。</p>
+          <p>AtoposDBは、原文の版、時間軸に沿った参照、記録した判断、依存関係、エージェントへ渡した文脈を、一貫したデータベースとワークスペースでつなぐことを目指しています。根拠が変わったときや、別の対応エージェントが引き継ぐときに、文脈を手作業で組み直す負担を減らすための設計です。</p>
+          <p class="technical-note">これは設計上の仮説です。公開比較は文書化されたインターフェースを評価しており、AtoposDBの優位性を測定したものではありません。コスト、信頼性、作業の改善は、範囲を明確にした動作実証と適切な比較によって確かめる必要があります。</p>
+          <p><a class="text-link" href="/research/ai-memory/" hreflang="en">AI Memoryの比較調査を読む（英語）</a></p>
+        </section>
         <section class="overview-section" aria-labelledby="continuity-title">
           <h2 id="continuity-title">仕事を続ける。文脈を引き継ぐ。</h2>
           <p>記録した知識を、それが生まれた仕事につなぎ、人とエージェントがセッション、チャネル、プロバイダーを越えて引き継げるようにします。経験を再利用できる専門知識へと変える根拠、判断、修正を保存します。</p>
@@ -122,11 +165,11 @@
         <section class="overview-section" aria-labelledby="collaboration-title">
           <h2 id="collaboration-title">AIエージェント間で共有する記憶。</h2>
           <p>エージェントが必要なプロジェクトの知識にアクセスできるように。個別の記憶とプロジェクトの記憶を区別しながら、文脈、判断、根拠を共有します。</p>
-          <p>知識、判断、根拠をつなぎ、エージェントが共通の理解に基づいて仕事を進められるようにします。</p>
+          <p>権限のあるエージェントが、版管理された共通のプロジェクト根拠にアクセスできるようにします。同じ記録へのアクセスが、同じ解釈や正しい適用を保証するわけではありません。</p>
         </section>
         <section class="overview-section" aria-labelledby="reconstruction-title">
           <h2 id="reconstruction-title">過去の判断に至る文脈を再構成する。</h2>
-          <p>以前の仕事を支えた知識、判断、根拠の記録をたどり、当時何がわかっていたかを再構成します。そして、その後に得られた根拠が結論をどう変えたかを確認できます。</p>
+          <p>以前の作業に関する、記録済みの知識、判断、根拠をたどります。その時点でシステムが何を記録していたかを再構成し、同じ期間に関する後の訂正を確認します。</p>
         </section>
         <section class="overview-section" aria-labelledby="awareness-title">
           <h2 id="awareness-title">AIエージェントに、必要な状況認識を。</h2>
@@ -169,7 +212,7 @@
           <h2 id="development-title">今、ご覧いただけるもの。</h2>
         </div>
         <div class="status-grid">
-          <div><h3>現在公開中</h3><p>製品と技術の概要、ワークフローの例、そして開発の方向性。</p></div>
+          <div><h3>現在公開中</h3><p>AI Memoryの比較調査と出典、技術概要、訂正の設計例、公開している開発方針。</p></div>
           <div><h3>開発中</h3><p>データベースエンジン、統合用コンポーネント、共同作業スペースを開発しています。グラフ表現学習とシナリオを扱うワークフローは、今後の開発の方向性です。</p></div>
         </div>
         <p class="status-note">このサイトは、私たちが開発中の製品について紹介しています。エンジンのダウンロードや実行可能なサンプルは、公開できる段階になり次第、ここからご案内します。</p>
@@ -191,6 +234,7 @@
       <a class="footer-brand" href="#top" aria-label="Lateral Thinking Machines、ページの先頭へ"><img class="footer-logo" src="/assets/ltm-logo-monochrome.svg" width="155" height="58" alt=""></a>
       <p>© 2026 Lateral Thinking Machines</p>
       <a href="/ja/overview/">技術概要</a>
+      <a href="/research/ai-memory/" hreflang="en">AI Memory比較調査（英語）</a>
       <div class="footer-social">
         <a href="https://github.com/LateralThinkingMachine">GitHub</a>
         <a class="x-link" href="https://x.com/atoposdb" aria-label="XでLateral Thinking Machinesをフォロー" title="XでLateral Thinking Machinesをフォロー"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>

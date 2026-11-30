@@ -1,14 +1,16 @@
 # Lateral Thinking Machines
 
-The public landing page for Lateral Thinking Machines, AtoposDB, and Enny. A small static website hosted on GitHub Pages, with no runtime dependencies, external fonts, analytics, or third-party scripts. A dependency-free Node script generates the sixteen pages across eight languages before publication. Small client-side scripts provide the expandable header, Enny's optional cursor response, and the rotating headline.
+The public landing page for Lateral Thinking Machines, AtoposDB, and Enny. A small static website hosted on GitHub Pages, with no runtime dependencies, external fonts, analytics, or third-party scripts. A dependency-free Node script generates the sixteen homepage and overview pages across eight languages before publication. The separately maintained English research page lives at `/research/ai-memory/`. Small client-side scripts provide the expandable header and Enny's optional cursor response.
 
-The homepage gives AtoposDB a permanent product definition: a native temporal graph database for AI memory engineering. The reading order is the centered hero, AtoposDB and Enny product overview, an explicitly illustrative four-step release workflow, a six-card capability grid, development status, and concrete next steps. Lateral Thinking Machines is the organization; AtoposDB is the database; Enny is the planned memory companion and mascot.
+The homepage gives AtoposDB a stable promise: “When evidence changes, see which decisions need review.” Its product definition and in-development badge remain visible beside that promise. The reading order is the centered hero, an explicitly illustrative five-step correction walkthrough, the AtoposDB and Enny product overview, a six-card capability grid, the research entry point, development status, and concrete next steps. Lateral Thinking Machines is the organization; AtoposDB is the native temporal graph database and workspace being developed; Enny is the planned memory companion and mascot.
 
 The capability grid follows the user’s Relate cookbook reference: three columns on wide screens, two at 1000px and below, one at 600px and below. Cards use monochrome vector icons, adjoining thin borders, left-aligned copy, equal heights within each row, and flexible heights for translations. Each whole card is a native link with an accessible heading label and leads to a real section in that language’s technical overview. The product pair retains its borderless, centered treatment.
 
-The technical overview lives at `/overview/` and at `/<locale>/overview/` for the other seven languages. It explains the intended data model and database/model responsibility boundary, then preserves the full approved continuity, shared-memory, reconstruction, situational-awareness, graph-representation, and scenario copy. Long-form paragraphs are left-aligned. A native disclosure makes all thirteen banner messages available as ordinary readable text. Every page includes a factual public-vs-in-development section; illustrative workflows, graph learning and scenario capabilities must not be presented as released features or a runnable demo.
+The technical overview lives at `/overview/` and at `/<locale>/overview/` for the other seven languages. Its `#technical-example` section presents proposed records and four separate expected answers: the current record, the earlier recorded-time view, captured input at the model boundary, and recorded dependent work requiring review. It states capture, retention, current-permission, and integration limits beside the example. These are proposed semantics and illustrative data, not a released API, executed queries, or benchmark results.
 
-The primary action opens the translated technical overview. Follow-development, roadmap and question links target the public documentation repository at `https://github.com/LateralThinkingMachine/atoposdb`. This is a documentation entry point, not an engine download. The organization profile links to the same six overview sections so both public destinations use consistent positioning.
+The overview explains how competent systems can assemble the workflow and identifies AtoposDB's intended reduction in manual reconstruction without claiming measured superiority. It retains the six supporting topics and a native disclosure with thirteen guiding ideas. Long-form paragraphs are left-aligned. Every page includes a public-availability and development section; illustrative workflows, graph learning, and scenario capabilities must not be presented as released features or a runnable demo. Historical records do not establish what an agent understood, and access to shared evidence does not guarantee identical interpretations.
+
+The primary action opens the translated homepage's `#correction-example`, where an estimate changes from Thursday to the following Monday after a Friday recommendation. The original reply remains attached to its source revision; the recorded recommendation becomes a review candidate; a supported subsequent session can receive the correction subject to current permissions. The secondary action opens the English AI Memory research. Links beside the example lead to the technical records and the two public X walkthroughs, with English destinations identified in other locales. Technical-overview, development, roadmap, and question links remain available. The public repository at `https://github.com/LateralThinkingMachine/atoposdb` is a documentation entry point, not an engine download.
 
 ## Development
 
@@ -54,13 +56,13 @@ The eight complete translations are published at these stable URLs:
 | German | `/de/` |
 | Brazilian Portuguese | `/pt-br/` |
 
-The language grid identifies each language by its own name and a secondary English name or regional variant. Switching languages preserves the current page family (homepage or technical overview) and uses ordinary links; there is no IP detection, automatic redirect, third-party translation widget, or stored preference. Every page includes translated visible copy, accessible labels, search/social metadata, its own canonical URL, and reciprocal `hreflang` links. `scripts/build.mjs` validates translation-key parity and regenerates all sixteen pages and their multilingual sitemap. Shared assets use root-relative URLs; in-page navigation stays in the selected language. The existing English `404.html` is the common GitHub Pages fallback.
+The language grid identifies each language by its own name and a secondary English name or regional variant. Switching languages preserves the current page family (homepage or technical overview) and uses ordinary links; there is no IP detection, automatic redirect, third-party translation widget, or stored preference. Each translated page includes visible copy, accessible labels, search/social metadata, its own canonical URL, and reciprocal `hreflang` links. `scripts/build.mjs` validates translation-key parity and regenerates all sixteen localized pages and the sitemap. The sitemap also includes the English research URL without suggesting that translated research pages exist. Shared assets use root-relative URLs; in-page navigation stays in the selected language. The existing English `404.html` is the common GitHub Pages fallback.
 
 After copy changes, run the generator and focused checks, then inspect the header and the longest headlines on desktop and mobile. Publish the generated pages with their source files in the same commit.
 
-## Rotating headline
+## Primary message and supporting ideas
 
-[`headline.js`](headline.js) cycles through thirteen translated hero messages, in this order:
+The hero is a plain, stable heading. It is identical for visual and assistive reading and needs no script. Its metadata carries the same meaning. The six capability cards support the primary promise, while these thirteen translated guiding ideas remain available in the technical overview's native disclosure:
 
 1. Bring your own AI. Keep your knowledge.
 2. Help agents communicate with other agents.
@@ -76,9 +78,7 @@ After copy changes, run the generator and focused checks, then inspect the heade
 12. Help your agents understand what’s happening—and what changed.
 13. Help your agents explore “what if?”
 
-Each has a six-second reading interval, fading out and then in over 240 ms each so letters never overlap. All messages occupy the same CSS grid cell so the tallest phrase reserves space at every screen size. The heading has one concise stable accessible product definition; changes are not announced repeatedly to screen readers. All thirteen messages are also available in the technical overview’s native disclosure, with no JavaScript required.
-
-There is no visible playback control. Rotation pauses while a mouse or pen hovers over the headline or keyboard focus is within the hero copy. Offscreen and hidden-page states also suspend the timer; returning starts a fresh six-second reading interval. Reduced-motion preferences keep the first headline static. Without JavaScript, the first headline remains visible. Check all messages at desktop and mobile widths and verify automatic pause/resume before publishing.
+There is no headline rotation or `headline.js` dependency. Check the stable heading, status badge, primary correction link, research link, and the longest translations on desktop and mobile before publishing. Technical tables are keyboard-focusable scroll regions on narrow screens, preserving their content and row/column relationships.
 
 ## Enny mascot
 

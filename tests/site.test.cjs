@@ -59,7 +59,7 @@ test("all eight locales have complete, nonempty translations rather than English
   assert.match(copy(locales[3]).heroDescription, /\p{Script=Hangul}/u);
 });
 
-test("sixteen routes render translated copy with stable headings and complete banner access", () => {
+test("sixteen routes render translated copy with a stable primary promise and supporting ideas", () => {
   for (const locale of routes) {
     const html = page(locale);
     const translation = copy(locale);
@@ -81,14 +81,10 @@ test("sixteen routes render translated copy with stable headings and complete ba
       assert.ok(library, "all messages remain available as ordinary readable text");
       assert.deepEqual(elements(library.body, "li").map(el => text(el.body)), messages);
     } else {
-      const spans = elements(headings[0].body, "span");
-      const visual = spans.filter(span => hasClass(span.attrs, "headline-message"));
-      assert.deepEqual(visual.map(span => text(span.body)), messages, `${locale.tag}: rotation content`);
-      assert.deepEqual(visual.map(span => Object.hasOwn(span.attrs, "data-active")), messages.map((_, i) => i === 0));
-      assert.ok(visual.every(span => span.attrs["aria-hidden"] === "true"));
-      const accessible = spans.filter(span => hasClass(span.attrs, "visually-hidden"));
-      assert.equal(accessible.length, 1);
-      assert.equal(text(accessible[0].body), translation.accessibleHeroTitle);
+      assert.equal(text(headings[0].body), translation.heroTitle);
+      assert.doesNotMatch(html, /data-headline|headline\.js/, "the primary promise does not rotate");
+      const status = elements(html, "span").find(span => hasClass(span.attrs, "development-badge"));
+      assert.equal(status && text(status.body), translation.statusBuildingTitle);
       assert.ok(!Object.hasOwn(headings[0].attrs, "aria-live"));
     }
   }
@@ -101,11 +97,13 @@ test("homepage offers six useful topic links and the intended reading order", ()
     const cards = elements(html, "a").filter(link => hasClass(link.attrs, "capability-card"));
     assert.equal(cards.length, 6);
     assert.deepEqual(cards.map(card => card.attrs.href), topics.map(id => locale.route + "overview/#" + id));
-    const orderedIds = ["hero-title", "work", "example", "why-memory", "development-status", "follow-title"];
+    const orderedIds = ["hero-title", "correction-example", "work", "why-memory", "research", "development-status", "follow-title"];
     const positions = orderedIds.map(id => html.indexOf(`id="${id}"`));
     assert.ok(positions.every((pos, index) => pos >= 0 && (!index || pos > positions[index - 1])));
     const primary = elements(html, "a").find(link => hasClass(link.attrs, "button-primary"));
-    assert.equal(primary.attrs.href, locale.route + "overview/");
+    assert.equal(primary.attrs.href, "#correction-example");
+    const workflow = elements(html, "ol").find(el => hasClass(el.attrs, "workflow"));
+    assert.equal(elements(workflow.body, "li").length, 5, "the correction includes the next supported session");
     assert.ok(decode(html).includes(copy(locale).exampleIntro), "illustrative status must be visible");
     assert.ok(decode(html).includes(copy(locale).statusNote), "public availability must be explicit");
   }
@@ -129,16 +127,22 @@ test("each language has self-canonical metadata and a complete reciprocal altern
   }
 });
 
-test("the sitemap lists precisely sixteen canonical pages and reciprocal language alternatives", () => {
+test("the sitemap lists translated routes and the English research page without false alternates", () => {
   const sitemap = read("sitemap.xml");
   const entries = elements(sitemap, "url");
-  assert.equal(entries.length, routes.length);
-  assert.deepEqual(entries.map(entry => text(elements(entry.body, "loc")[0].body)).sort(), routes.map(locale => origin + locale.route).sort());
+  const researchUrl = origin + "/research/ai-memory/";
+  assert.equal(entries.length, routes.length + 1);
+  assert.deepEqual(entries.map(entry => text(elements(entry.body, "loc")[0].body)).sort(), [...routes.map(locale => origin + locale.route), researchUrl].sort());
   for (const entry of entries) {
     const links = tags(entry.body, "xhtml:link");
+    const url = text(elements(entry.body, "loc")[0].body);
+    if (url === researchUrl) {
+      assert.equal(links.length, 0, "research has no translated counterparts");
+      continue;
+    }
     assert.equal(links.length, 9);
     assert.ok(links.every(link => link.rel === "alternate"));
-    const overview = text(elements(entry.body, "loc")[0].body).endsWith("/overview/");
+    const overview = url.endsWith("/overview/");
     assert.deepEqual(Object.fromEntries(links.map(link => [link.hreflang, link.href])), expectedAlternates(overview));
   }
   assert.match(read("robots.txt"), /Sitemap: https:\/\/lateralthinkingmachines\.ai\/sitemap\.xml/);
@@ -204,7 +208,7 @@ test("nested routes have resolvable local assets, anchors, and accessibility ref
         }
       }
     }
-    for (const asset of ["/styles.css", "/navigation.js", ...(!locale.overview ? ["/enny.js", "/headline.js", "/assets/enny.png"] : [])]) {
+    for (const asset of ["/styles.css", "/navigation.js", ...(!locale.overview ? ["/enny.js", "/assets/enny.png"] : [])]) {
       assert.ok(allTags.some(tag => [tag.href, tag.src].filter(Boolean).some(value => new URL(value, origin).pathname === asset)), `${locale.tag}: missing shared asset ${asset}`);
     }
   }

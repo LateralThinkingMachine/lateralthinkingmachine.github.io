@@ -8,6 +8,8 @@
       <nav class="overview-toc wrap" aria-label="{{overviewContents}}">
         <h2>{{overviewContents}}</h2>
         <ul>
+          <li><a href="#correction-contract">{{technicalTitle}}</a></li>
+          <li><a href="#why-the-connections">{{whyConnectionsTitle}}</a></li>
           <li><a href="#continuity-title">{{cardContinuityTitle}}</a></li>
           <li><a href="#collaboration-title">{{cardSharedTitle}}</a></li>
           <li><a href="#reconstruction-title">{{cardHistoryTitle}}</a></li>
@@ -24,6 +26,46 @@
           <p>{{modelBoundary}}</p>
           <p>{{philosophy1}}</p>
           <p>{{philosophy3}}</p>
+        </section>
+        <section class="overview-section" id="technical-example" aria-labelledby="correction-contract">
+          <p class="eyebrow">{{exampleEyebrow}}</p>
+          <h2 id="correction-contract">{{technicalTitle}}</h2>
+          <p>{{technicalIntro}}</p>
+          <p class="technical-note">{{technicalTimeScope}}</p>
+          <h3 id="sample-records-title">{{sampleRecordsTitle}}</h3>
+          <div class="table-scroll" role="region" aria-labelledby="sample-records-title" tabindex="0">
+            <table class="evidence-table">
+              <thead><tr><th scope="col">{{recordColumn}}</th><th scope="col">{{timeColumn}}</th><th scope="col">{{contentColumn}}</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>message-7@1</code></th><td><time>09:00</time></td><td>{{recordV1}}</td></tr>
+                <tr><th scope="row"><code>context-3</code></th><td><time>09:00:30</time></td><td>{{recordInput}}</td></tr>
+                <tr><th scope="row"><code>reply-12</code></th><td><time>09:01</time></td><td>{{recordReply}}</td></tr>
+                <tr><th scope="row"><code>launch-17</code></th><td><time>09:01</time></td><td>{{recordDependency}}</td></tr>
+                <tr><th scope="row"><code>message-7@2</code></th><td><time>09:05</time></td><td>{{recordV2}}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 id="expected-answers-title">{{expectedAnswersTitle}}</h3>
+          <div class="table-scroll" role="region" aria-labelledby="expected-answers-title" tabindex="0">
+            <table class="evidence-table answers-table">
+              <thead><tr><th scope="col">{{questionColumn}}</th><th scope="col">{{answerColumn}}</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">{{currentQuestion}}</th><td>{{currentAnswer}}</td></tr>
+                <tr><th scope="row">{{historicalQuestion}}</th><td>{{historicalAnswer}}</td></tr>
+                <tr><th scope="row">{{inputQuestion}}</th><td>{{inputAnswer}}</td></tr>
+                <tr><th scope="row">{{dependencyQuestion}}</th><td>{{dependencyAnswer}}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="technical-note">{{technicalBoundary}}</p>
+          <p><a class="text-link" href="{{homeUrl}}#correction-example">{{exploreCorrection}}</a></p>
+        </section>
+        <section class="overview-section" aria-labelledby="why-the-connections">
+          <h2 id="why-the-connections">{{whyConnectionsTitle}}</h2>
+          <p>{{whyBaseline}}</p>
+          <p>{{whyDifference}}</p>
+          <p class="technical-note">{{whyEvidence}}</p>
+          <p><a class="text-link" href="/research/ai-memory/" hreflang="en">{{readResearch}}</a></p>
         </section>
         <section class="overview-section" aria-labelledby="continuity-title">
           <h2 id="continuity-title">{{continuityTitle}}</h2>

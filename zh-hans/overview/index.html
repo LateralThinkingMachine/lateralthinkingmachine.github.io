@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ffffff">
     <title>AtoposDB — 技术概览</title>
-    <meta name="description" content="了解AtoposDB规划中的时态图模型、智能体共享记忆、证据历史、图表征和情景工作流程。">
+    <meta name="description" content="了解AtoposDB拟议的依据记录、历史视图、智能体输入回执和决策依赖关系，并区分设计目标与当前公开可用的内容。">
     <link rel="canonical" href="https://lateralthinkingmachines.ai/zh-hans/overview/">
     <link rel="alternate" hreflang="en" href="https://lateralthinkingmachines.ai/overview/">
     <link rel="alternate" hreflang="ja" href="https://lateralthinkingmachines.ai/ja/overview/">
@@ -20,16 +20,16 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Lateral Thinking Machines">
     <meta property="og:title" content="AtoposDB — 技术概览">
-    <meta property="og:description" content="了解AtoposDB规划中的时态图模型、智能体共享记忆、证据历史、图表征和情景工作流程。">
+    <meta property="og:description" content="了解AtoposDB拟议的依据记录、历史视图、智能体输入回执和决策依赖关系，并区分设计目标与当前公开可用的内容。">
     <meta property="og:url" content="https://lateralthinkingmachines.ai/zh-hans/overview/">
     <meta property="og:image" content="https://lateralthinkingmachines.ai/assets/ltm-banner-6000x2000.png">
     <meta property="og:image:alt" content="Lateral Thinking Machines — 面向AI智能体的长期记忆与上下文基础设施">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="AtoposDB — 技术概览">
-    <meta name="twitter:description" content="了解AtoposDB规划中的时态图模型、智能体共享记忆、证据历史、图表征和情景工作流程。">
+    <meta name="twitter:description" content="了解AtoposDB拟议的依据记录、历史视图、智能体输入回执和决策依赖关系，并区分设计目标与当前公开可用的内容。">
     <meta name="twitter:image" content="https://lateralthinkingmachines.ai/assets/ltm-banner-6000x2000.png">
     <link rel="icon" type="image/png" sizes="1254x1254" href="/favicon-layered-l.png">
-    <link rel="stylesheet" href="/styles.css?v=20261126-icons">
+    <link rel="stylesheet" href="/styles.css?v=20261130-evidence">
     <script src="/navigation.js" defer></script>
     
   </head>
@@ -51,6 +51,7 @@
             <a href="/zh-hans/#enny">Enny</a>
             <a href="/zh-hans/#why-memory">为什么选择AtoposDB</a>
             <a href="/zh-hans/overview/" aria-current="page">技术概览</a>
+            <a href="/research/ai-memory/" hreflang="en">AI Memory比较研究（英文）</a>
             <a class="menu-github" href="https://github.com/LateralThinkingMachine">GitHub</a>
             <a class="x-link" href="https://x.com/atoposdb" aria-label="在X上关注Lateral Thinking Machines" title="在X上关注Lateral Thinking Machines"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>
           </nav>
@@ -97,6 +98,8 @@
       <nav class="overview-toc wrap" aria-label="本概览内容">
         <h2>本概览内容</h2>
         <ul>
+          <li><a href="#correction-contract">一次更正，四个不同的问题。</a></li>
+          <li><a href="#why-the-connections">为什么要把这些关联一起维护？</a></li>
           <li><a href="#continuity-title">工作继续，上下文延续。</a></li>
           <li><a href="#collaboration-title">AI智能体的共享记忆。</a></li>
           <li><a href="#reconstruction-title">重建过去的决策。</a></li>
@@ -114,6 +117,46 @@
           <p>人与智能体可以积累知识，将其带入不同会话和服务提供商的环境，在项目中共享，并查看后续证据如何改变先前的结论。</p>
           <p>我们正在将AtoposDB开发为数据库引擎、可集成的组件，以及完整的协作工作空间。</p>
         </section>
+        <section class="overview-section" id="technical-example" aria-labelledby="correction-contract">
+          <p class="eyebrow">设计流程示例</p>
+          <h2 id="correction-contract">一次更正，四个不同的问题。</h2>
+          <p>以下拟议记录结构用于说明预期语义。这些是示例数据，并非已发布的API、实际执行的查询结果或产品基准测试。</p>
+          <p class="technical-note">所有时间均为2026年12月1日的日本时间（UTC+09:00）。两个来源版本描述同一订单和同一适用期间。周四为12月3日，下周一为12月7日。记录时间截止点说明系统何时记录某一版本，与该版本描述的期间分开处理。</p>
+          <h3 id="sample-records-title">拟议记录示例</h3>
+          <div class="table-scroll" role="region" aria-labelledby="sample-records-title" tabindex="0">
+            <table class="evidence-table">
+              <thead><tr><th scope="col">记录</th><th scope="col">记录或观测时间</th><th scope="col">示例内容</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>message-7@1</code></th><td><time>09:00</time></td><td>原始预计到货日为12月3日。周五发布建议以这个来源版本为依据。</td></tr>
+                <tr><th scope="row"><code>context-3</code></th><td><time>09:00:30</time></td><td>在受支持的模型输入边界捕获的请求内容：source_version=message-7@1；delivery_date=2026-12-03。回执保留已提供的内容，不代表模型已理解它。</td></tr>
+                <tr><th scope="row"><code>reply-12</code></th><td><time>09:01</time></td><td>周五发布建议；reply_to=message-7@1。后续编辑不会改变回复所针对的版本。</td></tr>
+                <tr><th scope="row"><code>launch-17</code></th><td><time>09:01</time></td><td>拟议发布决策记录evidence=message-7@1。这个显式关联是识别受影响工作的依据。</td></tr>
+                <tr><th scope="row"><code>message-7@2</code></th><td><time>09:05</time></td><td>更正后的预计到货日为12月7日；supersedes=message-7@1。在留存和访问规则允许的范围内，早先版本仍可查询。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 id="expected-answers-title">拟议设计下的预期答案</h3>
+          <div class="table-scroll" role="region" aria-labelledby="expected-answers-title" tabindex="0">
+            <table class="evidence-table answers-table">
+              <thead><tr><th scope="col">问题</th><th scope="col">预期答案及其范围</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">现在对那个期间记录了什么？</th><td>message-7@2：预计12月7日到货。这是当前记录的预期，并非实际到货的证明。</td></tr>
+                <tr><th scope="row">09:03之前记录了什么？</th><td>message-7@1：当时预计12月3日到货。采用09:03之前的记录时间截止点，会排除09:05才进入系统的更正。</td></tr>
+                <tr><th scope="row">回答问题的智能体实际收到了哪些输入？</th><td>context-3在指定的模型输入边界捕获了第1版和12月3日的预期。单凭数据库快照无法确定这次输入；如果没有捕获记录，答案就是未知。</td></tr>
+                <tr><th scope="row">哪些已记录的工作需要审查？</th><td>launch-17依赖第1版，因此前提变化使它成为审查候选。原始回复仍与第1版关联，不会自动产生批准或外部操作。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="technical-note">历史视图要求相关版本已被捕获并留存，当前权限仍然适用。回执只覆盖可观测的集成边界，不能证明正确使用、所有智能体拥有相同知识，或未记录的依赖关系。</p>
+          <p><a class="text-link" href="/zh-hans/#correction-example">查看更正示例</a></p>
+        </section>
+        <section class="overview-section" aria-labelledby="why-the-connections">
+          <h2 id="why-the-connections">为什么要把这些关联一起维护？</h2>
+          <p>团队也可以通过版本化存储、保留的文件、检索、消息传递和应用逻辑来构建这一流程。历史与依赖关系较少且简单时，这些方法可能已经足够。</p>
+          <p>AtoposDB旨在用一致的数据库与工作区，维护来源版本、时态视图、已记录决策、依赖关系和已提供给智能体的上下文之间的关联。目标是在依据变化或另一受支持智能体接手时，减少人工重建上下文的工作。</p>
+          <p class="technical-note">这是一项设计假设。公开比较评估的是已文档化的接口，而非经过测量的AtoposDB优势。成本、可靠性和工作流程的改善，需要明确范围的运行演示和合理对照来验证。</p>
+          <p><a class="text-link" href="/research/ai-memory/" hreflang="en">阅读AI Memory比较研究（英文）</a></p>
+        </section>
         <section class="overview-section" aria-labelledby="continuity-title">
           <h2 id="continuity-title">工作继续，上下文延续。</h2>
           <p>将记录下来的知识与产生它的工作相连接，让人与智能体能够跨会话、渠道和服务提供商接续工作。保留证据、决策和修正，让经验转化为可复用的专业知识。</p>
@@ -122,11 +165,11 @@
         <section class="overview-section" aria-labelledby="collaboration-title">
           <h2 id="collaboration-title">AI智能体的共享记忆。</h2>
           <p>让智能体访问所需的项目知识。共享上下文、决策和证据，同时明确区分个体记忆与项目记忆。</p>
-          <p>连接知识、决策和证据，让智能体基于共同的理解开展工作。</p>
+          <p>让获授权的智能体访问共享、版本化的项目依据记录。共享访问并不保证相同的解释或正确的应用。</p>
         </section>
         <section class="overview-section" aria-labelledby="reconstruction-title">
           <h2 id="reconstruction-title">重建过去决策背后的上下文。</h2>
-          <p>追溯以往工作中记录的知识、决策和证据。重建当时已知的信息，再查看后续证据如何改变了结论。</p>
+          <p>追溯早先工作中已记录的知识、决策和依据。重建系统当时已记录的内容，再检查后来针对同一期间作出的更正。</p>
         </section>
         <section class="overview-section" aria-labelledby="awareness-title">
           <h2 id="awareness-title">赋予AI智能体所需的态势感知能力。</h2>
@@ -169,7 +212,7 @@
           <h2 id="development-title">现在可以了解什么。</h2>
         </div>
         <div class="status-grid">
-          <div><h3>现已公开</h3><p>产品与技术概览、工作流程示例，以及我们的开发方向。</p></div>
+          <div><h3>现已公开</h3><p>AI Memory比较研究及其来源、技术概览、更正流程示例，以及公开的开发方向。</p></div>
           <div><h3>开发中</h3><p>数据库引擎、集成组件和协作工作空间正在开发中。图表征学习和情景工作流程是我们的开发方向。</p></div>
         </div>
         <p class="status-note">本网站介绍的是我们正在开发的产品。引擎下载和可运行示例开放后，我们会在这里提供链接。</p>
@@ -191,6 +234,7 @@
       <a class="footer-brand" href="#top" aria-label="Lateral Thinking Machines，返回顶部"><img class="footer-logo" src="/assets/ltm-logo-monochrome.svg" width="155" height="58" alt=""></a>
       <p>© 2026 Lateral Thinking Machines</p>
       <a href="/zh-hans/overview/">技术概览</a>
+      <a href="/research/ai-memory/" hreflang="en">AI Memory比较研究（英文）</a>
       <div class="footer-social">
         <a href="https://github.com/LateralThinkingMachine">GitHub</a>
         <a class="x-link" href="https://x.com/atoposdb" aria-label="在X上关注Lateral Thinking Machines" title="在X上关注Lateral Thinking Machines"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>

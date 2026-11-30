@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ffffff">
-    <title>AtoposDB — Nutzen Sie Ihre eigene KI. Behalten Sie Ihr Wissen.</title>
-    <meta name="description" content="AtoposDB hilft Menschen und KI-Agenten, ihre Arbeit über Sitzungen, Kanäle und Anbieter hinweg fortzusetzen. Belege, Entscheidungen und Korrekturen bleiben erhalten, damit Fachwissen wiederverwendbar wird.">
+    <title>AtoposDB — Entscheidungen und veränderte Belege</title>
+    <meta name="description" content="Wir entwickeln AtoposDB für aufgezeichnete Entscheidungen mit versionierten Belegen, damit Menschen und unterstützte KI-Agenten nach Informationsänderungen weiterarbeiten können.">
     <link rel="canonical" href="https://lateralthinkingmachines.ai/de/">
     <link rel="alternate" hreflang="en" href="https://lateralthinkingmachines.ai/">
     <link rel="alternate" hreflang="ja" href="https://lateralthinkingmachines.ai/ja/">
@@ -19,20 +19,19 @@
     <meta property="og:locale" content="de_DE">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Lateral Thinking Machines">
-    <meta property="og:title" content="Nutzen Sie Ihre eigene KI. Behalten Sie Ihr Wissen.">
-    <meta property="og:description" content="AtoposDB hilft Menschen und KI-Agenten, ihre Arbeit über Sitzungen, Kanäle und Anbieter hinweg fortzusetzen – mit Belegen, Entscheidungen und Korrekturen, die Fachwissen wiederverwendbar machen.">
+    <meta property="og:title" content="Wenn sich Belege ändern, sehen Sie, welche Entscheidungen überprüft werden müssen.">
+    <meta property="og:description" content="Wir entwickeln AtoposDB für aufgezeichnete Entscheidungen mit versionierten Belegen, damit Menschen und unterstützte KI-Agenten nach Informationsänderungen weiterarbeiten können.">
     <meta property="og:url" content="https://lateralthinkingmachines.ai/de/">
     <meta property="og:image" content="https://lateralthinkingmachines.ai/assets/ltm-banner-6000x2000.png">
     <meta property="og:image:alt" content="Lateral Thinking Machines — Infrastruktur für Langzeitgedächtnis und Kontext von KI-Agenten">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="AtoposDB — Nutzen Sie Ihre eigene KI. Behalten Sie Ihr Wissen.">
-    <meta name="twitter:description" content="Setzen Sie Arbeit über Sitzungen, Kanäle und Anbieter hinweg fort. Bewahren Sie Belege, Entscheidungen und Korrekturen, damit aus Erfahrung wiederverwendbares Fachwissen wird.">
+    <meta name="twitter:title" content="AtoposDB — Entscheidungen und veränderte Belege">
+    <meta name="twitter:description" content="Wir entwickeln AtoposDB für aufgezeichnete Entscheidungen mit versionierten Belegen, damit Menschen und unterstützte KI-Agenten nach Informationsänderungen weiterarbeiten können.">
     <meta name="twitter:image" content="https://lateralthinkingmachines.ai/assets/ltm-banner-6000x2000.png">
     <link rel="icon" type="image/png" sizes="1254x1254" href="/favicon-layered-l.png">
-    <link rel="stylesheet" href="/styles.css?v=20261126-icons">
+    <link rel="stylesheet" href="/styles.css?v=20261130-evidence">
     <script src="/navigation.js" defer></script>
     <script src="/enny.js" defer></script>
-    <script src="/headline.js" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Zum Inhalt springen</a>
@@ -52,6 +51,7 @@
             <a href="/de/#enny">Enny</a>
             <a href="/de/#why-memory">Warum AtoposDB</a>
             <a href="/de/overview/" >Technischer Überblick</a>
+            <a href="/research/ai-memory/" hreflang="en">KI-Gedächtnisstudie (Englisch)</a>
             <a class="menu-github" href="https://github.com/LateralThinkingMachine">GitHub</a>
             <a class="x-link" href="https://x.com/atoposdb" aria-label="Folgen Sie Lateral Thinking Machines auf X" title="Folgen Sie Lateral Thinking Machines auf X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>
           </nav>
@@ -117,29 +117,36 @@
 
         <div class="hero-copy">
           <div class="hero-kicker">
-            <p class="eyebrow">AtoposDB · Datenbank speziell für die Entwicklung von KI-Gedächtnissystemen</p>
+            <p class="eyebrow">AtoposDB · Native temporale Graphdatenbank</p>
+            <span class="development-badge">In Entwicklung</span>
           </div>
-          <h1 id="hero-title" class="rotating-headline" data-headline>
-            <span class="visually-hidden">AtoposDB — Eine Datenbank für die Entwicklung von KI-Gedächtnissystemen.</span>
-            <span class="headline-message" data-active aria-hidden="true">Nutzen Sie Ihre eigene KI. Behalten Sie Ihr Wissen.</span>
-            <span class="headline-message" aria-hidden="true">Helfen Sie Agenten, miteinander zu kommunizieren.</span>
-            <span class="headline-message" aria-hidden="true">Ein Arbeitsbereich für Menschen und KI-Agenten.</span>
-            <span class="headline-message" aria-hidden="true">Überprüfen Sie frühere Entscheidungen anhand neuer Belege.</span>
-            <span class="headline-message" aria-hidden="true">Geben Sie Ihren Agenten eine gemeinsame Sprache.</span>
-            <span class="headline-message" aria-hidden="true">Helfen Sie Agenten, den Kontext anderer Agenten zu verstehen.</span>
-            <span class="headline-message" aria-hidden="true">Setzen Sie die Arbeit fort. Bewahren Sie den Kontext.</span>
-            <span class="headline-message" aria-hidden="true">Machen Sie aus Erfahrung wiederverwendbares Wissen.</span>
-            <span class="headline-message" aria-hidden="true">Verknüpfen Sie Entscheidungen mit ihren Belegen.</span>
-            <span class="headline-message" aria-hidden="true">Eine native temporale Graphdatenbank für KI-Agenten.</span>
-            <span class="headline-message" aria-hidden="true">Gedächtnis für KI-Agenten.</span>
-            <span class="headline-message" aria-hidden="true">Helfen Sie Ihren Agenten zu verstehen, was gerade geschieht – und was sich verändert hat.</span>
-            <span class="headline-message" aria-hidden="true">Helfen Sie Ihren Agenten, der Frage nachzugehen: „Was wäre, wenn …?“</span>
-          </h1>
-          <p class="hero-description">Wir entwickeln eine native temporale Graphdatenbank für die Entwicklung von KI-Gedächtnissystemen. Bewahren Sie Wissen, rekonstruieren Sie frühere Entscheidungen und teilen Sie Kontext über Agenten, Sitzungen und Anbieter hinweg.</p>
+          <h1 id="hero-title">Wenn sich Belege ändern, sehen Sie, welche Entscheidungen überprüft werden müssen.</h1>
+          <p class="hero-description">Wir entwickeln eine native temporale Graphdatenbank und Arbeitsumgebung für Menschen und KI-Agenten. Verknüpfen Sie aufgezeichnete Entscheidungen mit ihren Belegen, bewahren Sie frühere Versionen und übernehmen Sie relevante Korrekturen über unterstützte Integrationen in die nächste Sitzung.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="/de/overview/">Technischen Überblick lesen</a>
-            <a class="text-link" href="https://github.com/LateralThinkingMachine/atoposdb">Entwicklung verfolgen</a>
+            <a class="button button-primary" href="#correction-example">Das Korrekturbeispiel erkunden</a>
+            <a class="text-link" href="/research/ai-memory/" hreflang="en">Die KI-Gedächtnisstudie lesen (Englisch)</a>
           </div>
+        </div>
+      </section>
+
+      <section class="example wrap section-rule" id="correction-example" aria-labelledby="example-title">
+        <div class="section-heading">
+          <p class="eyebrow">Illustratives Beispiel des Entwurfs</p>
+          <h2 id="example-title">Die Nachricht wurde geändert. Der Kontext der ursprünglichen Antwort bleibt erhalten.</h2>
+          <p class="section-intro">Stellen Sie sich vor, Agenten für Einkauf und Planung bereiten einen Produktstart vor. Dieses Beispiel erläutert den Ablauf, den wir entwerfen; es ist keine Demonstration eines laufenden Produkts.</p>
+        </div>
+        <ol class="workflow">
+          <li><h3>Die ursprüngliche Frage bewahren</h3><p>09:00 — Der Einkauf erfasst Version 1: Das Bauteil wird am Donnerstag erwartet. Die Planung empfiehlt einen Produktstart am Freitag. Die Antwort und die Empfehlung beziehen sich auf diese Version.</p></li>
+          <li><h3>Die Korrektur erfassen</h3><p>09:05 — Der Einkauf ändert die Schätzung auf den folgenden Montag. Version 2 wird zur aktuellen Schätzung, während Version 1 im aufbewahrten Verlauf erhalten bleibt.</p></li>
+          <li><h3>Den Bezug der Antwort erhalten</h3><p>Die frühere Antwort beantwortet weiterhin Version 1. Zeigen Sie an, dass die übergeordnete Nachricht geändert wurde, und ermöglichen Sie den Vergleich beider Versionen. So erscheint die alte Antwort nicht als Antwort auf die neue Frage.</p></li>
+          <li><h3>Arbeit finden, die überprüft werden muss</h3><p>Eine aufgezeichnete Abhängigkeit verknüpft die Empfehlung zum Produktstart mit Version 1. Kennzeichnen Sie diese Empfehlung zur Überprüfung. Eine Korrektur genehmigt für sich genommen keinen neuen Starttermin und belegt auch nicht, dass jede andere Entscheidung betroffen ist.</p></li>
+          <li><h3>Mit zulässigem Kontext fortfahren</h3><p>In einer neuen Sitzung erhält ein unterstützter Agent die Schätzung für Montag, ihre Belege und die Grundlage der früheren Empfehlung, soweit seine Zugriffsrechte dies erlauben. Unterscheiden Sie die beobachtete Übergabe dieser Inhalte davon, ob der Agent die Korrektur richtig anwendet.</p></li>
+        </ol>
+        <p class="example-note">Dieser Entwurf setzt erfasste Versionen, aufbewahrte Datensätze, aktuelle Zugriffsrechte und eine unterstützte Integration voraus. Fehlen Aufzeichnungen zu Eingaben oder Nachweise ihrer Übergabe, bleibt der entsprechende Sachverhalt ausdrücklich unbekannt.</p>
+        <div class="example-links">
+          <a class="text-link" href="/de/overview/#correction-contract">Datensätze und erwartete Antworten prüfen</a>
+          <a class="text-link" href="https://x.com/AtoposDB/status/2127223897406022002" hreflang="en">Teil 1 lesen: Bearbeitete Nachrichten auf X (Englisch)</a>
+          <a class="text-link" href="https://x.com/AtoposDB/status/2127224560177287408" hreflang="en">Teil 2 lesen: Kontinuität zwischen Sitzungen auf X (Englisch)</a>
         </div>
       </section>
 
@@ -165,19 +172,6 @@
         </div>
       </section>
 
-      <section class="example wrap section-rule" id="example" aria-labelledby="example-title">
-        <div class="section-heading">
-          <p class="eyebrow">Ein beispielhafter Arbeitsablauf</p>
-          <h2 id="example-title">Eine Entscheidung. Eine Historie, die Sie prüfen können.</h2>
-          <p class="section-intro">Stellen Sie sich vor, zwei Agenten bereiten eine Softwareveröffentlichung vor. Dieses Beispiel erklärt den vorgesehenen Ablauf; es ist keine Demonstration eines laufenden Produkts.</p>
-        </div>
-        <ol class="workflow">
-          <li><h3>Die Entscheidung festhalten</h3><p>Ein Agent empfiehlt eine Veröffentlichung am Freitag, nachdem die Tests bestanden wurden. Halten Sie die Empfehlung mit den Testergebnissen und dem Projektkontext verknüpft.</p></li>
-          <li><h3>Neue Belege verknüpfen</h3><p>Ein anderer Agent entdeckt eine Regression. Halten Sie die neuen Belege und die überarbeitete Empfehlung fest und bewahren Sie dabei die frühere Entscheidung samt Begründung.</p></li>
-          <li><h3>Mögliche nächste Schritte vergleichen</h3><p>Untersuchen Sie, ob die Software mit einer Fehlerbehebung veröffentlicht oder die Veröffentlichung verschoben werden soll. Halten Sie die Annahmen und modellgenerierten Ergebnisse jedes Szenarios von den beobachteten Testergebnissen getrennt.</p></li>
-          <li><h3>Aus den tatsächlichen Ergebnissen lernen</h3><p>Vergleichen Sie nach der Veröffentlichung die aufgezeichneten Vorhersagen mit den tatsächlichen Ergebnissen. Nehmen Sie Belege und Korrekturen in die nächste Sitzung oder das nächste Projekt mit.</p></li>
-        </ol>
-      </section>
 
       <section class="capabilities wrap section-rule" id="why-memory" aria-labelledby="why-title">
         <div class="section-heading">
@@ -225,13 +219,22 @@
         </div>
       </section>
 
+      <section class="research wrap section-rule" id="research" aria-labelledby="research-title">
+        <div class="section-heading">
+          <p class="eyebrow">KI-Gedächtnisstudie (Englisch)</p>
+          <h2 id="research-title">KI-Gedächtnissysteme vergleichen – mit den zugehörigen Belegen.</h2>
+          <p class="section-intro">Entdecken Sie 31 ausgewählte Angebote für Graphdatenbanken und Agentengedächtnis, ihre untersuchten Schnittstellen und die Belege hinter jeder qualitativen Einordnung. AtoposDB ist in Entwicklung und bleibt außerhalb des Koordinatensystems. Prüfen Sie die Quellen oder reichen Sie eine konkrete Korrektur ein.</p>
+          <a class="button button-secondary" href="/research/ai-memory/" hreflang="en">Die KI-Gedächtnisstudie lesen (Englisch)</a>
+        </div>
+      </section>
+
       <section class="development wrap section-rule" id="development-status" aria-labelledby="development-title">
         <div class="section-heading">
           <p class="eyebrow">Entwicklungsstand</p>
           <h2 id="development-title">Was Sie heute erkunden können.</h2>
         </div>
         <div class="status-grid">
-          <div><h3>Öffentlich verfügbar</h3><p>Ein Produkt- und Techniküberblick, ein beispielhafter Arbeitsablauf und unsere Entwicklungsrichtungen.</p></div>
+          <div><h3>Öffentlich verfügbar</h3><p>Die KI-Gedächtnisstudie und ihre Quellen, ein technischer Überblick, ein illustratives Korrekturbeispiel und öffentlich beschriebene Entwicklungsrichtungen.</p></div>
           <div><h3>In Entwicklung</h3><p>Die Datenbank-Engine, Integrationskomponenten und der Arbeitsbereich für die Zusammenarbeit. Graph-Repräsentationslernen und Szenario-Workflows sind Entwicklungsrichtungen.</p></div>
         </div>
         <p class="status-note">Diese Website beschreibt das Produkt, das wir entwickeln. Öffentliche Engine-Downloads und ausführbare Beispiele werden hier verlinkt, sobald sie verfügbar sind.</p>
@@ -242,6 +245,7 @@
         <div><h2 id="follow-title">Bauen Sie Fachwissen auf, das Sie weiterbringt.</h2><p>Erkunden Sie den Entwurf, verfolgen Sie seine Entwicklung oder teilen Sie einen Anwendungsfall, den wir berücksichtigen sollen.</p></div>
         <div class="follow-actions">
           <a class="button button-primary" href="/de/overview/">Technischen Überblick lesen</a>
+          <a class="text-link" href="/research/ai-memory/" hreflang="en">Die KI-Gedächtnisstudie lesen (Englisch)</a>
           <a class="text-link" href="https://github.com/LateralThinkingMachine/atoposdb">Entwicklung verfolgen</a>
           <a class="text-link" href="https://github.com/LateralThinkingMachine/atoposdb/issues">Eine Frage auf GitHub stellen</a>
         </div>
@@ -253,6 +257,7 @@
       <a class="footer-brand" href="#top" aria-label="Lateral Thinking Machines, nach oben"><img class="footer-logo" src="/assets/ltm-logo-monochrome.svg" width="155" height="58" alt=""></a>
       <p>© 2026 Lateral Thinking Machines</p>
       <a href="/de/overview/">Technischer Überblick</a>
+      <a href="/research/ai-memory/" hreflang="en">KI-Gedächtnisstudie (Englisch)</a>
       <div class="footer-social">
         <a href="https://github.com/LateralThinkingMachine">GitHub</a>
         <a class="x-link" href="https://x.com/atoposdb" aria-label="Folgen Sie Lateral Thinking Machines auf X" title="Folgen Sie Lateral Thinking Machines auf X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>

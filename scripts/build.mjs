@@ -34,7 +34,7 @@ for (const locale of locales) {
       alternateLinks, languageLinks,
       homeCurrent: overview ? '' : 'aria-current="page"',
       overviewCurrent: overview ? 'aria-current="page"' : '',
-      pageScripts: overview ? '' : '<script src="/enny.js" defer></script>',
+      pageScripts: overview ? '' : '<script src="/headline.js?v=20261130-14" defer></script>\n    <script src="/enny.js" defer></script>',
     };
     const values = { ...copy, lang: locale.tag, canonical: origin + route(locale, page), ogLocale: locale.og, homeUrl: locale.path, overviewUrl: locale.path + 'overview/' };
     if (overview) Object.assign(values, { pageTitle: copy.overviewPageTitle, metaDescription: copy.overviewMeta, ogTitle: copy.overviewPageTitle, ogDescription: copy.overviewMeta, twitterDescription: copy.overviewMeta });

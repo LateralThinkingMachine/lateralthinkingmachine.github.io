@@ -29,8 +29,9 @@
     <meta name="twitter:description" content="AtoposDBは開発中です。記録した判断を版管理された根拠につなぎ、情報の変更後も人と対応するAIエージェントが作業を続けられるようにすることを目指しています。">
     <meta name="twitter:image" content="https://lateralthinkingmachines.ai/assets/ltm-banner-6000x2000.png">
     <link rel="icon" type="image/png" sizes="1254x1254" href="/favicon-layered-l.png">
-    <link rel="stylesheet" href="/styles.css?v=20261130-evidence">
+    <link rel="stylesheet" href="/styles.css?v=20261130-14-messages">
     <script src="/navigation.js" defer></script>
+    <script src="/headline.js?v=20261130-14" defer></script>
     <script src="/enny.js" defer></script>
   </head>
   <body id="top">
@@ -120,7 +121,23 @@
             <p class="eyebrow">AtoposDB · ネイティブな時間軸付きグラフデータベース</p>
             <span class="development-badge">開発中</span>
           </div>
-          <h1 id="hero-title">根拠が変わったとき、見直すべき判断がわかる。</h1>
+          <h1 id="hero-title" class="rotating-headline" data-headline>
+            <span class="visually-hidden">根拠が変わったとき、見直すべき判断がわかる。</span>
+            <span class="headline-message" data-active aria-hidden="true">根拠が変わったとき、見直すべき判断がわかる。</span>
+            <span class="headline-message" aria-hidden="true">AIは選べる。知識は引き継げる。</span>
+            <span class="headline-message" aria-hidden="true">エージェント同士の対話を支える。</span>
+            <span class="headline-message" aria-hidden="true">人とAIエージェントのための、ひとつのワークスペース。</span>
+            <span class="headline-message" aria-hidden="true">新たな根拠で、過去の判断を見直す。</span>
+            <span class="headline-message" aria-hidden="true">エージェントに、共通言語を。</span>
+            <span class="headline-message" aria-hidden="true">エージェントが互いの仕事の文脈を理解できるように。</span>
+            <span class="headline-message" aria-hidden="true">仕事を続ける。文脈を引き継ぐ。</span>
+            <span class="headline-message" aria-hidden="true">経験を、再利用できる知識に。</span>
+            <span class="headline-message" aria-hidden="true">判断と根拠を、つないで残す。</span>
+            <span class="headline-message" aria-hidden="true">AIエージェント向けのネイティブ・テンポラルグラフDB。</span>
+            <span class="headline-message" aria-hidden="true">AIエージェントのための記憶。</span>
+            <span class="headline-message" aria-hidden="true">エージェントが、今何が起きているか、何が変わったかを理解できるように。</span>
+            <span class="headline-message" aria-hidden="true">エージェントが「もしも？」を探求できるように</span>
+          </h1>
           <p class="hero-description">人とAIエージェントのための、ネイティブな時間軸付きグラフデータベースとワークスペースを開発しています。記録した判断を根拠につなぎ、過去の版を保持し、対応する連携を通じて必要な訂正を次のセッションへ引き継ぐ設計です。</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#correction-example">訂正の例を見る</a>

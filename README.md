@@ -1,8 +1,8 @@
 # Lateral Thinking Machines
 
-The public landing page for Lateral Thinking Machines, AtoposDB, and Enny. A small static website hosted on GitHub Pages, with no runtime dependencies, external fonts, analytics, or third-party scripts. A dependency-free Node script generates the sixteen homepage and overview pages across eight languages before publication. The separately maintained English research page lives at `/research/ai-memory/`. Small client-side scripts provide the expandable header and Enny's optional cursor response.
+The public landing page for Lateral Thinking Machines, AtoposDB, and Enny. A small static website hosted on GitHub Pages, with no runtime dependencies, external fonts, analytics, or third-party scripts. A dependency-free Node script generates the sixteen homepage and overview pages across eight languages before publication. The separately maintained English research page lives at `/research/ai-memory/`. Small client-side scripts provide the expandable header, rotating hero messages, and Enny's optional cursor response.
 
-The homepage gives AtoposDB a stable promise: “When evidence changes, see which decisions need review.” Its product definition and in-development badge remain visible beside that promise. The reading order is the centered hero, an explicitly illustrative five-step correction walkthrough, the AtoposDB and Enny product overview, a six-card capability grid, the research entry point, development status, and concrete next steps. Lateral Thinking Machines is the organization; AtoposDB is the native temporal graph database and workspace being developed; Enny is the planned memory companion and mascot.
+The homepage opens with “When evidence changes, see which decisions need review.” It then rotates through the original thirteen guiding messages, for fourteen messages in total. Its product definition and in-development badge remain visible beside the banner. The reading order is the centered hero, an explicitly illustrative five-step correction walkthrough, the AtoposDB and Enny product overview, a six-card capability grid, the research entry point, development status, and concrete next steps. Lateral Thinking Machines is the organization; AtoposDB is the native temporal graph database and workspace being developed; Enny is the planned memory companion and mascot.
 
 The capability grid follows the user’s Relate cookbook reference: three columns on wide screens, two at 1000px and below, one at 600px and below. Cards use monochrome vector icons, adjoining thin borders, left-aligned copy, equal heights within each row, and flexible heights for translations. Each whole card is a native link with an accessible heading label and leads to a real section in that language’s technical overview. The product pair retains its borderless, centered treatment.
 
@@ -62,7 +62,7 @@ After copy changes, run the generator and focused checks, then inspect the heade
 
 ## Primary message and supporting ideas
 
-The hero is a plain, stable heading. It is identical for visual and assistive reading and needs no script. Its metadata carries the same meaning. The six capability cards support the primary promise, while these thirteen translated guiding ideas remain available in the technical overview's native disclosure:
+The hero always starts with the translated `heroTitle`: “When evidence changes, see which decisions need review.” This primary promise also remains the accessible heading and the basis of the page metadata. The visual banner then cycles through the following thirteen translated guiding messages in this order before returning to the opening message. The six capability cards support these ideas, which also remain available as ordinary text in the technical overview's native disclosure:
 
 1. Bring your own AI. Keep your knowledge.
 2. Help agents communicate with other agents.
@@ -78,7 +78,7 @@ The hero is a plain, stable heading. It is identical for visual and assistive re
 12. Help your agents understand what’s happening—and what changed.
 13. Help your agents explore “what if?”
 
-There is no headline rotation or `headline.js` dependency. Check the stable heading, status badge, primary correction link, research link, and the longest translations on desktop and mobile before publishing. Technical tables are keyboard-focusable scroll regions on narrow screens, preserving their content and row/column relationships.
+The homepage-only `headline.js` holds each message for six seconds, then uses a 240 ms fade-out before revealing the next. All fourteen messages share one CSS grid cell so the longest translation reserves space and the description and links do not move during rotation. Rotation pauses when the heading is hovered, focus is within the hero copy, the heading is offscreen, or the page is hidden. Reduced-motion preferences stop rotation on the opening message; without JavaScript, that same message remains visible. The visual messages are hidden from assistive technology so the stable primary heading is not announced repeatedly. Check the opening message, rotation, status badge, primary correction link, research link, and longest translations on desktop and mobile before publishing. Technical tables are keyboard-focusable scroll regions on narrow screens, preserving their content and row/column relationships.
 
 ## Enny mascot
 

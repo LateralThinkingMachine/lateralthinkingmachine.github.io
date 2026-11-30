@@ -59,7 +59,7 @@ test("all eight locales have complete, nonempty translations rather than English
   assert.match(copy(locales[3]).heroDescription, /\p{Script=Hangul}/u);
 });
 
-test("sixteen routes render translated copy with a stable primary promise and supporting ideas", () => {
+test("sixteen routes render fourteen ordered hero messages and thirteen supporting ideas", () => {
   for (const locale of routes) {
     const html = page(locale);
     const translation = copy(locale);
@@ -80,9 +80,19 @@ test("sixteen routes render translated copy with a stable primary promise and su
       const library = elements(html, "details").find(el => hasClass(el.attrs, "message-library"));
       assert.ok(library, "all messages remain available as ordinary readable text");
       assert.deepEqual(elements(library.body, "li").map(el => text(el.body)), messages);
+      assert.doesNotMatch(html, /headline\.js/, "the overview needs no headline script");
     } else {
-      assert.equal(text(headings[0].body), translation.heroTitle);
-      assert.doesNotMatch(html, /data-headline|headline\.js/, "the primary promise does not rotate");
+      const spans = elements(headings[0].body, "span");
+      const accessible = spans.filter(span => hasClass(span.attrs, "visually-hidden"));
+      const rotating = spans.filter(span => hasClass(span.attrs, "headline-message"));
+      assert.deepEqual(accessible.map(span => text(span.body)), [translation.heroTitle]);
+      assert.deepEqual(rotating.map(span => text(span.body)), [translation.heroTitle, ...messages]);
+      assert.ok(Object.hasOwn(headings[0].attrs, "data-headline"));
+      rotating.forEach((span, index) => {
+        assert.equal(Object.hasOwn(span.attrs, "data-active"), index === 0, "the new promise always starts the cycle");
+        assert.equal(span.attrs["aria-hidden"], "true", "visual changes do not repeat the accessible heading");
+      });
+      assert.equal(tags(html, "script").filter(script => script.src?.startsWith("/headline.js")).length, 1);
       const status = elements(html, "span").find(span => hasClass(span.attrs, "development-badge"));
       assert.equal(status && text(status.body), translation.statusBuildingTitle);
       assert.ok(!Object.hasOwn(headings[0].attrs, "aria-live"));

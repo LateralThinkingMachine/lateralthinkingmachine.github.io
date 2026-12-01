@@ -23,8 +23,8 @@
     <link rel="stylesheet" href="/styles.css?v=20261130-enny-spacing-2">
     <link rel="stylesheet" href="/research/site.css?v=20261201-ui-2">
     <script src="/navigation.js" defer></script>
-    <link rel="stylesheet" href="/research/index.css?v=20261201-ui-3">
-    <script src="/research/index.js?v=20261201" defer></script>
+    <link rel="stylesheet" href="/research/index.css?v=20261201-minimal-1">
+    <script src="/research/index.js?v=20261201-minimal-1" defer></script>
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"CollectionPage","name":"AI memory research","url":"https://lateralthinkingmachines.ai/research/","description":"Research on AI memory, historical context, evidence and access policy.","publisher":{"@type":"Organization","name":"Lateral Thinking Machines","url":"https://lateralthinkingmachines.ai/"},"mainEntity":{"@type":"ItemList","numberOfItems":2,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://lateralthinkingmachines.ai/research/controlled-recall-memory-policy/","name":"Controlled recall and memory policy"},{"@type":"ListItem","position":2,"url":"https://lateralthinkingmachines.ai/research/ai-memory-landscape/","name":"The AI memory landscape"}]}}
     </script>
@@ -87,58 +87,56 @@
     <main id="main" class="wrap research-content">
       <section class="research-intro" aria-labelledby="research-title">
         <p class="eyebrow">Lateral Thinking Machines / Research</p>
-        <h1 id="research-title">How should<br>AI remember?</h1>
-        <div class="intro-bottom">
-          <p class="intro-description">Research on the systems that carry knowledge forward: what they retain, how they reconstruct the past, and what they may recall today.</p>
-          <p class="intro-note">Sources you can inspect.<br>Questions worth testing.</p>
-        </div>
+        <h1 id="research-title">How should AI remember?</h1>
+        <p class="intro-description">Research on the systems that carry knowledge forward: what they retain, how they reconstruct the past, and what they may recall today.</p>
       </section>
 
       <section class="article-library" aria-labelledby="articles-title">
-        <div class="library-heading">
-          <h2 id="articles-title">Explore the research</h2>
-          <p class="article-count" id="result-count" role="status" aria-live="polite" aria-atomic="true">2 articles</p>
-        </div>
-        <div class="research-controls" id="research-controls" hidden>
-          <div class="category-filters" role="group" aria-label="Filter research by topic">
-            <button type="button" data-category="all" aria-pressed="true">All research</button>
-            <button type="button" data-category="policy" aria-pressed="false">Memory policy</button>
-            <button type="button" data-category="landscape" aria-pressed="false">Landscape</button>
+        <div class="research-controls" id="research-controls" role="search" aria-label="Find research" hidden>
+          <div class="research-category">
+            <label class="visually-hidden" for="research-category">Filter research by topic</label>
+            <select id="research-category" aria-controls="research-articles">
+              <option value="all">All topics</option>
+              <option value="policy">Memory policy</option>
+              <option value="landscape">Landscape</option>
+            </select>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg>
           </div>
           <div class="research-search">
             <label class="visually-hidden" for="research-search">Search research articles</label>
             <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
-            <input type="search" id="research-search" placeholder="Search research" autocomplete="off" aria-controls="research-articles">
+            <input type="search" id="research-search" placeholder="Search research" autocomplete="off" aria-controls="research-articles" aria-describedby="research-search-hint" aria-keyshortcuts="/">
+            <kbd class="search-shortcut" aria-hidden="true">/</kbd>
+            <span class="visually-hidden" id="research-search-hint">Press / to focus search. Press Escape to clear your search.</span>
           </div>
+        </div>
+
+        <div class="library-heading">
+          <h2 id="articles-title">Research articles</h2>
+          <p class="article-count" id="result-count" role="status" aria-live="polite" aria-atomic="true">2 articles</p>
         </div>
 
         <div class="research-grid" id="research-articles">
           <article class="research-card" data-category="policy" data-search="controlled recall memory policy permissions authorization confidentiality retention forgetting deletion time travel historical reconstruction encryption agents learned policies fresh context replay counterfactual experiments cost evaluation MemRSI Fork-and-Flush">
             <a class="research-card-link" href="/research/controlled-recall-memory-policy/" aria-labelledby="policy-title">
-              <div class="card-art policy-art" aria-hidden="true">
-                <div class="policy-art-heading"><span>A question of access</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></div>
-                <p class="policy-art-statement">A record can survive.<br>Access can change.</p>
-                <div class="policy-art-context"><span>Historical context</span><span>Current permissions</span></div>
-              </div>
-              <div class="card-copy">
-                <div class="card-meta"><span class="topic-label">Memory policy</span><time datetime="2026-12-01">1 Dec 2026</time></div>
-                <h3 id="policy-title">Controlled recall<br class="desktop-break"> and memory policy</h3>
-                <p class="card-deck">Reconstruct the past. Apply current permissions.</p>
-                <p class="card-description">What should an agent recall, what may it use, and when is a learned memory policy worth its cost? Explore changing permissions, fresh context and retained history.</p>
-                <span class="card-action">Read the research</span>
+              <p class="research-card-topic">Memory policy</p>
+              <h3 id="policy-title">Controlled recall and memory policy</h3>
+              <p class="research-card-description">What should an agent recall, what may it use, and when is a learned memory policy worth its cost? Explore changing permissions, fresh context and retained history.</p>
+              <div class="research-card-footer">
+                <time datetime="2026-12-01">1 Dec 2026</time>
+                <span class="research-card-action">Read the research</span>
               </div>
             </a>
           </article>
 
           <article class="research-card" data-category="landscape" data-search="ai memory landscape graph database quadrant infographic vendor comparison temporal data foundations agents DuckDB DuckPGQ research sources">
             <a class="research-card-link" href="/research/ai-memory-landscape/" aria-labelledby="landscape-title">
-              <div class="card-art landscape-art"><img src="/research/ai-memory/downloads/AI_Memory_2026-11-30.png?v=2026-12-01-r3" alt="Preview of the AI Memory quadrant infographic. Open the research to inspect the full chart and sources." width="3600" height="2400" loading="lazy" decoding="async"></div>
-              <div class="card-copy">
-                <div class="card-meta"><span class="topic-label">Landscape</span><time datetime="2026-11-30">30 Nov 2026</time></div>
-                <h3 id="landscape-title">The AI memory<br class="desktop-break"> landscape</h3>
-                <p class="card-deck">From data foundations to agent memory.</p>
-                <p class="card-description">Explore the quadrant, compare the scope of each offering, and inspect the evidence behind its placement. Includes sources, qualifications, and corrections.</p>
-                <span class="card-action">Explore the landscape</span>
+              <p class="research-card-topic">Landscape</p>
+              <h3 id="landscape-title">The AI memory landscape</h3>
+              <p class="research-card-description">Explore the quadrant, compare the scope of each offering, and inspect the evidence behind its placement. Includes sources, qualifications, and corrections.</p>
+              <div class="research-card-footer">
+                <time datetime="2026-11-30">30 Nov 2026</time>
+                <span class="research-card-action">Explore the landscape</span>
               </div>
             </a>
           </article>

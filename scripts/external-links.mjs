@@ -4,8 +4,8 @@ export const externalServices = [
   { id: 'github', label: 'GitHub', href: 'https://github.com/LateralThinkingMachine' },
   { id: 'medium', label: 'Medium', href: 'https://lateralthinkingmachines.medium.com/' },
   { id: 'x', label: 'X', href: 'https://x.com/atoposdb' },
-  { id: 'note', label: 'note', href: null },
-  { id: 'zenn', label: 'Zenn', href: null },
+  { id: 'note', label: 'note', href: 'https://note.com/atoposdb' },
+  { id: 'zenn', label: 'Zenn', href: 'https://zenn.dev/atopos' },
 ];
 
 // X: Simple Icons (CC0). Zenn: official zenn-vscode-extension (MIT).

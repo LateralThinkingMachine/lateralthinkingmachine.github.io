@@ -246,6 +246,8 @@ test("every page has the same external destinations and readable Medium links in
     github: ["GitHub", "https://github.com/LateralThinkingMachine"],
     medium: ["Medium", "https://lateralthinkingmachines.medium.com/"],
     x: ["X", "https://x.com/atoposdb"],
+    note: ["note", "https://note.com/atoposdb"],
+    zenn: ["Zenn", "https://zenn.dev/atopos"],
   };
   for (const relative of [...routes.map(locale => `${locale.route.slice(1)}index.html`), ...standalonePages]) {
     const html = read(relative);

@@ -1,0 +1,9 @@
+/* Research consumes the completed homepage's styles without changing them. */
+.research-page { --soft: #f6f7f9; }
+.research-page [hidden] { display: none !important; }
+.research-page input:focus-visible, .research-page select:focus-visible, .research-page [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+.research-publication-note { padding-block: 28px 36px; color: var(--muted); font-size: .875rem; line-height: 1.7; }
+.research-publication-note p + p { margin-top: 12px; }
+@media print {
+  .research-page .global-header, .research-page .header-backdrop, .research-page .site-footer { display: none; }
+}

@@ -1,0 +1,132 @@
+{
+  "revision": "2026-12-01-r3",
+  "research_date": "2026-11-30",
+  "positions": {
+    "neo4j_database": [
+      28,
+      28
+    ],
+    "amazon_neptune_database": [
+      18,
+      35
+    ],
+    "memgraph_context_graph": [
+      86,
+      48
+    ],
+    "tigergraph": [
+      36,
+      25
+    ],
+    "falkordb_graphrag": [
+      56,
+      20
+    ],
+    "arangodb": [
+      18,
+      20
+    ],
+    "surrealdb_surrealkv": [
+      18,
+      58
+    ],
+    "nebulagraph": [
+      16,
+      17
+    ],
+    "janusgraph": [
+      14,
+      31
+    ],
+    "puppygraph_scd2": [
+      28,
+      68
+    ],
+    "helixdb": [
+      44,
+      38
+    ],
+    "relate": [
+      47,
+      83
+    ],
+    "turingdb": [
+      30,
+      58
+    ],
+    "rushdb": [
+      65,
+      63
+    ],
+    "stardog": [
+      24,
+      37
+    ],
+    "graphdb": [
+      43,
+      56
+    ],
+    "terminusdb": [
+      35,
+      60
+    ],
+    "tentris": [
+      14,
+      28
+    ],
+    "xtdb": [
+      13,
+      95
+    ],
+    "raphtory": [
+      17,
+      75
+    ],
+    "graphiti": [
+      78,
+      89
+    ],
+    "zep": [
+      95,
+      92
+    ],
+    "cognee": [
+      85,
+      38
+    ],
+    "redis-agent-memory": [
+      94,
+      29
+    ],
+    "selfgraph": [
+      77,
+      84
+    ],
+    "graphicle": [
+      91,
+      84
+    ],
+    "hindsight": [
+      92,
+      39
+    ],
+    "engram-softmax": [
+      88,
+      39
+    ],
+    "megamemory": [
+      84,
+      28
+    ],
+    "neo4j-agent-memory": [
+      78,
+      65
+    ],
+    "duckdb_duckpgq": [
+      12,
+      15
+    ]
+  },
+  "sha256": "c21d670efb7414ebb1cc89f2f35879e5fdc52268a16763da1e1f196eba6412e6",
+  "meaning": "Editorial positions under this edition's five-band rubric. Coordinates are fixed before label layout and are not benchmark scores."
+}

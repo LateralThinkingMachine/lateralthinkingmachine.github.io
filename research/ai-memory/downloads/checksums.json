@@ -1,0 +1,74 @@
+{
+  "revision": "2026-12-01-r3",
+  "files": [
+    {
+      "path": "AI_Memory_2026-11-30.svg",
+      "bytes": 2043865,
+      "sha256": "7f666a969a8b9fd529bdb39bd37a121b68e9e70d553e621893af0dfaab12d00c"
+    },
+    {
+      "path": "AI_Memory_2026-11-30.png",
+      "bytes": 847526,
+      "sha256": "424da2453d88939a24842b7be46f5def10d89a72754ccadb2d74047ae1fb445a"
+    },
+    {
+      "path": "AI_Memory_2026-11-30_1200.png",
+      "bytes": 314144,
+      "sha256": "233ffafa3c9b3550926037435c3e043afb300a6eaf515749cb93575dd8d79f15"
+    },
+    {
+      "path": "AI_Memory_Research_Companion_2026-11-30.html",
+      "bytes": 2395418,
+      "sha256": "1c69680291b688f4d050b5315f5753afcc0587026505fac2c3ebc6995c0c60e9"
+    },
+    {
+      "path": "AI_Memory_Research_Companion_2026-11-30.md",
+      "bytes": 123023,
+      "sha256": "8f5c9727e274701f4f6f4c3c3f098d53de1d2b0d276519a8241de6982de27e16"
+    },
+    {
+      "path": "AI_Memory_Research_Data_2026-11-30.json",
+      "bytes": 159935,
+      "sha256": "6ba0f5616347a63676f88886c4f78eb219aaa56216e74d01f384948c8f7fe638"
+    },
+    {
+      "path": "AI_Memory_Placement_Table_2026-11-30.csv",
+      "bytes": 100292,
+      "sha256": "03c1ab6dc09a0201968ae021e69a5f62ee0b050ce52c0f44c1db1e96b0b20245"
+    },
+    {
+      "path": "AI_Memory_Placement_Lock_2026-11-30.json",
+      "bytes": 1768,
+      "sha256": "81efdce4fbd3ee1d25682aae12e95009acb3103ddb461a423c36ddd9dd508fa8"
+    },
+    {
+      "path": "AI_Memory_Methodology_2026-11-30.md",
+      "bytes": 4288,
+      "sha256": "566c4569c8722a702905638601de5d35719c362ffa8cc1721cdb2aaf53091d2a"
+    },
+    {
+      "path": "AI_Memory_Pending_and_Excluded_2026-11-30.md",
+      "bytes": 9121,
+      "sha256": "f87b9eb57aa3a2769df5b37d68b334387a588671cf97790310d8c4a3da5fdd4e"
+    },
+    {
+      "path": "AI_Memory_Change_Log_2026-11-30.md",
+      "bytes": 3212,
+      "sha256": "740b5c1ca103e5bd9b0c85352777eabdaa073fe9b6d2e97aff9074c4ef7caa8a"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1734,
+      "sha256": "e2903638420ab621071d2126d7ae7dcac2d5b8f8abfe435711620c37ec45128b"
+    },
+    {
+      "path": "FONT-LICENSE.txt",
+      "bytes": 12559,
+      "sha256": "c2787e2e89b0c3e8d3cc7892613a16d0b4bc74b7b3f5df51499ce46cd481cae7"
+    }
+  ],
+  "excluded": [
+    "checksums.json",
+    "AI_Memory_Complete_Package_2026-11-30.zip"
+  ]
+}

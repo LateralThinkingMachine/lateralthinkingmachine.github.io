@@ -1,49 +1,34 @@
-# AI Memory — revision and correction log
+# AI Memory — public revision and correction log
 
-## Revision 2026-11-30-r2 — 30 November 2026
+## Revision 2026-12-01-r3 — published 1 December 2026
 
-This revision reconciles one product classification and makes the same selected comparison easier to inspect publicly. It does not rerun every external source or execute product acceptance tests.
+Evidence review date: 30 November 2026.
 
-### Redis Agent Memory: Y1 to Y2
+This is a revised editorial edition with a changed roster, several newly explicit offering boundaries and five placement bands. The preceding public edition used four bands. Coordinates are not a like-for-like capability benchmark across these editions.
 
-Official session interfaces return retained message content by session ID and through conversation.transcript. That meets the existing Y2 retained-history threshold. The earlier rationale incorrectly required a historical memory-state query for Y2. TTL and automatic summarization bound the retained raw history; long-term revision tokens and MemoryETL provenance still do not establish Y3 historical-state selection or Y4 independent valid/recorded-time retrieval.
+- Added DuckDB + DuckPGQ as a named database/extension composition.
+- Brought NebulaGraph, JanusGraph and Tentris into the graphic from the researched alternatives.
+- Evaluated FalkorDB GraphRAG SDK separately from the previously plotted FalkorDB database.
+- Moved Memgraph database, FalkorDB database, Omnigraph and Utopia to reference material.
+- Kept TrustGraph pending while its release/backend/interface boundary is reconciled, retaining the prior public graph-history evidence.
+- Made Relate's temporal/provenance recipe stack, RushDB's temporal recipe, and GraphDB's history/experimental Talk to Your Graph configuration explicit. Stardog's current point excludes Voicebox.
+- Expanded Neo4j DB's former self-managed Enterprise scope to Enterprise/eligible AuraDB tiers with first-party GraphRAG building aids, keeping its Agent Memory SDK separate. Tentris uses commercial 1.6.0 documentation in place of the prior 1.2.0 assessment.
+- Reconciled scoped temporal descriptions for Neo4j preferences and Graphicle history, and retained the Hindsight ranking and Redis history/provenance distinctions.
+- Clarified DB as data foundation/graph platform, FW as framework/SDK, and MS as memory system. Graphicle, Hindsight, Softmax Engram and MegaMemory are classified as memory systems; this is not a maturity claim.
+- Kept AtoposDB unscored and in development.
 
-- X4 and x = 0.93 are unchanged.
-- Y changes from Y1 to Y2; editorial y changes from 0.22 to 0.29, the retained-history level already used for Neptune Database and Memgraph Context Graph.
-- Every other product's coordinate and every axis meaning is unchanged.
-- Evidence: [official Sessions docs](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/), [official MemoryETL docs](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/memory-etl/), and the two pinned documentation files in the Redis record. The documentation commit is 159bc5e00cd160f75acc410d81cb0ab4b5a7cda4; it is not a running-service release pin.
+Both public editions contain 31 plotted offerings, but 26 identities continue in the plot and all 26 coordinate pairs differ under the revised rubric. These editorial differences do not imply that every product's capabilities changed. Every new position is locked before annotations are laid out.
 
-Original placement lock: `3a3232a88bd78133ceaa78b06df639c96cab2c5f63232aa0c7b08c7977b4b4e2`.
+The current data contains 31 evaluated offering records and 16 unscored pending/reference entries. Source lists are attached to individual records. This publication does not claim a new runtime assessment of all products.
 
-Revision placement lock: `bf4d6ebbc71dc343bd32f964cf367736f2c5959f76522559d2255ca101445ddf`.
+The JSON includes prior public positions, normalized to 0–100 solely for publication traceability. Interpret differences through the changed rubric and offering boundaries, not as benchmark deltas.
 
-### Interpretation and publication changes
+## Previous public edition — 2026-11-30-r2
 
-- Added selected-offering scope, an explicit dot/offset-label legend and a Memgraph Context Graph connector.
-- Refined the AtoposDB inset to recorded decisions and source versions while retaining development status outside the axes.
-- Added workflow-versus-maturity, temporal-object and qualitative-distance explanations beside the figure.
-- Linked SVG labels to evidence records and provided a stable public evidence URL on the graphic.
-- Added publisher affiliation, downloads, public correction instructions, publication metadata and a public explanation of private starting material.
-- Added a boundary-selection rationale to each full record.
-- Added Mem0, Letta, Supermemory and LangMem as unevaluated coverage candidates, with no bands or coordinates.
-- Added a proposed common evaluation scenario and explicit evidence labels; no execution is claimed.
-- Added initial-fragment opening and search across all record fields and evidence claims.
-
-The data now contains **36 full records, 10 pending/reference/coverage records, 161 primary-evidence entries and 158 distinct evidence URLs**. The four new candidates carry no unverified evidence entries; the two additional links pin the Redis documentation.
-
-## Original edition — 30 November 2026
-
-The first edition contained 31 plotted offerings, 36 full records, six pending/reference records, 159 primary-evidence entries and 156 distinct evidence URLs. Its placement lock remains available as source/placement_lock_original.json. Source coverage and the incomplete six-conversation recovery disclosure are preserved.
+The preceding public edition included a retained-session-history correction for Redis Agent Memory and used four placement bands. Its existing Neo4j preference, Graphicle history, Hindsight ranking and Redis provenance qualifications inform the reconciled records in this edition.
 
 ## Submit a correction
 
-Use [the evidence-correction form](https://github.com/LateralThinkingMachine/atoposdb/issues/new?template=ai-memory-correction.yml) with the title **AI Memory evidence correction: [offering]**. Include the fields below so a challenged claim can be assessed individually.
+Use https://github.com/LateralThinkingMachine/atoposdb/issues/new?template=ai-memory-correction.yml.
 
-1. Offering, edition, deployment and source/version date.
-2. The exact claim or X/Y band being challenged.
-3. Primary documentation, repository pin or a reproducible example.
-4. For time behavior: retained object types, selector/query, correction behavior, retention/deletion and current-permission limits.
-5. For workflow: supplied ingestion, retrieval, scoping, updates and lifecycle interfaces.
-6. The proposed correction and what remains uncertain.
-
-Evidence revisions can change a placement. Label/layout refinements cannot. Any accepted placement change will identify the prior coordinate, revised coordinate, rationale, evidence and new lock in this log.
+Identify the offering, edition/deployment, exact claim, primary source and proposed correction. For temporal claims, state the retained object, selector, correction behavior and retention/access limits. Evidence can change a researched placement; label layout cannot.

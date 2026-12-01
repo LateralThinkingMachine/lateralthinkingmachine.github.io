@@ -193,6 +193,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lateralthinkingmachines.ai/overview/"/>
   </url>
   <url>
-    <loc>https://lateralthinkingmachines.ai/research/ai-memory/</loc>
+    <loc>https://lateralthinkingmachines.ai/research/</loc>
+  </url>
+  <url>
+    <loc>https://lateralthinkingmachines.ai/research/ai-memory-landscape/</loc>
+  </url>
+  <url>
+    <loc>https://lateralthinkingmachines.ai/research/controlled-recall-memory-policy/</loc>
   </url>
 </urlset>

@@ -137,16 +137,16 @@ test("each language has self-canonical metadata and a complete reciprocal altern
   }
 });
 
-test("the sitemap lists translated routes and the English research page without false alternates", () => {
+test("the sitemap lists translated routes and the English research routes without false alternates", () => {
   const sitemap = read("sitemap.xml");
   const entries = elements(sitemap, "url");
-  const researchUrl = origin + "/research/ai-memory/";
-  assert.equal(entries.length, routes.length + 1);
-  assert.deepEqual(entries.map(entry => text(elements(entry.body, "loc")[0].body)).sort(), [...routes.map(locale => origin + locale.route), researchUrl].sort());
+  const researchUrls = ["/research/", "/research/ai-memory-landscape/", "/research/controlled-recall-memory-policy/"].map(route => origin + route);
+  assert.equal(entries.length, routes.length + researchUrls.length);
+  assert.deepEqual(entries.map(entry => text(elements(entry.body, "loc")[0].body)).sort(), [...routes.map(locale => origin + locale.route), ...researchUrls].sort());
   for (const entry of entries) {
     const links = tags(entry.body, "xhtml:link");
     const url = text(elements(entry.body, "loc")[0].body);
-    if (url === researchUrl) {
+    if (researchUrls.includes(url)) {
       assert.equal(links.length, 0, "research has no translated counterparts");
       continue;
     }

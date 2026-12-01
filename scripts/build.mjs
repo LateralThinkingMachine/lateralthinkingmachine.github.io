@@ -49,6 +49,6 @@ for (const locale of locales) {
     await writeFile(path.join(directory, 'index.html'), render(layout));
   }
 }
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${pages.flatMap(page => locales.map(l => `  <url>\n    <loc>${origin}${route(l, page)}</loc>\n${alternateEntries(page).map(a => `    <xhtml:link rel="alternate" hreflang="${a.tag}" href="${a.url}"/>`).join('\n')}\n  </url>`)).join('\n')}\n  <url>\n    <loc>${origin}/research/ai-memory/</loc>\n  </url>\n</urlset>\n`;
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${pages.flatMap(page => locales.map(l => `  <url>\n    <loc>${origin}${route(l, page)}</loc>\n${alternateEntries(page).map(a => `    <xhtml:link rel="alternate" hreflang="${a.tag}" href="${a.url}"/>`).join('\n')}\n  </url>`)).join('\n')}\n  <url>\n    <loc>${origin}/research/</loc>\n  </url>\n  <url>\n    <loc>${origin}/research/ai-memory-landscape/</loc>\n  </url>\n  <url>\n    <loc>${origin}/research/controlled-recall-memory-policy/</loc>\n  </url>\n</urlset>\n`;
 await writeFile(path.join(root, 'sitemap.xml'), sitemap);
 console.log(`Generated ${locales.length * pages.length} static pages and sitemap.xml.`);

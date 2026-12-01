@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Controlled recall and memory policy | Lateral Thinking Machines</title>
+  <meta name="description" content="Reconstruct the past while applying current permissions. Research on controlled recall, memory policy, derived information, forgetting and encrypted computation for AI agents.">
+  <meta name="author" content="Lateral Thinking Machines">
+  <link rel="canonical" href="https://lateralthinkingmachines.ai/research/controlled-recall-memory-policy/">
+  <link rel="icon" type="image/png" href="/favicon-layered-l.png">
+  <link rel="stylesheet" href="/research/controlled-recall-memory-policy/article.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Lateral Thinking Machines">
+  <meta property="og:title" content="Controlled recall and memory policy">
+  <meta property="og:description" content="Reconstruct the past. Apply current permissions. Why retained memory, authorized use and current context need separate rules.">
+  <meta property="og:url" content="https://lateralthinkingmachines.ai/research/controlled-recall-memory-policy/">
+  <meta property="og:image" content="https://lateralthinkingmachines.ai/research/controlled-recall-memory-policy/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Controlled recall and memory policy. Reconstruct the past. Apply current permissions. Lateral Thinking Machines research.">
+  <meta property="article:published_time" content="2026-12-01">
+  <meta property="article:modified_time" content="2026-12-01">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@AtoposDB">
+  <meta name="twitter:title" content="Controlled recall and memory policy">
+  <meta name="twitter:description" content="Reconstruct the past. Apply current permissions.">
+  <meta name="twitter:image" content="https://lateralthinkingmachines.ai/research/controlled-recall-memory-policy/social.png">
+  <meta name="twitter:image:alt" content="Controlled recall and memory policy. Reconstruct the past. Apply current permissions.">
+  <script src="/research/controlled-recall-memory-policy/example.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Controlled recall and memory policy","description":"Reconstruct the past while applying current permissions. Research on controlled recall and memory policy for AI agents.","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Organization","name":"Lateral Thinking Machines","url":"https://lateralthinkingmachines.ai/"},"publisher":{"@type":"Organization","name":"Lateral Thinking Machines","url":"https://lateralthinkingmachines.ai/"},"mainEntityOfPage":"https://lateralthinkingmachines.ai/research/controlled-recall-memory-policy/","image":"https://lateralthinkingmachines.ai/research/controlled-recall-memory-policy/social.png","inLanguage":"en","isAccessibleForFree":true}</script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to article</a>
+  <header class="site-header wrap">
+    <a class="brand" href="/" aria-label="Lateral Thinking Machines home"><img src="/assets/ltm-logo-monochrome.svg" width="155" height="58" alt="Lateral Thinking Machines"></a>
+    <nav aria-label="Main navigation"><a href="/research/">Research</a><a href="/overview/">About AtoposDB</a><a href="https://x.com/AtoposDB">@AtoposDB</a></nav>
+  </header>
+  <main id="main" class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/research/">Research</a><span aria-hidden="true">/</span><span>Memory policy</span></nav>
+    <header class="article-header">
+      <p class="eyebrow">Memory policy · Research essay</p>
+      <h1>Controlled recall<br> and memory policy</h1>
+      <p class="subtitle">Reconstruct the past. Apply current permissions.</p>
+      <p class="lede">An AI agent may need old evidence to explain a decision. That does not give it permission to reveal everything it could access when the decision was made.</p>
+      <p class="byline">Lateral Thinking Machines <span aria-hidden="true">·</span> <time datetime="2026-12-01">1 December 2026</time> <span aria-hidden="true">·</span> <span id="reading-time">18 minute read</span></p>
+      <div class="thesis"><p><strong>Our design principle:</strong> select the historical information the question requires, then serve only what the current request is authorized to use and disclose. The date of the evidence and the authority to reveal it are separate decisions.</p></div>
+    </header>
+
+    <div class="article-layout">
+      <aside class="contents"><nav aria-label="On this page"><p>On this page</p><ol>
+        <li><a href="#old-decision">An old decision, a new request</a></li>
+        <li><a href="#controlled-recall">What controlled recall means</a></li>
+        <li><a href="#memory-policy">What a memory policy decides</a></li>
+        <li><a href="#fresh-context">A fresh attempt, a retained record</a></li>
+        <li><a href="#two-times">Two time questions</a></li>
+        <li><a href="#derived-memory">The summary still remembers</a></li>
+        <li><a href="#replay">Inspection, replay and experiments</a></li>
+        <li><a href="#current-policy">How current is current?</a></li>
+        <li><a href="#encryption">Where encryption helps</a></li>
+        <li><a href="#learned-policy">When is a learned policy worth it?</a></li>
+        <li><a href="#atoposdb">Why this matters for AtoposDB</a></li>
+        <li><a href="#questions">Questions worth testing</a></li>
+        <li><a href="#sources">Sources and scope</a></li>
+      </ol></nav></aside>
+
+      <article class="prose">
+        <section id="old-decision">
+          <h2>An old decision, a new request</h2>
+          <p>Consider a fictional product launch. A team approves a $100,000 budget using a forecast of 50,000 orders. The forecast is later corrected to 5,000. Months later, someone asks an agent to explain the original approval.</p>
+          <p>A useful answer needs the evidence version associated with the decision. It also needs to respect changes in who may inspect that evidence. A former team member and a newly authorized reviewer can ask exactly the same historical question and legitimately receive different views.</p>
+          <ol class="timeline" aria-label="Illustrative project timeline">
+            <li><time datetime="2026-03-04">4 March</time><div><strong>A decision is recorded.</strong><p>The forecast says 50,000 orders. A $100,000 launch budget is approved.</p></div></li>
+            <li><time datetime="2026-03-18">18 March</time><div><strong>The evidence is corrected.</strong><p>The forecast for the same launch is revised to 5,000 orders.</p></div></li>
+            <li><time datetime="2026-06-01">1 June</time><div><strong>Access changes.</strong><p>A team member loses access to the project. A separate reviewer receives access to retained project history.</p></div></li>
+            <li><time datetime="2026-07-01">1 July</time><div><strong>Someone asks about March.</strong><p>The historical view must be selected under the permissions that apply to this request.</p></div></li>
+          </ol>
+          <p><strong>Time travel must not restore revoked access.</strong> Equally, a reviewer authorized today may be allowed to inspect records from before they joined. Ordinary historical access should follow the current policy, including any explicit date restrictions that policy imposes.</p>
+          <p>Asking who <em>was entitled</em> to see the data in March is a different investigation. Historical entitlement can be evidence, but inspecting it still requires present authority.</p>
+
+          <div class="example" id="policy-example">
+            <div class="example-heading"><p class="eyebrow">Explore the distinction</p><h3>The same history, a different permitted view</h3></div>
+            <p class="example-note">A fictional teaching example. These controls illustrate a policy; they are not a live AtoposDB demonstration or an access-control implementation.</p>
+            <div class="example-controls" hidden>
+              <div><label for="example-person">Who is asking on 1 July?</label><select id="example-person"><option value="reviewer">Reviewer with current access</option><option value="former">Former member with revoked access</option></select></div>
+              <div><label for="example-view">Which view is requested?</label><select id="example-view"><option value="then">Recorded as of 4 March</option><option value="corrected">Corrected account of the same launch</option></select></div>
+            </div>
+            <div class="example-result" aria-live="polite" aria-atomic="true">
+              <p class="result-label" id="example-label">Current access permits this view</p>
+              <h4 id="example-title">Recorded as of 4 March</h4>
+              <p id="example-output">The retained forecast version says 50,000 orders. The associated budget approval is $100,000. The later correction does not belong inside this earlier recorded view.</p>
+              <p class="example-note" id="example-boundary">This reconstructs the database record. It does not prove what a particular person or agent received.</p>
+            </div>
+            <noscript><p class="example-note">For the former member, the current policy denies both views. For the authorized reviewer, the corrected view shows 5,000 orders while retaining the original $100,000 approval as an event to review.</p></noscript>
+          </div>
+        </section>
+
+        <section id="controlled-recall">
+          <h2>What controlled recall means</h2>
+          <p>We use <strong>controlled recall</strong> to mean selecting relevant information for a person, agent or task within the access, confidentiality and lifecycle rules applicable to that request. It is a working definition for this research, not a claim that one industry standard defines the term.</p>
+          <p>Authorization sets the permitted boundary. Relevance helps select useful material within it. A memory does not gain permission because it would improve an answer, and a previous successful retrieval is not a permanent access grant.</p>
+          <p>The distinction becomes concrete when an agent starts a new session. Eligible work can persist: objectives, accepted decisions, source references, corrections and unresolved questions. The next session should receive the authorized context needed to continue, with consequential gaps made clear where disclosure permits. Retaining a larger history does not require putting all of it into every prompt.</p>
+          <p>For multiple agents, the goal is consistent evidence references and consistent policy enforcement. Two agents with different roles need not receive identical information. A handoff should establish what the receiving agent may use now, rather than inherit the sender’s access by implication.</p>
+          <p>Permission-aware retrieval already has concrete implementations. Microsoft’s Azure AI Search documentation describes query-time permission checks and requires generated chunks to retain relevant permission metadata and source context. Its documentation also makes synchronization limits explicit. That supports a narrower lesson: storing permissions beside data is useful only when retrieval uses them with the required freshness. <a class="cite" href="#source-1" aria-label="Source 1">[1]</a></p>
+        </section>
+
+        <section id="memory-policy">
+          <h2>What a memory policy decides</h2>
+          <p>A <strong>memory policy</strong> states how information may be retained, selected, used, disclosed and removed. Treating all of those operations as one “remember or forget” switch hides decisions that users need to understand.</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Memory policy decisions"><table>
+            <thead><tr><th scope="col">Decision</th><th scope="col">Question the policy must answer</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Retain</th><td>May the information remain stored, for what purpose, and for how long?</td></tr>
+              <tr><th scope="row">Discover</th><td>May this participant learn that a record exists, or inspect its title and metadata?</td></tr>
+              <tr><th scope="row">Recall</th><td>May its contents enter this person’s or agent’s current context?</td></tr>
+              <tr><th scope="row">Select a historical view</th><td>Which period and recorded version does the question concern?</td></tr>
+              <tr><th scope="row">Compute with</th><td>May this operation use the information, even if the original contents remain hidden?</td></tr>
+              <tr><th scope="row">Disclose</th><td>May this recipient receive the original contents or a particular derived result?</td></tr>
+              <tr><th scope="row">Reuse a derivative</th><td>May a summary, cached answer, export or learned artifact be used again?</td></tr>
+              <tr><th scope="row">Expire or erase</th><td>What becomes unavailable, when, and across which managed copies and derivatives?</td></tr>
+            </tbody>
+          </table></div>
+          <p><strong>Retained but unavailable to this request</strong> is a meaningful state. A protected record may be excluded from today’s recall and remain available for a later authorized task. A future question’s relevance does not, by itself, restore permission.</p>
+          <p>Forgetting needs equally precise language. Trimming a prompt, replacing a conversation with a summary, withdrawing a record from retrieval and erasing retained copies are different operations. LangChain’s documentation, for example, separately describes trimming messages, deleting messages from graph state and summarizing earlier conversation. None of those labels alone establishes removal from every backup, export or derivative. <a class="cite" href="#source-2" aria-label="Source 2">[2]</a></p>
+          <p>Deleting a retrieval record also does not establish that information has been removed from a model trained on it. If learned artifacts are in scope, the policy needs a separate restriction, rebuilding or unlearning claim supported by evidence. The interface should say which action occurred.</p>
+        </section>
+
+        <section id="fresh-context">
+          <h2>A fresh attempt can keep the project record</h2>
+          <p>Starting again need not mean discarding everything the project has learned. A new attempt can receive the governing requirements, accepted corrections, a selected candidate and the status of previous actions, while receiving a different selection of exploratory history.</p>
+          <p><em>Fork-and-Flush</em> explores this distinction by starting parallel continuations with inherited workspaces and fresh chat contexts. <em>Scaling Discovery Requires Forgetting</em> tests a reset that gives the agent its best candidate, the candidate’s score and instructions, while removing earlier candidate history from the agent-visible working state. These studies examine different interventions on specific discovery workloads; neither establishes a universal rule to expose all history or erase every external archive. <a class="cite" href="#source-9" aria-label="Source 9">[9]</a> <a class="cite" href="#source-10" aria-label="Source 10">[10]</a></p>
+          <p>The important experimental question is <strong>what can this attempt receive, initially and later?</strong> Leaving a record out of the first prompt does not exclude it from the attempt if a subsequent search, tool call, summary or file can reintroduce it. The selection policy needs to describe those later routes as well as the starting input.</p>
+          <p>That policy operates within authorization. It may withhold an otherwise permitted failed attempt to test a fresh approach; it cannot grant access to a restricted source. Agents can share applicable facts, constraints and corrections while exploring different hypotheses. Consistency does not require identical exploratory inputs.</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Evidence about memory use"><table>
+            <thead><tr><th scope="col">Observation</th><th scope="col">What it establishes</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Retained and eligible</th><td>A version exists and is permitted for the stated operation. This does not establish selection.</td></tr>
+              <tr><th scope="row">Selected and assembled</th><td>The context-building process chose material. Later transformations can still change what reaches the agent.</td></tr>
+              <tr><th scope="row">Delivered</th><td>Evidence records the input at a declared boundary. Exposure does not prove understanding or correct use.</td></tr>
+              <tr><th scope="row">Applied and accepted</th><td>An independently assessed output or action uses the material correctly and satisfies the task.</td></tr>
+            </tbody>
+          </table></div>
+          <p>For a fresh session, a useful outcome might be continuing the correct unfinished task, applying a correction and avoiding an already completed action. Merely recovering the old conversation would not establish that outcome. An action with an uncertain result still needs reconciliation before another attempt repeats it.</p>
+        </section>
+
+        <section id="two-times">
+          <h2>Two time questions, plus current authority</h2>
+          <p>A historical question can refer to <strong>when an assertion was said to apply</strong> or <strong>when the database recorded that assertion</strong>. Bitemporal systems distinguish these as valid time and system time. XTDB’s documentation uses this distinction to separate corrected historical data from an earlier recorded perspective. Validity here is an assertion about applicability, not independent proof that the claim was true. <a class="cite" href="#source-3" aria-label="Source 3">[3]</a></p>
+          <p>In the launch example, both forecasts concern the same launch period. An earlier recorded view contains 50,000 orders. A later, corrected account contains 5,000. Both can be useful, but they answer different questions.</p>
+          <p>Applying today’s access policy must not silently import later business knowledge into a view labeled “recorded as of 4 March.” If a later correction is useful and authorized, show it separately and label when it entered the record.</p>
+          <p>There is a further distinction: the database record does not prove what an agent saw. To explain a particular response, the system needs evidence of the actual input supplied at the relevant boundary. Even a captured input establishes exposure, not understanding or correct use.</p>
+          <p>This matters when a message is edited after another agent replies. The reply should remain associated with the version it answered. Otherwise, the current thread can make an appropriate response look like an error. Revealing that earlier message version still depends on current permission.</p>
+          <p>Existing databases illustrate why history and security must be configured deliberately. SQL Server supports temporal tables with row-level security, but its documentation says the predicates on the current table are not automatically copied to its history table. Both need the applicable policy. This is a configuration responsibility, not evidence that SQL Server cannot secure history. <a class="cite" href="#source-4" aria-label="Source 4">[4]</a></p>
+        </section>
+
+        <section id="derived-memory">
+          <h2>The source is restricted. The summary still remembers.</h2>
+          <p>Imagine that the forecast document becomes restricted, while yesterday’s agent summary still contains its numbers. Blocking the document alone leaves a second route to the same information.</p>
+          <p>The same question applies to a cached answer, a retrieved passage, an embedding, a restored conversation or an exported report. A derivative should not be assumed safe because it has a different format or omits a citation. Research on embedding inversion has recovered source text and personal information under evaluated conditions. That does not establish universal recoverability, but it does rule out treating vectors as inherently anonymous. <a class="cite" href="#source-5" aria-label="Source 5">[5]</a></p>
+          <p>Our design requirement is that restrictions govern future managed reuse of source-dependent material. A saved answer needs a current disclosure decision before it is shown again. If a summary combines several sources, removing one source’s name may be insufficient: its information may still shape the recommendation.</p>
+          <p>A policy can explicitly permit a limited derived output while denying raw access. For example, an approved calculation could return an aggregate without releasing individual records. That is a separate permission, with its own disclosure conditions. An excluded source should not quietly influence an ordinary answer simply because the system retained it.</p>
+          <p>Explanation itself needs care. “Three confidential files were omitted” reveals a count and their existence. Sometimes a generic statement that the request cannot be fulfilled is the only permitted explanation. Where partial coverage can be disclosed, the answer should make its limits clear.</p>
+          <p>A restricted graph also needs to preserve the meaning of its relationships. Hiding an intermediate record must not invent a direct relationship between its visible neighbors. A relationship that was not returned is not proof that none existed. Even a marker showing a gap needs permission to reveal that gap.</p>
+          <p>Dependency evidence determines what else needs review. A summary based only on a restricted source may require withholding or recomputation; independently supported work can remain useful. Chronological order alone does not establish dependence. Where provenance is incomplete, the system must limit its claim about excluding every derivative.</p>
+          <p>Corrections add another important case. If a newer accepted correction cannot be disclosed, that restriction must not silently restore the superseded value as current. The current answer may need to become narrower. An authorized historical question about the earlier recorded value remains a separate operation.</p>
+        </section>
+
+        <section id="replay">
+          <h2>Inspection, replay and a new experiment</h2>
+          <p>Looking back can serve several purposes. Each requires different evidence, and each remains subject to current access rules.</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Historical inspection, reproduction and counterfactual evaluation"><table>
+            <thead><tr><th scope="col">Purpose</th><th scope="col">Question being asked</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Historical inspection</th><td>What retained records and delivery observations describe the original event?</td></tr>
+              <tr><th scope="row">Controlled reproduction</th><td>Can a computation be rerun with sufficiently compatible inputs, tools, models and external conditions?</td></tr>
+              <tr><th scope="row">Counterfactual experiment</th><td>What happens in a new run when an earlier memory or selection decision changes?</td></tr>
+            </tbody>
+          </table></div>
+          <p>Suppose a later recommendation was derived from a memory we now want to exclude. Keeping that recommendation unchanged while claiming to remove the memory’s contribution can leave the experiment internally inconsistent. The protocol must say whether dependent material is recomputed, withheld or deliberately held fixed—and what that choice allows the experiment to conclude.</p>
+          <p>Newly generated outputs belong to the experiment. They must not replace the record of what originally happened. Likewise, inferring an unavailable document’s likely contents from surrounding evidence produces a new inference, with its own support and uncertainty; it does not recover the original document and is not an automatic route around a disclosure restriction.</p>
+          <p>An erased source or unavailable model version can prevent exact reproduction. A sufficiently specified new experiment may still be possible using the remaining permitted inputs. Its scope and limitations should remain visible, including any model state or external effects beyond the controlled boundary.</p>
+        </section>
+
+        <section id="current-policy">
+          <h2>How current is “current”?</h2>
+          <p>Access can change while a query is running, a response is cached or an agent is waiting to receive context. A useful policy needs an explicit answer to when a revocation becomes enforceable and what happens to work already in progress.</p>
+          <p>Google’s Zanzibar paper demonstrates why ordering matters: an authorization check based on stale permissions can disclose content after access has been removed. Its consistency model connects permission changes and content changes. It supplies evidence for treating authorization freshness as part of correctness; it is not a proof that every distributed application can revoke every copy instantly. <a class="cite" href="#source-6" aria-label="Source 6">[6]</a></p>
+          <p>Our application of that research is to require clear boundaries for retrieval, dispatch to an agent and later release of an answer. If the required authority cannot be established, the affected release should pause or fail according to the declared policy. A frozen historical dataset is not a frozen permission grant.</p>
+          <p>For the intended AtoposDB behavior, an effective revocation must govern a queued prompt or result before its managed delivery, even if it was assembled earlier. Older schemas and classifications need compatible policy interpretation too. An inability to evaluate the current rule safely should narrow or withhold the result, rather than be treated as permission.</p>
+          <p>Revocation also has practical limits. A system can control future access and reuse through the interfaces it manages. It cannot retrieve information someone has already copied outside those interfaces. Offline participants need an explicit access lifetime and reconnection rule; an unreachable device cannot be promised immediate remote enforcement.</p>
+          <p>These limits should shape the product contract. “Current permissions” is a promise to define and test, not a substitute for a synchronization and in-flight-work policy.</p>
+        </section>
+
+        <section id="encryption">
+          <h2>Where homomorphic encryption helps</h2>
+          <p>Keeping information stored while withholding it from current recall does not automatically require homomorphic encryption. Retention and access controls can define that separation. Encryption can protect the stored material under a stated key and threat model.</p>
+          <p><strong>Our practical starting point is encrypted retention with controlled key access.</strong> Conventional approaches such as envelope encryption protect data-encryption keys with other keys; Google Cloud documents this established pattern. The additional task is to authorize use and disclosure through the managed interfaces. A key being available to a trusted component does not make every requested recall permissible. <a class="cite" href="#source-13" aria-label="Source 13">[13]</a></p>
+          <p><strong>Homomorphic encryption addresses a different requirement:</strong> performing supported computations on encrypted inputs without first exposing their plaintext to the computing party. The result can remain encrypted for an authorized decryptor. Microsoft SEAL documents substantial performance and data-size overhead, which makes the particular workload important. <a class="cite" href="#source-7" aria-label="Source 7">[7]</a></p>
+          <p>The capability range is broader than simple arithmetic. OpenFHE documents comparisons through scheme switching, functional bootstrapping and multiparty extensions. A blanket claim that encrypted computation cannot support comparisons would therefore be inaccurate. <a class="cite" href="#source-8" aria-label="Source 8">[8]</a></p>
+          <p>Our research conclusion is narrower: evaluate a specific computation, its required precision, latency, storage cost, key custody and permitted output. Encryption does not itself decide who may request the calculation, who may decrypt its result or whether that result reveals more than the policy allows.</p>
+          <p>For controlled recall, three permissions must remain separate: retaining protected information, using it in an approved computation, and disclosing the result. Any claim that a general agent can reason privately over an entire encrypted memory needs evidence for that complete workload. The public sources above do not establish that capability for AtoposDB.</p>
+          <p><strong>Unreadable does not mean uninvolved.</strong> If protected information affects a similarity score, a selected document or an answer, the computation has used it. That may be authorized confidential computation, but it cannot be described as an experiment excluding that information’s contribution.</p>
+        </section>
+
+        <section id="learned-policy">
+          <h2>When is a learned memory policy worth it?</h2>
+          <p>Some recall choices can follow deterministic rules. Other choices—ranking evidence, choosing a summary, refreshing context or allocating exploration—may benefit from learning. Those choices must remain within fixed permissions and the task’s governing constraints. A policy’s estimate of relevance cannot redefine accepted corrections or authorize a new disclosure.</p>
+          <p><em>MemRSI</em> studies learned memory management and changes to its training procedure for multimodal, long-term conversational memory. Its reported gains concern its evaluated benchmarks and configurations. They motivate investigation; they do not establish an AtoposDB result or guarantee improvement for every task. <a class="cite" href="#source-12" aria-label="Source 12">[12]</a></p>
+          <p>Bespoke Labs’ analysis of idea basins supplies a related caution. It groups candidate artifacts by judged similarity and observes an association between exploring a different approach and improvement. That is useful evidence about the studied runs, not proof that forcing novelty causes a better result or that a cluster boundary reveals a model’s internal reasoning. <a class="cite" href="#source-11" aria-label="Source 11">[11]</a></p>
+          <div class="thesis"><p><strong>Our central evaluation question:</strong> Does a learned memory policy improve useful downstream work enough to justify its additional cost and operational complexity?</p></div>
+          <p>For that question, useful work means an accepted task outcome under the required evidence, permissions and constraints. A shorter prompt, a larger memory bank or a more diverse set of attempts is an intermediate observation. A policy that improves average scores while losing rare but essential corrections may still be unsuitable for the affected workload.</p>
+          <p>We would compare capable deterministic and learned policies over equivalent eligible evidence, then assess the selected policy on independent tasks. A separate comparison is needed to attribute any benefit to AtoposDB’s database and workflow rather than to a stronger model, more preparation or a larger budget. A capable implementation using versioned files and selective retrieval is a meaningful alternative to evaluate.</p>
+          <p>The cost calculation needs the full route: preparation, model calls, training where relevant, experiments, retrieval, storage, maintenance, failed attempts and human review. For example, Fork-and-Flush’s credit accounting meters model tokens while solver execution and training jobs consume no credits. That comparison does not establish equal total computational cost. <a class="cite" href="#source-9" aria-label="Source 9">[9]</a></p>
+          <p>Policies should also be tested after evidence, permissions, models or task distributions change. The result may justify adopting a policy for a narrow workload, keeping a simpler route, or deferring the learned component. Each is a useful research outcome.</p>
+        </section>
+
+        <section id="atoposdb">
+          <h2>Why this matters for AtoposDB</h2>
+          <p>AtoposDB’s product direction is a native temporal graph database with an embedded engine, a database service and an integrated workspace for people and agents. We intend it to support transactional work (OLTP) and analytical work (OLAP), including investigation of retained history. Optional memory-selection and exploration capabilities should add value while preserving the database’s independent usefulness.</p>
+          <p>We are building AtoposDB around a practical question: <strong>when evidence changes, which decisions need review?</strong> Answering it requires a useful connection between evidence versions, recorded decisions, subsequent corrections and the work that depends on them.</p>
+          <p>Controlled recall adds a necessary condition: people and agents must be able to inspect that history within the permissions that apply now. The intended benefit is a coherent investigation workflow—recover the relevant version, understand the change and continue authorized work—without repeatedly assembling those relationships from disconnected records.</p>
+          <p>Existing databases, authorization services and agent frameworks supply important parts of this workflow. Our design hypothesis is that maintaining their relationship as one consistent user experience can reduce the work required to review and resume a decision. That benefit needs implementation evidence and comparison with competent existing approaches.</p>
+          <p>A credible historical answer may be a permitted subset of retained history. If a required source was erased or can no longer be disclosed, the system should acknowledge the resulting limitation where allowed. It should not substitute newer material and label the answer an exact replay. Reconstructing evidence also does not promise reproduction of an identical model response.</p>
+          <aside class="status-note"><p><strong>Development status.</strong> AtoposDB is in development. This article states public research conclusions and intended product behavior. It does not announce a released controlled-recall feature, a homomorphic-encryption integration or independently verified end-to-end guarantees.</p></aside>
+        </section>
+
+        <section id="questions">
+          <h2>Questions worth testing</h2>
+          <p>These are the practical questions we think a memory system should answer before a team depends on its historical recall:</p>
+          <ol class="questions">
+            <li><strong>Which history is being reconstructed?</strong> Is this the earlier database record, a corrected view of that period or a newly computed analysis?</li>
+            <li><strong>Whose current authority governs the answer?</strong> Does the check cover the requesting person, acting agent, task and intended recipient?</li>
+            <li><strong>What changes after access is revoked?</strong> Are saved contexts, summaries, caches and in-flight deliveries covered, and within what boundary?</li>
+            <li><strong>What does “forget” do?</strong> Does it trim input, restrict reuse, expire retention or erase specified managed copies and derivatives?</li>
+            <li><strong>Can protected data influence an output?</strong> Is that use explicitly authorized, and is release of the result separately permitted?</li>
+            <li><strong>What can the system actually prove?</strong> Can it distinguish retained information, selected context, delivered input and correct application?</li>
+            <li><strong>What happens when history is incomplete?</strong> Does the answer disclose permitted coverage limits without revealing hidden records?</li>
+            <li><strong>What remains retrievable after a reset?</strong> Do tools, summaries and other agents respect the declared context-selection experiment?</li>
+            <li><strong>What does the policy improve?</strong> Does it help complete independently accepted work, including rare constraints and corrections, at a justified full cost?</li>
+            <li><strong>What makes the result generalize?</strong> Do changes in language, model, task or retained history require a narrower claim or a fresh evaluation?</li>
+          </ol>
+          <p>Useful tests should cover successful authorized recall as well as denials. Include a newly authorized reviewer, a revoked participant, a later correction, a stale summary, an offline agent and unavailable historical material. Measure whether the returned answer remains useful within the allowed evidence.</p>
+          <p>We will keep updating this research as evidence changes, and correct conclusions that do not hold. The question we want to make easier to answer is simple: <strong>what may this person or agent use, for this task, now—and which version of the past does it describe?</strong></p>
+        </section>
+
+        <section id="sources" class="sources">
+          <h2>Sources and scope</h2>
+          <p>Primary papers and official documentation reviewed on <time datetime="2026-12-01">1 December 2026</time>. The policy taxonomy and fictional scenario are our synthesis. The cited systems establish their own documented behavior; they do not qualify AtoposDB’s implementation. No runtime benchmark was performed for this essay.</p>
+          <ol>
+            <li id="source-1"><a href="https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview">Microsoft: Document-level access control in Foundry IQ (Azure AI Search)</a><p>Query-time permissions, preservation of permission metadata through chunking, and synchronization limits. Availability depends on the documented feature and data source.</p></li>
+            <li id="source-2"><a href="https://docs.langchain.com/oss/python/langchain/short-term-memory">LangChain: Short-term memory</a><p>Distinct operations for trimming, deleting and summarizing messages. This is not a universal erasure contract.</p></li>
+            <li id="source-3"><a href="https://docs.xtdb.com/about/time-in-xtdb.html">XTDB: Time in XTDB</a><p>Valid time, system time and the distinction between corrected history and an earlier recorded perspective.</p></li>
+            <li id="source-4"><a href="https://learn.microsoft.com/en-us/sql/relational-databases/security/row-level-security?view=sql-server-ver17">Microsoft: Row-level security</a><p>Temporal-table considerations: current and history tables need their respective security predicates.</p></li>
+            <li id="source-5"><a href="https://arxiv.org/abs/2310.06816">Morris et al.: Text Embeddings Reveal (Almost) As Much As Text</a><p>EMNLP 2023. Embedding-inversion results under the paper’s evaluated models, data and attack conditions.</p></li>
+            <li id="source-6"><a href="https://www.usenix.org/conference/atc19/presentation/pang">Pang et al.: Zanzibar: Google’s Consistent, Global Authorization System</a><p>USENIX ATC 2019. Authorization consistency and ordering of permission and content changes.</p></li>
+            <li id="source-7"><a href="https://github.com/microsoft/SEAL">Microsoft SEAL: official project documentation</a><p>Encrypted computation, encrypted outputs and workload-specific costs. Its library-specific limits should not be generalized to every FHE system.</p></li>
+            <li id="source-8"><a href="https://github.com/openfheorg/openfhe-development">OpenFHE: official project documentation</a><p>Supported schemes, comparisons, functional bootstrapping and multiparty capabilities. No AtoposDB integration is implied.</p></li>
+            <li id="source-9"><a href="https://arxiv.org/abs/2610.07447">Cai et al.: Fork-and-Flush: Escaping Idea Basins in Autoresearch Agents</a><p>October 2026 preprint. Fresh chat contexts with inherited workspaces on 13 research and engineering tasks. Its model-token credit budget excludes solver and training-job costs.</p></li>
+            <li id="source-10"><a href="https://arxiv.org/abs/2610.20563">Tan et al.: Scaling Discovery Requires Forgetting</a><p>October 2026 preprint. A reset retaining only the best candidate, its score and instructions, evaluated on four discovery tasks. Retained experiment records are distinct from the working state exposed after a reset.</p></li>
+            <li id="source-11"><a href="https://bespokelabs.ai/blog/how-models-explore-ideas">Bespoke Labs: How models explore ideas</a><p>November 2026 primary analysis of candidate similarity and exploration. Observational associations and judged clusters do not establish a general causal benefit from novelty.</p></li>
+            <li id="source-12"><a href="https://arxiv.org/abs/2611.36706">Liu et al.: MemRSI: Learning Self-Improving Memory Agents via Recursive Policy-Harness Evolution</a><p>November 2026 preprint on personal multimodal memory policies and their training procedure. Benchmark results do not qualify AtoposDB or establish complete operational savings.</p></li>
+            <li id="source-13"><a href="https://docs.cloud.google.com/kms/docs/envelope-encryption">Google Cloud: Envelope encryption</a><p>Conventional protection of data-encryption keys with wrapping keys. Storage protection and permission to recall remain separate concerns.</p></li>
+          </ol>
+        </section>
+
+        <aside class="related"><p class="eyebrow">Continue the research</p><h2><a href="/research/ai-memory-landscape/">AI Memory landscape</a></h2><p>Explore the comparative map, declared offering boundaries, evidence records and correction log.</p><a href="/research/">Browse all research</a></aside>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer wrap"><p>© 2026 Lateral Thinking Machines</p><nav aria-label="Footer"><a href="/research/">All research</a><a href="https://x.com/AtoposDB">@AtoposDB</a><a href="#top">Back to top</a></nav></footer>
+</body>
+</html>

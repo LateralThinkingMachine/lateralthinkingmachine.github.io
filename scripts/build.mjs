@@ -1,6 +1,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { renderExternalLinks, updateExternalLinks } from './external-links.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const origin = 'https://lateralthinkingmachines.ai';
@@ -32,6 +33,8 @@ for (const locale of locales) {
     const languageLinks = locales.map(l => `<li><a href="${route(l, page)}" lang="${l.tag}" hreflang="${l.tag}"${l.tag === locale.tag ? ' aria-current="page"' : ''}><span class="language-name">${l.name}</span><span class="language-detail" lang="${l.tag === 'pt-BR' ? 'pt-BR' : 'en'}">${l.detail}</span>${l.tag === locale.tag ? `<span class="language-current" lang="${locale.tag}">${escape(copy.currentLanguage)}</span>` : ''}</a></li>`).join('\n            ');
     const raw = {
       alternateLinks, languageLinks,
+      headerExternalLinks: renderExternalLinks('header', copy.xProfileLabel),
+      footerExternalLinks: renderExternalLinks('footer', copy.xProfileLabel),
       homeCurrent: overview ? '' : 'aria-current="page"',
       overviewCurrent: overview ? 'aria-current="page"' : '',
       pageScripts: overview ? '' : '<script src="/headline.js?v=20261130-14" defer></script>\n    <script src="/enny.js" defer></script>',
@@ -48,6 +51,12 @@ for (const locale of locales) {
     await mkdir(directory, { recursive: true });
     await writeFile(path.join(directory, 'index.html'), render(layout));
   }
+}
+// These pages keep their independent content, but share the same external links.
+for (const relative of ['research/index.html', 'research/ai-memory-landscape/index.html', 'research/controlled-recall-memory-policy/index.html', '404.html']) {
+  const file = path.join(root, relative);
+  const html = await readFile(file, 'utf8');
+  await writeFile(file, updateExternalLinks(html, english.xProfileLabel));
 }
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${pages.flatMap(page => locales.map(l => `  <url>\n    <loc>${origin}${route(l, page)}</loc>\n${alternateEntries(page).map(a => `    <xhtml:link rel="alternate" hreflang="${a.tag}" href="${a.url}"/>`).join('\n')}\n  </url>`)).join('\n')}\n  <url>\n    <loc>${origin}/research/</loc>\n  </url>\n  <url>\n    <loc>${origin}/research/ai-memory-landscape/</loc>\n  </url>\n  <url>\n    <loc>${origin}/research/controlled-recall-memory-policy/</loc>\n  </url>\n</urlset>\n`;
 await writeFile(path.join(root, 'sitemap.xml'), sitemap);

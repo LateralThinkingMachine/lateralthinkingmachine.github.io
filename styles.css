@@ -58,7 +58,8 @@ body:has(.header-disclosure[open]) .header-backdrop { opacity: 1; visibility: vi
 .menu-links { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding-bottom: 24px; border-bottom: 1px solid #ffffff40; }
 .menu-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 26px; font-size: .9375rem; line-height: 1.4; transition: background 180ms; }
 .menu-links a:hover, .menu-links [aria-current="page"] { background: #ffffff24; }
-.menu-links .menu-github { margin-left: auto; }
+.menu-social { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; max-width: 100%; margin-left: auto; }
+.menu-links .menu-github { margin-left: 0; }
 .menu-overview { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.6fr); gap: 52px; padding-top: 30px; }
 .menu-intro h2 { font-size: 1.6rem; line-height: 1.2; letter-spacing: -.035em; max-width: 14ch; }
 .menu-intro p { max-width: 34ch; margin-top: 16px; font-size: 1rem; line-height: 1.7; color: #c9cbce; }
@@ -138,11 +139,11 @@ h2 { font-size: clamp(1.9rem, 3.2vw, 2.5rem); line-height: 1.2; font-weight: 550
 .site-footer { display: flex; align-items: center; gap: 24px; border-top: 1px solid var(--line); min-height: 104px; font-size: .75rem; color: var(--muted); }
 .footer-brand { color: var(--ink); }
 .footer-logo { display: block; width: 88px; height: auto; }
-.footer-social { display: flex; align-items: center; gap: 12px; font-size: .875rem; }
-.footer-social > a { display: inline-flex; align-items: center; min-height: 44px; }
-.x-link, .medium-link, .menu-links .x-link, .menu-links .medium-link { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 44px; height: 44px; padding: 0; }
-.footer-social .x-link, .footer-social .medium-link { color: var(--ink); border-radius: 4px; }
-.footer-social .x-link:hover, .footer-social .medium-link:hover { background: #f1f3f6; }
+.footer-social { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 20px; max-width: 100%; font-size: .875rem; }
+.footer-social > a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; white-space: nowrap; }
+.menu-links .social-icon-link { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 44px; height: 44px; padding: 0; }
+.footer-social .social-labeled-link { min-width: 44px; }
+.footer-social > a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 
 .not-found { min-height: calc(100vh - 201px); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding-block: 80px; }
 .not-found h1 { margin-top: 18px; font-size: clamp(2.5rem, 6vw, 4rem); }
@@ -163,6 +164,7 @@ h2 { font-size: clamp(1.9rem, 3.2vw, 2.5rem); line-height: 1.2; font-weight: 550
   .menu-links { gap: 4px; padding-bottom: 20px; }
   .menu-links a { padding-inline: 12px; font-size: .875rem; }
   .menu-links .menu-github { margin-left: 0; }
+  .menu-social { flex-basis: 100%; margin-left: 0; margin-top: 8px; padding-top: 12px; border-top: 1px solid #ffffff30; }
   .menu-overview { grid-template-columns: 1fr; gap: 24px; padding-top: 24px; }
   .menu-intro h2, .menu-intro p { max-width: none; }
   .menu-intro h2 { font-size: 1.4rem; }

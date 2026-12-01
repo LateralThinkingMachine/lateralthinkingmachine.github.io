@@ -23,6 +23,7 @@ const locales = [
 const read = relative => fs.readFileSync(path.join(root, relative), "utf8");
 const page = locale => read(`${locale.route.slice(1)}index.html`);
 const routes = locales.flatMap(locale => [locale, { ...locale, route: locale.route + "overview/", overview: true }]);
+const standalonePages = ["research/index.html", "research/ai-memory-landscape/index.html", "research/controlled-recall-memory-policy/index.html", "404.html"];
 const copy = locale => JSON.parse(read(`locales/${locale.tag}.json`));
 const decode = value => value.replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos);/gi, (_, entity) => {
   if (entity.startsWith("#x")) return String.fromCodePoint(parseInt(entity.slice(2), 16));
@@ -230,24 +231,45 @@ test("checked-in pages and sitemap reproduce from translation sources in an isol
   for (const directory of ["scripts", "templates", "locales"]) {
     fs.cpSync(path.join(root, directory), path.join(temporary, directory), { recursive: true });
   }
+  for (const relative of standalonePages) {
+    fs.mkdirSync(path.dirname(path.join(temporary, relative)), { recursive: true });
+    fs.copyFileSync(path.join(root, relative), path.join(temporary, relative));
+  }
   execFileSync(process.execPath, [path.join(temporary, "scripts/build.mjs")], { cwd: temporary, stdio: "pipe" });
-  for (const relative of [...routes.map(locale => `${locale.route.slice(1)}index.html`), "sitemap.xml"]) {
+  for (const relative of [...routes.map(locale => `${locale.route.slice(1)}index.html`), ...standalonePages, "sitemap.xml"]) {
     assert.equal(read(relative), fs.readFileSync(path.join(temporary, relative), "utf8"), `${relative}: run node scripts/build.mjs after source changes`);
   }
 });
 
-test("all generated routes link to Medium in the menu and footer", () => {
-  for (const locale of routes) {
-    const html = page(locale);
-    const links = elements(html, "a").filter(link => hasClass(link.attrs, "medium-link"));
-    assert.equal(links.length, 2, `${locale.route}: two Medium icon links`);
-    for (const link of links) {
-      assert.equal(link.attrs.href, "https://lateralthinkingmachines.medium.com/");
-      assert.equal(link.attrs["aria-label"], "Medium");
-      assert.equal(link.attrs.title, "Medium");
-      assert.match(link.body, /<svg\b[^>]*aria-hidden="true"/);
+test("every page has the same external destinations and readable Medium links in its menu and footer", () => {
+  const expected = {
+    github: ["GitHub", "https://github.com/LateralThinkingMachine"],
+    medium: ["Medium", "https://lateralthinkingmachines.medium.com/"],
+    x: ["X", "https://x.com/atoposdb"],
+  };
+  for (const relative of [...routes.map(locale => `${locale.route.slice(1)}index.html`), ...standalonePages]) {
+    const html = read(relative);
+    assert.match(html, /<header\b[^>]*data-site-header/, `${relative}: shared menu`);
+    assert.match(html, /<script\b[^>]*src="\/navigation.js"/, `${relative}: menu behavior`);
+    for (const placement of ["header", "footer"]) {
+      const group = elements(html, "div").find(el => el.attrs["data-social-links"] === placement)
+        ?? { body: html.match(new RegExp(`<div[^>]*data-social-links="${placement}"[^>]*>([\\s\\S]*?)<\\/div>`))?.[1] };
+      assert.ok(group.body, `${relative}: ${placement} external links`);
+      const links = elements(group.body, "a");
+      assert.deepEqual(links.map(link => link.attrs["data-external-service"]), Object.keys(expected), `${relative}: ${placement} service order and no duplicates`);
+      for (const link of links) {
+        const id = link.attrs["data-external-service"];
+        const [label, href] = expected[id];
+        assert.equal(link.attrs.href, href);
+        if (id === "github" || id === "medium") {
+          assert.equal(text(link.body), label);
+          assert.doesNotMatch(link.body, /<svg\b/, "GitHub and Medium use text, not icons");
+        } else {
+          assert.match(link.body, /<svg\b[^>]*aria-hidden="true"/);
+          assert.ok(link.attrs["aria-label"]?.includes(label), "icon link has an accessible name");
+          if (placement === "footer") assert.equal(text(link.body), label);
+        }
+      }
     }
-    assert.match(html, /<nav class="menu-links"[\s\S]*?class="medium-link"[\s\S]*?<\/nav>/);
-    assert.match(html, /<div class="footer-social">[\s\S]*?class="medium-link"[\s\S]*?<\/div>/);
   }
 });

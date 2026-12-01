@@ -9,7 +9,8 @@
   const title = document.getElementById('example-title');
   const output = document.getElementById('example-output');
   const boundary = document.getElementById('example-boundary');
-  example.querySelector('.example-controls').hidden = false;
+  const controls = example.querySelector('.example-controls');
+  if (!person || !view || !result || !label || !title || !output || !boundary || !controls) return;
   const render = () => {
     const denied = person.value === 'former';
     const corrected = view.value === 'corrected';
@@ -27,4 +28,8 @@
   };
   person.addEventListener('change', render);
   view.addEventListener('change', render);
+  // Browsers may restore form values without dispatching change events.
+  window.addEventListener('pageshow', render);
+  render();
+  controls.hidden = false;
 })();

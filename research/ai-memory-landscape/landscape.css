@@ -46,9 +46,11 @@
 
 .research-landscape .research-content .research-figure figcaption p:last-child {margin:0}
 
-.research-landscape .research-content .product-label {cursor:pointer}
+.research-landscape .research-content .product-label {cursor:default}
 
-.research-landscape .research-content .product-label:hover text:first-of-type, .research-landscape .research-content .product-label.is-selected text:first-of-type {text-decoration:underline}
+.research-landscape .research-content .product-label[role="button"] {cursor:pointer}
+
+.research-landscape .research-content .product-label[role="button"]:hover text:first-of-type, .research-landscape .research-content .product-label.is-selected text:first-of-type {text-decoration:underline}
 
 .research-landscape .research-content .product-label:focus-visible {outline:3px solid var(--accent);outline-offset:5px}
 
@@ -57,6 +59,8 @@
 .research-landscape .research-content .legend {color:var(--muted);font-size:14px}
 
 .research-landscape .research-content .explorer {display:grid;grid-template-columns:290px 1fr;gap:26px;padding:26px;background:var(--soft);border:1px solid var(--line);border-radius:0;margin:16px 0 0}
+
+.research-landscape .research-content .explorer:not([data-enhanced]) {grid-template-columns:minmax(0,1fr)}
 
 .research-landscape .research-content .explorer label {display:block;font-weight:600;margin-bottom:8px}
 

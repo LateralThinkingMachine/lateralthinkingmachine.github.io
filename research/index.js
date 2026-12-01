@@ -48,6 +48,8 @@
     search.focus();
   });
 
-  controls.hidden = false;
+  // Keep restored form values, card visibility and the live count in agreement.
+  window.addEventListener('pageshow', update);
   update();
+  controls.hidden = false;
 })();

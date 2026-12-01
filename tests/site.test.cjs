@@ -241,7 +241,7 @@ test("checked-in pages and sitemap reproduce from translation sources in an isol
   }
 });
 
-test("every page has the same external destinations and readable Medium links in its menu and footer", () => {
+test("every page has consistent external destinations, text header links, and labeled footer icons", () => {
   const expected = {
     github: ["GitHub", "https://github.com/LateralThinkingMachine"],
     medium: ["Medium", "https://lateralthinkingmachines.medium.com/"],
@@ -252,7 +252,7 @@ test("every page has the same external destinations and readable Medium links in
   for (const relative of [...routes.map(locale => `${locale.route.slice(1)}index.html`), ...standalonePages]) {
     const html = read(relative);
     assert.match(html, /<header\b[^>]*data-site-header/, `${relative}: shared menu`);
-    assert.match(html, /<script\b[^>]*src="\/navigation.js"/, `${relative}: menu behavior`);
+    assert.ok(tags(html, "script").some(script => script.src && new URL(script.src, origin).pathname === "/navigation.js"), `${relative}: menu behavior`);
     for (const placement of ["header", "footer"]) {
       const group = elements(html, "div").find(el => el.attrs["data-social-links"] === placement)
         ?? { body: html.match(new RegExp(`<div[^>]*data-social-links="${placement}"[^>]*>([\\s\\S]*?)<\\/div>`))?.[1] };
@@ -263,13 +263,16 @@ test("every page has the same external destinations and readable Medium links in
         const id = link.attrs["data-external-service"];
         const [label, href] = expected[id];
         assert.equal(link.attrs.href, href);
-        if (id === "github" || id === "medium") {
+        if (placement === "header" && (id === "github" || id === "medium")) {
           assert.equal(text(link.body), label);
-          assert.doesNotMatch(link.body, /<svg\b/, "GitHub and Medium use text, not icons");
+          assert.doesNotMatch(link.body, /<svg\b/, "GitHub and Medium remain text links in the header");
         } else {
           assert.match(link.body, /<svg\b[^>]*aria-hidden="true"/);
           assert.ok(link.attrs["aria-label"]?.includes(label), "icon link has an accessible name");
-          if (placement === "footer") assert.equal(text(link.body), label);
+          if (placement === "footer") {
+            assert.equal(text(link.body.replace(/<svg\b[\s\S]*?<\/svg>/g, "")), label, "the decorative mark is followed by one visible label");
+            if (id === "medium") assert.match(link.body, /<text\b[^>]*>M<\/text>/, "Medium uses the requested plain M");
+          }
         }
       }
     }

@@ -92,7 +92,8 @@ function setup({ fine = true, missingHeader = false } = {}) {
   };
   document.activeElement = outside;
   document.hidden = false;
-  window.matchMedia = () => ({ matches: fine });
+  const hoverMedia = { matches: fine };
+  window.matchMedia = () => hoverMedia;
   window.setTimeout = (callback, delay) => {
     const id = ++nextTimer;
     timers.set(id, { callback, due: clock + delay });
@@ -134,7 +135,7 @@ function setup({ fine = true, missingHeader = false } = {}) {
     menu.trigger.emit("pointerenter", { pointerType });
   };
   const leave = pointerType => menu.emit("pointerleave", { pointerType });
-  return { header, menu, languages, outside, panels, document, window, flush, advance, activate, enter, leave };
+  return { header, menu, languages, outside, panels, document, window, hoverMedia, flush, advance, activate, enter, leave };
 }
 
 test("native summary activation stays available and localized state labels follow open state", () => {
@@ -181,6 +182,18 @@ test("touch and non-hover devices never open a panel from pointer enter", () => 
     h.activate(h.menu);
     assert.equal(h.menu.open, true, "native tap activation still works");
   }
+});
+
+test("pending hover does not open after pointer capability changes", () => {
+  const h = setup();
+  h.enter("mouse");
+  h.advance(50);
+  h.hoverMedia.matches = false;
+  h.advance(90);
+  assert.equal(h.menu.open, false, "a delayed hover must respect the current device capability");
+  assert.equal(h.menu.trigger.attributes.get("aria-expanded"), "false");
+  h.activate(h.menu);
+  assert.equal(h.menu.open, true, "native tap activation must remain available");
 });
 
 test("pointer transit can return before closing, and focused panel links stay available", () => {

@@ -84,7 +84,7 @@
       if (!hoverMedia?.matches || event.pointerType === "touch" || suppressHover || menu.details.open) return;
       window.clearTimeout(enterTimer);
       enterTimer = window.setTimeout(() => {
-        if (document.hidden || suppressHover) return;
+        if (document.hidden || !hoverMedia?.matches || suppressHover) return;
         // Do not hide a different panel while someone is using its links.
         if (panels.some(panel => panel !== menu && panel.details.open && panel.details.contains(document.activeElement))) return;
         open(menu);

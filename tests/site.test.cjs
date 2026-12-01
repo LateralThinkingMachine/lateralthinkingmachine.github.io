@@ -235,3 +235,19 @@ test("checked-in pages and sitemap reproduce from translation sources in an isol
     assert.equal(read(relative), fs.readFileSync(path.join(temporary, relative), "utf8"), `${relative}: run node scripts/build.mjs after source changes`);
   }
 });
+
+test("all generated routes link to Medium in the menu and footer", () => {
+  for (const locale of routes) {
+    const html = page(locale);
+    const links = elements(html, "a").filter(link => hasClass(link.attrs, "medium-link"));
+    assert.equal(links.length, 2, `${locale.route}: two Medium icon links`);
+    for (const link of links) {
+      assert.equal(link.attrs.href, "https://lateralthinkingmachines.medium.com/");
+      assert.equal(link.attrs["aria-label"], "Medium");
+      assert.equal(link.attrs.title, "Medium");
+      assert.match(link.body, /<svg\b[^>]*aria-hidden="true"/);
+    }
+    assert.match(html, /<nav class="menu-links"[\s\S]*?class="medium-link"[\s\S]*?<\/nav>/);
+    assert.match(html, /<div class="footer-social">[\s\S]*?class="medium-link"[\s\S]*?<\/div>/);
+  }
+});

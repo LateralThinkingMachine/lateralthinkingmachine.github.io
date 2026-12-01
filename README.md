@@ -41,9 +41,9 @@ The browser tab icon uses [`favicon-layered-l.png`](favicon-layered-l.png), the 
 
 ## Header and languages
 
-The header follows the floating pill and expandable-panel pattern from the user’s Lilly reference. Its left pill pairs the monochrome LTM lockup with a hamburger; the right pill has a sharp vector globe. The white-on-dark logo in `assets/ltm-logo-light.svg` uses the same geometry as the footer logo, with separation strokes matching the header background.
+The header follows the floating pill and expandable-panel pattern from the user’s Lilly reference. Its left pill pairs a native home link on the monochrome LTM lockup with a separate hamburger disclosure; the right pill has a sharp vector globe. The white-on-dark logo in `assets/ltm-logo-light.svg` uses the same geometry as the footer logo, with separation strokes matching the header background.
 
-`navigation.js` enhances native `<details>` disclosures. Click, Enter, and Space open the panels. On fine pointers, hovering over the logo/menu pill opens navigation after 140 ms; leaving closes it after 220 ms unless focus remains inside. The menu remains open while crossing into its panel. Escape closes it and returns focus to its trigger; outside clicks and focus leaving the header dismiss it. Only one panel is open at a time. Reduced motion removes panel animation. Without JavaScript, both native disclosures and all language links still work. The panels are nonmodal: normal page navigation and keyboard traversal remain available.
+`navigation.js` enhances native `<details>` disclosures. Click, Enter, and Space open the panels. The logo links to the home page in the current language. On fine pointers, hovering over the menu control opens navigation after 140 ms; leaving closes it after 220 ms unless focus remains inside. The menu remains open while crossing into its panel. Escape closes it and returns focus to its trigger; outside clicks and focus leaving the header dismiss it. Only one panel is open at a time. Reduced motion removes panel animation. Without JavaScript, both native disclosures and all language links still work. The panels are nonmodal: normal page navigation and keyboard traversal remain available.
 
 The eight complete translations are published at these stable URLs:
 

@@ -271,7 +271,10 @@ test("every page has consistent external destinations, text header links, and la
           assert.ok(link.attrs["aria-label"]?.includes(label), "icon link has an accessible name");
           if (placement === "footer") {
             assert.equal(text(link.body.replace(/<svg\b[\s\S]*?<\/svg>/g, "")), label, "the decorative mark is followed by one visible label");
-            if (id === "medium") assert.match(link.body, /<text\b[^>]*>M<\/text>/, "Medium uses the requested plain M");
+            if (id === "medium") {
+              assert.match(link.body, /<use href="\/assets\/medium-mark\.svg#mark"/);
+              assert.match(read("assets/medium-mark.svg"), /<text\b[^>]*>M<\/text>/);
+            }
           }
         }
       }

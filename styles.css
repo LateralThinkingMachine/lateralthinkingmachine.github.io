@@ -324,4 +324,10 @@ h2 { font-size: clamp(1.9rem, 3.2vw, 2.5rem); line-height: 1.2; font-weight: 550
 .publication-preview-card h3 { margin-top: 10px; font-size: 1.05rem; line-height: 1.4; font-weight: 550; overflow-wrap: anywhere; }
 .publication-preview-meta { color: var(--muted); font-size: .76rem; line-height: 1.5; }
 .publication-preview-more { display: inline-block; margin-top: 8px; }
-@media(max-width: 700px){ .publication-preview-grid { grid-template-columns: minmax(0,1fr); } .publication-preview { padding-block: 40px; } }
+@media (max-width: 1000px) {
+  .publication-preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .publication-preview-grid { grid-template-columns: minmax(0, 1fr); }
+  .publication-preview { padding-block: 40px; }
+}

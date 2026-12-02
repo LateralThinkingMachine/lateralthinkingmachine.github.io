@@ -1,28 +1,94 @@
 (() => {
-  "use strict";
-  const controls=document.querySelector("#publication-controls"),grid=document.querySelector("#publication-grid");
-  if(!controls||!grid)return;
-  const cards=[...grid.querySelectorAll(".publication-card")],tabs=[...controls.querySelectorAll("[data-filter-platform]")];
-  const search=document.querySelector("#publication-search"),topic=document.querySelector("#publication-topic"),type=document.querySelector("#publication-type"),language=document.querySelector("#publication-language"),count=document.querySelector("#publication-count"),empty=document.querySelector("#publication-empty"),copy=document.querySelector("#publication-empty-copy");
-  const p=new URLSearchParams(location.search);
-  let platform=tabs.some(b=>b.dataset.filterPlatform===p.get("platform"))?p.get("platform"):"all";
-  let collection=["ai-memory","lateral-thinking"].includes(p.get("collection"))?p.get("collection"):"";
-  for(const [el,key] of [[topic,"topic"],[type,"type"],[language,"language"]])if([...el.options].some(o=>o.value===p.get(key)))el.value=p.get(key);
-  search.value=p.get("q")||"";
-  const norm=s=>s.normalize("NFKC").toLocaleLowerCase();
-  function render(update=false){
-    const terms=norm(search.value).trim().split(/\s+/).filter(Boolean),grouped=platform==="all"&&topic.value==="all"&&type.value==="all"&&language.value==="all"&&!terms.length;
-    let n=0;
-    cards.forEach(c=>{const d=c.dataset,match=(platform==="all"||d.platform===platform)&&(topic.value==="all"||d.topics.split("|").includes(topic.value))&&(type.value==="all"||d.type===type.value)&&(language.value==="all"||d.language===language.value)&&(!collection||d.collection===collection)&&terms.every(t=>norm(d.search).includes(t))&&(!grouped||d.variant!=="true");c.hidden=!match;if(match)n++;});
-    tabs.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filterPlatform===platform)));
-    count.textContent=n+" "+(n===1?"entry":"entries")+(collection?" · "+(collection==="ai-memory"?"AI Memory":"Lateral Thinking"):"");empty.hidden=n>0;
-    copy.textContent=platform==="zenn"?"No Zenn publications are listed yet. Visit Zenn in the channel directory below.":"Try another filter or visit a channel directly below.";
-    if(update){const q=new URLSearchParams();for(const [k,v] of [["platform",platform],["topic",topic.value],["type",type.value],["language",language.value],["collection",collection],["q",search.value.trim()]])if(v&&v!=="all")q.set(k,v);history.replaceState(null,"",location.pathname+(q.size?"?"+q:"")+location.hash);}
+  'use strict';
+
+  const controls = document.getElementById('publication-controls');
+  const grid = document.getElementById('publication-grid');
+  if (!controls || !grid) return;
+  const count = document.getElementById('publication-count');
+  const empty = document.getElementById('publication-empty');
+  const search = document.getElementById('publication-search');
+  const tabs = [...controls.querySelectorAll('[data-filter-platform]')];
+  const selects = new Map(['topic', 'type', 'language'].map(name =>
+    [name, document.getElementById('publication-' + name)]));
+  const collections = new Map([...document.querySelectorAll('[data-collection-link]')].map(link =>
+    [link.dataset.collectionLink, link.dataset.label]));
+  const normalize = text => text.normalize('NFKC').toLowerCase();
+  const cards = [...grid.querySelectorAll('.publication-card')].map(card => ({
+    card, data: card.dataset, topics: JSON.parse(card.dataset.topics), searchText: normalize(card.dataset.search),
+  }));
+  let platform = 'all';
+  let collection = '';
+
+  function render() {
+    const terms = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
+    const seen = new Set();
+    let visible = 0;
+    // Card order is newest first. Match each edition against all criteria
+    // before choosing the first matching representative of a work.
+    for (const { card, data, topics, searchText } of cards) {
+      const matches = (platform === 'all' || platform === data.platform)
+        && (!collection || data.collection === collection)
+        && (selects.get('topic').value === 'all' || topics.includes(selects.get('topic').value))
+        && (selects.get('type').value === 'all' || selects.get('type').value === data.type)
+        && (selects.get('language').value === 'all' || selects.get('language').value === data.language)
+        && terms.every(term => searchText.includes(term));
+      card.hidden = !matches || (platform === 'all' && seen.has(data.work));
+      if (!card.hidden) {
+        seen.add(data.work);
+        visible++;
+      }
+    }
+    for (const button of tabs) button.setAttribute('aria-pressed', String(button.dataset.filterPlatform === platform));
+    count.textContent = `${visible} ${visible === 1 ? 'entry' : 'entries'}${collection ? ' · ' + collections.get(collection) : ''}`;
+    empty.hidden = visible > 0;
   }
-  function reset(){platform="all";collection="";search.value="";topic.value=type.value=language.value="all";render(true);}
-  tabs.forEach(b=>b.addEventListener("click",()=>{platform=b.dataset.filterPlatform;collection="";render(true);}));
-  search.addEventListener("input",()=>render(true));[topic,type,language].forEach(s=>s.addEventListener("change",()=>render(true)));
-  document.querySelector("#publication-reset").addEventListener("click",reset);
-  document.querySelector("#publication-empty-reset").addEventListener("click",()=>{reset();tabs[0].focus();});
-  controls.hidden=false;render();
+
+  function restoreFromUrl() {
+    const params = new URLSearchParams(location.search);
+    const requested = params.get('platform');
+    platform = tabs.some(button => button.dataset.filterPlatform === requested) ? requested : 'all';
+    collection = collections.has(params.get('collection')) ? params.get('collection') : '';
+    for (const [key, select] of selects) {
+      const option = [...select.options].find(item => normalize(item.value) === normalize(params.get(key) || 'all'));
+      select.value = option?.value || 'all';
+    }
+    search.value = params.get('q') || '';
+    render();
+  }
+
+  function update() {
+    const url = new URL(location.href);
+    const filters = new Map([...selects].map(([name, select]) => [name, select.value]));
+    filters.set('platform', platform);
+    filters.set('collection', collection);
+    filters.set('q', search.value.trim());
+    for (const [key, value] of filters) {
+      if (value && (key === 'q' || value !== 'all')) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    if (url.href !== location.href) history.replaceState(history.state, '', url.href);
+    render();
+  }
+
+  function reset() {
+    platform = 'all';
+    collection = '';
+    search.value = '';
+    for (const select of selects.values()) select.value = 'all';
+    update();
+    search.focus();
+  }
+
+  for (const button of tabs) button.addEventListener('click', () => {
+    platform = button.dataset.filterPlatform;
+    update();
+  });
+  for (const select of selects.values()) select.addEventListener('change', update);
+  search.addEventListener('input', update);
+  document.getElementById('publication-reset').addEventListener('click', reset);
+  document.getElementById('publication-empty-reset').addEventListener('click', reset);
+  window.addEventListener('popstate', restoreFromUrl);
+  window.addEventListener('pageshow', restoreFromUrl);
+  restoreFromUrl();
+  controls.hidden = false;
 })();

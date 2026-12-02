@@ -2,7 +2,7 @@
   {
     "platform": "x",
     "title": "Edited messages: why the original reply still has a context",
-    "description": "Part 1 of our public walkthrough of evidence changes and conversational context.",
+    "description": "A procurement agent revises a delivery estimate. The example follows a planning agent’s reply back to the message it originally answered.",
     "url": "https://x.com/AtoposDB/status/2127223897406022002",
     "publishedAt": "2026-11-30T02:11:13Z",
     "lang": "en",
@@ -17,7 +17,7 @@
   {
     "platform": "x",
     "title": "Session continuity: carrying knowledge forward",
-    "description": "Part 2 of our public walkthrough on continuing work across sessions.",
+    "description": "What does the next session need to continue the work? The walkthrough identifies the objective, constraints, accepted corrections and next unfinished step.",
     "url": "https://x.com/AtoposDB/status/2127224560177287408",
     "publishedAt": "2026-11-30T02:13:51Z",
     "lang": "en",
@@ -31,7 +31,7 @@
   {
     "platform": "note",
     "title": "Lateral Thinkingとは？",
-    "description": "水平思考から、人間と技術の関係やものの見方を考える。",
+    "description": "「会議を短くする」という問いを例に、前提を見直して別の問いを立てる水平思考の考え方を紹介します。",
     "url": "https://note.com/atoposdb/n/ne0af6ffc2ac3",
     "publishedAt": "2026-12-01",
     "lang": "ja",
@@ -45,10 +45,10 @@
   },
   {
     "platform": "medium",
-    "title": "AI Memory landscape — From data foundations to agent memory",
-    "description": "Explore the AI memory landscape, from data foundations to ready-to-use memory.",
+    "title": "AI Memory landscape",
+    "description": "A guide to the AI memory landscape, from databases that store evidence to services that supply agents with context.",
     "url": "https://medium.com/atoposdb/ai-memory-landscape-ebaf1e158830",
-    "publishedAt": "2026-12-01",
+    "publishedAt": "2026-11-30T00:00:43Z",
     "lang": "en",
     "type": "Essay",
     "topics": [
@@ -62,9 +62,9 @@
   {
     "platform": "medium",
     "title": "Controlled recall and memory policy",
-    "description": "A Medium edition of our research on historical context and current permissions.",
+    "description": "How a change in permissions affects what an agent may recall and reuse, even when a historical record still exists.",
     "url": "https://medium.com/atoposdb/controlled-recall-and-memory-policy-a76588c67046",
-    "publishedAt": "2026-12-01",
+    "publishedAt": "2026-12-01T05:56:42Z",
     "lang": "en",
     "type": "Essay",
     "topics": [

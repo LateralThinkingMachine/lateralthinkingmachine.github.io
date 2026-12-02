@@ -23,6 +23,7 @@ const templates = Object.fromEntries(await Promise.all(pages.map(async page => [
 const english = JSON.parse(await readFile(path.join(root, 'locales/en.json'), 'utf8'));
 const keys = Object.keys(english).sort();
 const publications = registry(await readFile(path.join(root, 'research/index.html'), 'utf8'), JSON.parse(await readFile(path.join(root, 'scripts/publications.json'), 'utf8')));
+const articleRoutes = publications.filter(entry => entry.platform === 'research').map(entry => entry.url);
 const route = (locale, page) => locale.path + page.suffix;
 const alternateEntries = page => [...locales.map(l => ({ tag: l.tag, url: origin + route(l, page) })), { tag: 'x-default', url: origin + '/' + page.suffix }];
 
@@ -36,7 +37,7 @@ for (const locale of locales) {
     const raw = {
       alternateLinks, languageLinks,
       insightsNav: escape(navLabel(locale.tag)),
-      latestPublications: renderLatest(publications, locale.tag),
+      latestPublications: overview ? '' : renderLatest(publications, locale.tag),
       headerExternalLinks: renderExternalLinks('header', copy.xProfileLabel),
       footerExternalLinks: renderExternalLinks('footer', copy.xProfileLabel),
       homeCurrent: overview ? '' : 'aria-current="page"',
@@ -57,13 +58,13 @@ for (const locale of locales) {
   }
 }
 // These pages keep their independent content, but share the same external links.
-for (const relative of ['research/index.html', 'research/ai-memory-landscape/index.html', 'research/controlled-recall-memory-policy/index.html', 'research/ai-memory-economics/index.html', '404.html']) {
+for (const relative of ['research/index.html', ...articleRoutes.map(url => url.slice(1) + 'index.html'), '404.html']) {
   const file = path.join(root, relative);
   const html = await readFile(file, 'utf8');
   await writeFile(file, addNav(updateExternalLinks(html, english.xProfileLabel)));
 }
 await mkdir(path.join(root, 'insights'), { recursive: true });
 await writeFile(path.join(root, 'insights/index.html'), renderInsights(publications, await readFile(path.join(root, 'research/index.html'), 'utf8')));
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${pages.flatMap(page => locales.map(l => `  <url>\n    <loc>${origin}${route(l, page)}</loc>\n${alternateEntries(page).map(a => `    <xhtml:link rel="alternate" hreflang="${a.tag}" href="${a.url}"/>`).join('\n')}\n  </url>`)).join('\n')}\n  <url>\n    <loc>${origin}/research/</loc>\n  </url>\n  <url>\n    <loc>${origin}/research/ai-memory-landscape/</loc>\n  </url>\n  <url>\n    <loc>${origin}/research/controlled-recall-memory-policy/</loc>\n  </url>\n  <url>\n    <loc>${origin}/research/ai-memory-economics/</loc>\n  </url>\n  <url>\n    <loc>${origin}/insights/</loc>\n  </url>\n</urlset>\n`;
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${pages.flatMap(page => locales.map(l => `  <url>\n    <loc>${origin}${route(l, page)}</loc>\n${alternateEntries(page).map(a => `    <xhtml:link rel="alternate" hreflang="${a.tag}" href="${a.url}"/>`).join('\n')}\n  </url>`)).join('\n')}\n${['/research/', ...articleRoutes, '/insights/'].map(url => `  <url>\n    <loc>${origin}${url}</loc>\n  </url>`).join('\n')}\n</urlset>\n`;
 await writeFile(path.join(root, 'sitemap.xml'), sitemap);
-console.log(`Generated ${locales.length * pages.length} static pages and sitemap.xml.`);
+console.log(`Generated ${locales.length * pages.length} localized pages, Insights and sitemap.xml.`);

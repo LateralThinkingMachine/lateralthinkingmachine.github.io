@@ -245,6 +245,12 @@ export function renderInsights(rows, research) {
     cards: rows.map((entry, i) => renderCard(entry, i, groups.get(workId(entry)))).join('\n'),
     collections: collections.map(c => `<a href="?collection=${c.id}#library-title" data-collection-link="${c.id}" data-label="${escape(c.label)}"><h3>${escape(c.label)} <span aria-hidden="true">→</span></h3><p>${escape(c.description)}</p></a>`).join('\n          '),
     directory: channels.map(renderDirectory).join('\n'),
+    staticCollections: collections.map(c => {
+      const works = editionsByWork(rows.filter(entry => entry.collection === c.id));
+      const links = [...works.values()].map(([entry]) =>
+        `<li><a href="${escape(entry.url)}"${linkLang(entry)}${contentLang(entry)}>${escape(entry.title)}</a></li>`);
+      return `<div><h3>${escape(c.label)}</h3><ul class="collection-reading-list">${links.join('')}</ul></div>`;
+    }).join('\n'),
   };
   return template.replace(/\{\{(\w+)\}\}/g, (_, key) => {
     if (!Object.hasOwn(values, key)) throw new Error('Unknown Insights template field: ' + key);

@@ -38,6 +38,7 @@
 .insights-library, .insights-collections, .insights-channels { padding: 36px 0 52px; border-top: 1px solid var(--pub-line); }
 .library-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-bottom: 22px; }
 #publication-count { font-size: .83rem; color: var(--muted); }
+#publication-controls { min-width: 0; margin: 0; padding: 0; border: 0; }
 .publication-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
 .publication-tabs button { min-height: 44px; padding: 6px 12px; border: 1px solid var(--pub-line); border-radius: 3px; background: var(--page); color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; gap: 7px; font-size: .875rem; }
 .publication-tabs button:hover { border-color: #929caa; }
@@ -73,6 +74,8 @@
 .collection-grid h3 { font-size: 1.18rem; }
 .collection-grid h3 span { margin-left: .3em; }
 .collection-grid p { color: var(--muted); font-size: .93rem; line-height: 1.65; margin-top: 8px; }
+.collection-grid .collection-reading-list { padding: 0 0 0 1.25rem; }
+.collection-reading-list a { border: 0; padding: 0; text-decoration: underline; }
 .channel-directory { margin-top: 18px; max-width: 860px; }
 .channel-card { display: flex; gap: 16px; align-items: flex-start; border-bottom: 1px solid var(--line); padding: 18px 0; }
 .channel-card:last-child { border-bottom: 0; }

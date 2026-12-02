@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff">
+<title>The Hidden Cost of AI Memory | Lateral Thinking Machines</title>
+<meta name="description" content="Explore the hidden lifecycle costs of AI memory and how temporal graph infrastructure, evidence dependencies and selective recomputation could help turn accumulated knowledge into a compounding asset."><meta name="author" content="Lateral Thinking Machines">
+<link rel="canonical" href="https://lateralthinkingmachines.ai/research/ai-memory-economics/"><link rel="icon" type="image/png" href="/favicon-layered-l.png">
+<link rel="stylesheet" href="/styles.css?v=20261201-home-logo"><link rel="stylesheet" href="/research/site.css?v=20261201-ui-2"><script src="/navigation.js?v=20261201-state-1" defer></script>
+<link rel="stylesheet" href="/research/ai-memory-economics/article.css?v=20261202">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Lateral Thinking Machines"><meta property="og:title" content="The Hidden Cost of AI Memory"><meta property="og:description" content="Explore the hidden lifecycle costs of AI memory and how temporal graph infrastructure, evidence dependencies and selective recomputation could help turn accumulated knowledge into a compounding asset."><meta property="og:url" content="https://lateralthinkingmachines.ai/research/ai-memory-economics/"><meta property="og:image" content="https://lateralthinkingmachines.ai/assets/ltm-banner-6000x2000.png"><meta property="og:image:alt" content="Lateral Thinking Machines research">
+<meta property="article:published_time" content="2026-12-02"><meta property="article:modified_time" content="2026-12-02">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@AtoposDB"><meta name="twitter:title" content="The Hidden Cost of AI Memory"><meta name="twitter:description" content="Explore the hidden lifecycle costs of AI memory and how temporal graph infrastructure, evidence dependencies and selective recomputation could help turn accumulated knowledge into a compounding asset."><meta name="twitter:image" content="https://lateralthinkingmachines.ai/assets/ltm-banner-6000x2000.png"><meta name="twitter:image:alt" content="Lateral Thinking Machines research">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The Hidden Cost of AI Memory","description":"Explore the hidden lifecycle costs of AI memory and how temporal graph infrastructure, evidence dependencies and selective recomputation could help turn accumulated knowledge into a compounding asset.","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Organization","name":"Lateral Thinking Machines","url":"https://lateralthinkingmachines.ai/"},"publisher":{"@type":"Organization","name":"Lateral Thinking Machines","url":"https://lateralthinkingmachines.ai/"},"mainEntityOfPage":"https://lateralthinkingmachines.ai/research/ai-memory-economics/","image":"https://lateralthinkingmachines.ai/research/ai-memory-economics/memory-economics.svg","inLanguage":"en","isAccessibleForFree":true}</script></head>
+<body id="top" class="research-page research-article">
+  <a class="skip-link" href="#main">Skip to article</a>
+  <div class="header-backdrop" aria-hidden="true"></div>
+    <header class="global-header" data-site-header>
+      <a class="header-home" href="/" aria-label="Lateral Thinking Machines — Home"><img class="header-logo" src="/assets/ltm-logo-light.svg" width="310" height="116" alt=""></a>
+      <details class="header-disclosure menu-disclosure" data-header-panel="menu" name="header-panels">
+        <summary class="header-pill menu-trigger" data-panel-trigger aria-controls="main-menu">
+          <svg class="menu-lines" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg class="menu-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          <span class="visually-hidden" data-trigger-label data-open-label="Open menu" data-close-label="Close menu">Open menu</span>
+        </summary>
+        <div class="header-panel nav-panel" id="main-menu" data-panel-content>
+          <nav class="menu-links" aria-label="Main navigation">
+            <a class="menu-home" href="/">Home</a>
+            <a href="/#atoposdb">AtoposDB</a>
+            <a href="/#enny">Enny</a>
+            <a href="/#why-memory">Why AtoposDB</a>
+            <a href="/overview/" >Technical overview</a>
+            <a href="/research/" hreflang="en" aria-current="location">AI Memory research</a>
+            <div class="menu-social" data-social-links="header">
+<a class="menu-github social-text-link" data-external-service="github" href="https://github.com/LateralThinkingMachine">GitHub</a>
+<a class="medium-link social-text-link" data-external-service="medium" href="https://lateralthinkingmachines.medium.com/">Medium</a>
+<a class="x-link social-icon-link" data-external-service="x" href="https://x.com/atoposdb" aria-label="Follow Lateral Thinking Machines on X" title="Follow Lateral Thinking Machines on X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>
+<a class="note-link social-icon-link" data-external-service="note" href="https://note.com/atoposdb" aria-label="note" title="note"><svg width="32" height="32" viewBox="0 0 493 493" fill="none" aria-hidden="true" focusable="false"><rect x="1" y="1" width="490.2" height="490.2" rx="104" fill="white"/><path d="M139.2 141.7C180.4 141.7 236.8 139.6 277.3 140.7C331.6 142.1 352.1 165.8 352.8 224.2C353.5 257.3 352.8 351.9 352.8 351.9H294C294 269.1 294.3 255.4 294 229.3C293.3 206.3 286.8 195.4 269.1 193.3C250.4 191.2 198 193 198 193V352H139.2V141.7Z" fill="#040000"/><rect x="1" y="1" width="490.2" height="490.2" rx="104" stroke="#EBEBEB" stroke-width="2"/></svg></a>
+<a class="zenn-link social-icon-link" data-external-service="zenn" href="https://zenn.dev/atopos" aria-label="Zenn" title="Zenn"><svg width="18" height="18" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0.704257 63.3904H13.9954C14.6991 63.3904 15.3245 62.9994 15.7154 62.4522L52.3052 2.32928C52.7743 1.54745 52.227 0.609253 51.2888 0.609253H38.7013C38.0758 0.609253 37.5286 0.921986 37.2158 1.46927L0.0787912 62.2958C-0.155759 62.7649 0.156975 63.3904 0.704257 63.3904Z"/><path d="M46.5188 62.4527L63.7972 34.6976C64.3445 33.8376 63.7191 32.743 62.7027 32.743H50.1934C49.7243 32.743 49.2552 32.9776 49.0206 33.3685L31.273 61.749C30.8039 62.4527 31.3512 63.3909 32.2112 63.3909H44.9551C45.5806 63.3909 46.206 63.0781 46.5188 62.4527Z"/></svg></a>
+</div>
+          </nav>
+          <div class="menu-overview">
+            <div class="menu-intro">
+              <h2>Lateral Thinking Machines</h2>
+              <p>We’re building the foundations for people and AI agents to carry useful knowledge forward.</p>
+            </div>
+            <a class="menu-feature" href="/overview/">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg>
+              <div><p class="menu-feature-eyebrow">AtoposDB</p><h3>Experience becomes expertise.</h3><p>Preserve the evidence, decisions, and corrections behind persistent agent work.</p><span class="menu-feature-link">Read the technical overview</span></div>
+            </a>
+          </div>
+        </div>
+      </details>
+      <details class="header-disclosure language-disclosure" data-header-panel="languages" name="header-panels">
+        <summary class="header-pill language-trigger" data-panel-trigger aria-controls="language-options">
+          <svg class="globe-icon" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M4.5 7.5h15M4.5 16.5h15"/></svg>
+          <svg class="menu-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          <span class="visually-hidden" data-trigger-label data-open-label="Choose language" data-close-label="Close language selector">Choose language</span>
+        </summary>
+        <section class="header-panel language-panel" id="language-options" data-panel-content aria-labelledby="language-title">
+          <h2 id="language-title">Choose your language</h2>
+          <p class="language-intro">Explore our main site in your language. Research is available in English.</p>
+          <ul class="language-grid"><li><a href="/" lang="en" hreflang="en" aria-current="true"><span class="language-name">English</span><span class="language-detail" lang="en">International</span><span class="language-current" lang="en">Current language</span></a></li>
+            <li><a href="/ja/" lang="ja" hreflang="ja"><span class="language-name">日本語</span><span class="language-detail" lang="en">Japanese</span></a></li>
+            <li><a href="/zh-hans/" lang="zh-Hans" hreflang="zh-Hans"><span class="language-name">简体中文</span><span class="language-detail" lang="en">Simplified Chinese</span></a></li>
+            <li><a href="/ko/" lang="ko" hreflang="ko"><span class="language-name">한국어</span><span class="language-detail" lang="en">Korean</span></a></li>
+            <li><a href="/es/" lang="es" hreflang="es"><span class="language-name">Español</span><span class="language-detail" lang="en">Spanish</span></a></li>
+            <li><a href="/fr/" lang="fr" hreflang="fr"><span class="language-name">Français</span><span class="language-detail" lang="en">French</span></a></li>
+            <li><a href="/de/" lang="de" hreflang="de"><span class="language-name">Deutsch</span><span class="language-detail" lang="en">German</span></a></li>
+            <li><a href="/pt-br/" lang="pt-BR" hreflang="pt-BR"><span class="language-name">Português</span><span class="language-detail" lang="pt-BR">Brasil</span></a></li></ul>
+        </section>
+      </details>
+    </header>
+  <main id="main" class="wrap research-content">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/research/">Research</a><span aria-hidden="true">/</span><span>Memory economics</span></nav>
+<header class="article-header"><p class="eyebrow">Memory economics · Research essay</p>
+<h1>The Hidden Cost of AI Memory</h1><p class="subtitle">When accumulated knowledge becomes a compounding liability</p>
+<p class="lede">Imagine an AI agent that has been working alongside your organization for an entire year. It remembers conversations, documents, research, business decisions, customer relationships, operational procedures and the reasoning behind previous recommendations.</p>
+<p class="byline">Lateral Thinking Machines <span aria-hidden="true">·</span> <time datetime="2026-12-02">2 December 2026</time></p></header>
+<div class="article-layout"><aside class="contents"><nav aria-label="On this page"><p>On this page</p><ol><li><a href="#maintenance">1. The maintenance obligation of remembering</a></li><li><a href="#correction">2. One correction. More than one consequence.</a></li><li><a href="#economics">3. The economics of AI memory</a></li><li><a href="#permissions">4. Permissions can change an answer without changing a fact</a></li><li><a href="#adoption">5. Why this is important for AI adoption</a></li><li><a href="#atoposdb">6. How we are approaching this at AtoposDB</a></li><li><a href="#metrics">7. Measuring the return on AI memory</a></li><li><a href="#benchmarks">8. Beyond retrieval benchmarks</a></li><li><a href="#conclusion">Conclusion</a></li><li><a href="#related">Related research</a></li><li><a href="#sources">Technical background</a></li><li><a href="#disclosure">Research disclosure</a></li></ol></nav></aside>
+<article class="prose"><section id="introduction">
+<p>Every interaction contributes to its accumulated knowledge.</p>
+<p>In principle, this should make the agent increasingly valuable. It should spend less time rediscovering information, require less repeated explanation and become more effective at helping people continue their work.</p>
+<p>But what happens when something it remembers changes?</p><p>How much of its previous work can you still trust?</p>
+<p>This question introduces an important but easily overlooked dimension of AI memory: its long-term economics.</p></section>
+<section id="maintenance"><h2>1. The maintenance obligation of remembering</h2><p>Discussions about AI memory frequently focus on storage capacity, retrieval accuracy, context windows, latency and token consumption.</p>
+<p>These are important measurements. However, they capture only part of the memory lifecycle.</p>
+<p>Knowledge is not static.</p>
+<p>Evidence gets corrected. Business relationships evolve. Organizational policies change. Permissions are revoked. Previously accepted assumptions become outdated.</p>
+<p>When information changes, the consequences may extend beyond the original piece of information.</p>
+<p>A corrected fact can affect a summary, an analytical result, a recommendation, a learned procedure or a business decision.</p>
+<p>The more extensively an organization relies on accumulated AI memory, the more consequential these dependencies become.</p>
+<p>Every retained piece of knowledge has potential future value. It can also create an ongoing maintenance obligation.</p></section>
+<section id="correction"><h2>2. One correction. More than one consequence.</h2><p>Consider a hypothetical organization using AI agents to support operational planning.</p>
+<p>An agent receives a forecast of 50,000 orders for an upcoming period. Using that forecast, it prepares:</p>
+<ul><li>A budget proposal.</li><li>A staffing plan.</li><li>A procurement strategy.</li></ul>
+<p>The forecast is subsequently corrected to 5,000 orders.</p>
+<p>Retrieving the corrected number is relatively straightforward.</p>
+<p>The more difficult problem is determining what the correction means for everything that previously depended on it.</p>
+<p>The budget proposal may need recalculation. The staffing plan may need reconsideration. Procurement recommendations may require further investigation.</p>
+<p>Meanwhile, unrelated research and operational knowledge may remain entirely valid.</p>
+<p>Simply retrieving the latest information does not resolve these downstream consequences. Nor does changing the original forecast automatically repair previously generated reports.</p>
+<p>The system must distinguish work that remains usable from work that requires renewed assessment.</p>
+<p>This distinction matters economically because both extremes are problematic.</p>
+<p><strong>Reusing outdated conclusions introduces decision risk.</strong></p>
+<p><strong>Recomputing everything introduces unnecessary computational and human costs.</strong></p></section>
+<section id="economics"><h2>3. The economics of AI memory</h2><p>We propose evaluating AI memory across its complete lifecycle.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Economic dimensions of AI memory"><table><thead><tr><th scope="col">Dimension</th><th scope="col">Economic consideration</th></tr></thead><tbody>
+<tr><th scope="row">Acquisition</th><td>The cost of capturing, extracting and validating new knowledge.</td></tr>
+<tr><th scope="row">Storage</th><td>The cost of retaining information, historical versions and associated metadata.</td></tr>
+<tr><th scope="row">Retrieval</th><td>The cost of finding and assembling relevant context.</td></tr>
+<tr><th scope="row">Governance</th><td>The cost of evaluating permissions, applicability and permitted use.</td></tr>
+<tr><th scope="row">Maintenance</th><td>The cost of identifying, revalidating and repairing affected knowledge.</td></tr>
+<tr><th scope="row">Reuse</th><td>The value generated by avoiding repeated work and enabling useful continuation.</td></tr>
+</tbody></table></div>
+<p>A simplified economic model is:</p>
+<div class="thesis"><p><strong>Net memory value = Cumulative reuse value − Total lifecycle cost</strong></p></div>
+<p>Reuse value can include avoided model computation, reduced research effort, less repeated explanation and other measurable benefits relative to a comparable workflow.</p>
+<p>Both sides must use compatible economic units and the same evaluation period. Benefits and costs that cannot be reliably monetized should be reported separately rather than converted into arbitrary financial values.</p>
+<p>The objective is not to maximize the quantity of retained information.</p>
+<p>It is to maximize the useful value generated by that information relative to the cost of maintaining it.</p>
+<h3>Compounding asset or compounding liability?</h3>
+<p>Consider two hypothetical AI memory systems that generate identical value from knowledge reuse but incur different lifecycle costs.</p>
+<p>In the first, the value generated by accumulated knowledge continues to exceed its maintenance cost.</p>
+<p>In the second, the maintenance cost eventually overtakes the value generated.</p>
+<p>The first becomes a compounding asset. The second becomes a compounding liability.</p>
+<p>The difference is not necessarily the amount of information retained. It is how economically that information can be maintained and reused.</p>
+<figure class="economics-figure"><a href="memory-economics.svg"><img src="memory-economics.svg" width="1320" height="880" alt="Two charts compare identical illustrative reuse-value curves against different lifecycle costs. The first produces a net benefit; the second crosses a break-even point and produces a net loss. A forecast correction from 50,000 to 5,000 orders illustrates why dependent budget and staffing plans need revalidation, while independent analysis may remain reusable. The curves are conceptual, not measured benchmark data." loading="lazy"></a><figcaption>Figure 1. Two illustrative economic scenarios with identical reuse-value curves and different lifecycle costs. The curves represent conceptual possibilities, not measured performance data. <a href="memory-economics.svg">Open full-size figure</a>.</figcaption></figure>
+<p>Neither outcome is inevitable. Actual economics depend on workloads, the frequency of changes, dependency complexity, system design and the value of the tasks being supported.</p></section>
+<section id="permissions"><h2>4. Permissions can change an answer without changing a fact</h2><p>In our previous research on <a href="/research/controlled-recall-memory-policy/">Controlled Recall and Memory Policy</a>, we explored the distinction between retaining information and being permitted to use it.</p>
+<p>This distinction introduces another dimension of memory maintenance.</p>
+<p>Consider three retained values:</p>
+<p>A = 10, B = 20, C = 30.</p>
+<p>An agent calculates their sum and obtains 60.</p>
+<p>Later, a policy change explicitly prohibits B from contributing to this computation.</p>
+<p>The permitted result is now 40, even though none of the underlying values has changed.</p>
+<p>If the system retains sufficient information about the original calculation, an exact incremental update may be possible.</p>
+<p>If it retains only the final answer, it may need to reconstruct the calculation.</p>
+<p>For more complex outputs, such as recommendations, graph traversals or natural-language reports, the consequences may be substantially harder to resolve.</p>
+<p>Removing a citation from a report does not necessarily remove the influence of its underlying information.</p>
+<p>It is also important to distinguish permission to inspect information from permission to perform a particular computation over it. These permissions need not be identical.</p>
+<p>We therefore distinguish two computational problems:</p>
+<ul><li>Determining what information may be used.</li><li>Recalculating an output when the permitted information changes.</li></ul>
+<p>The first does not automatically require the second. But when the second is necessary, an authorization check alone cannot repair the meaning of an existing result.</p></section>
+<section id="adoption"><h2>5. Why this is important for AI adoption</h2><p>Organizations adopt AI agents because they expect them to improve productivity, reduce operational friction and make accumulated expertise more accessible.</p>
+<p>Persistent memory could amplify those benefits.</p>
+<p>An agent that remembers relevant project history should not need to reconstruct the same context repeatedly. A new agent should be able to build on permitted work already completed by another agent. An organization should be able to reuse the knowledge generated through previous investigations.</p>
+<p>However, these benefits depend on the continued reliability and applicability of retained knowledge.</p>
+<p>If every correction requires extensive reconstruction, the cost of maintaining memory can erode the productivity gains it originally created.</p>
+<p>If outdated knowledge is reused without adequate revalidation, apparent efficiency can conceal growing operational risk.</p>
+<p>The business question is therefore not simply:</p>
+<p>How much can our AI agents remember?</p>
+<p>It is:</p>
+<p><strong>How much of our accumulated work can our people and AI agents continue to use, reliably and economically?</strong></p></section>
+<section id="atoposdb"><h2>6. How we are approaching this at AtoposDB</h2><p>AtoposDB is being developed as a native temporal graph database for persistent, evidence-aware knowledge and AI memory.</p>
+<p>Our research direction brings together five complementary principles.</p>
+<h3>Temporal knowledge</h3>
+<p>Preserve how knowledge changes over time.</p>
+<p>Distinguish what was recorded at a particular moment from what is currently believed about that moment.</p>
+<p>A correction should not silently rewrite the history of an earlier investigation.</p>
+<h3>Evidence dependencies</h3>
+<p>Preserve the relationships between information, its supporting evidence and the work derived from it.</p>
+<p>Understanding these relationships provides a basis for identifying which outputs may be affected when information changes.</p>
+<h3>Selective recomputation</h3>
+<p>Avoid repeating work merely because some part of the knowledge base has changed.</p>
+<p>Where continued validity can be established, retain and reuse previous computations. Where a change affects the permitted inputs or meaning of an output, perform the necessary repair, regeneration or review.</p>
+<p>Some operations will still require broad recomputation. Selective repair must not be achieved by silently weakening correctness.</p>
+<h3>Controlled recall</h3>
+<p>Apply current permissions and memory policies when historical knowledge is reconstructed or reused.</p>
+<p>Historical accessibility does not automatically establish present authorization.</p>
+<h3>Useful work continuity</h3>
+<p>Enable people and AI agents to resume work using relevant, applicable and permitted knowledge rather than repeatedly reconstructing their working context.</p>
+<p>Together, these principles aim to reduce avoidable rework while preserving the integrity of accumulated knowledge.</p>
+<p>Dependency tracking and historical storage themselves introduce costs. The design must therefore demonstrate that the work they save justifies the additional resources they consume.</p>
+<p>This is an engineering and economic hypothesis that requires empirical evaluation, not an assumption that graph-based memory is inherently more efficient.</p></section>
+<section id="metrics"><h2>7. Measuring the return on AI memory</h2><p>Retrieval speed and token efficiency remain useful metrics, but they are insufficient for evaluating the long-term economics of memory.</p>
+<p>We propose investigating additional dimensions.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Proposed AI memory economics metrics"><table><thead><tr><th scope="col">Proposed metric</th><th scope="col">Research question</th></tr></thead><tbody>
+<tr><th scope="row">Memory ROI</th><td>Does the value generated by retaining knowledge justify its complete lifecycle cost?</td></tr>
+<tr><th scope="row">Cost of correction</th><td>How much computation and human effort are required after a meaningful change?</td></tr>
+<tr><th scope="row">Validated reuse rate</th><td>What proportion of previously completed work can be established as reusable?</td></tr>
+<tr><th scope="row">Memory maintenance debt</th><td>How much unresolved revalidation and repair work has accumulated?</td></tr>
+<tr><th scope="row">Marginal cost of memory</th><td>What additional maintenance obligation does another retained piece of knowledge introduce?</td></tr>
+<tr><th scope="row">Cost per accepted task</th><td>What is the complete cost of achieving an independently evaluated useful outcome?</td></tr>
+</tbody></table></div>
+<p>These measurements should be evaluated across repeated tasks and changing conditions, not only isolated queries.</p>
+<p>A credible comparison should hold the workload and required outcome constant, include failed attempts and review costs, and compare memory-enabled workflows against capable alternatives.</p>
+<p>We are particularly interested in experiments that measure the effects of changing evidence, changing permissions, increasing historical depth and growing dependency complexity.</p>
+<p>Established work in authorization systems and incremental computation provides useful foundations. Our research question is how these techniques can contribute to the complete lifecycle economics of persistent AI memory.</p></section>
+<section id="benchmarks"><h2>8. Beyond retrieval benchmarks</h2><p>Perhaps one of the most important benchmarks for AI memory will involve changing something rather than retrieving something.</p>
+<p>Give an AI system a substantial body of accumulated knowledge and completed work.</p>
+<p>Introduce a meaningful correction.</p>
+<p>Then measure:</p>
+<ul><li>Whether it identifies the affected work.</li><li>Whether it preserves independent work that remains valid.</li><li>Whether repaired outputs remain correct and appropriately authorized.</li><li>How much computation and human effort the process consumes.</li><li>Whether the agent can continue its intended task successfully.</li></ul>
+<p>A memory system that performs well on retrieval but poorly on these questions may be expensive to operate over time.</p>
+<p>Conversely, a system that incurs additional upfront maintenance costs may generate greater long-term value if it enables reliable reuse.</p>
+<p>Only complete workload measurements can establish which outcome occurs.</p></section>
+<section id="conclusion"><h2>Conclusion</h2><p>We believe the next frontier of AI memory is not simply increasing the amount of information machines can remember.</p>
+<p>It is understanding how accumulated knowledge can remain useful as the world, our understanding of it and our permissions change.</p>
+<p>For organizations investing in AI agents, memory should create durable expertise and reduce the cost of future work.</p>
+<p>It should not quietly accumulate obligations that become increasingly difficult to maintain.</p>
+<p>At AtoposDB, we are exploring how temporal graph infrastructure can contribute to that objective.</p>
+<div class="thesis"><p><strong>AI memory should be a compounding asset, not a compounding liability.</strong></p></div></section>
+<section id="related" class="related"><h2>Related research</h2><ul><li><a href="/research/ai-memory-landscape/">AI Memory Landscape</a></li><li><a href="/research/controlled-recall-memory-policy/">Controlled Recall and Memory Policy</a></li></ul></section>
+<section id="sources" class="sources"><h2>Technical background</h2><ol><li>Pang et al. (2019). <a href="https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/">Zanzibar: Google's Consistent, Global Authorization System</a>.</li><li>Open Policy Agent. <a href="https://www.openpolicyagent.org/docs/policy-performance">Policy Performance</a>.</li><li>AuthZed. <a href="https://authzed.com/docs/spicedb/modeling/protecting-a-list-endpoint">Protecting a List Endpoint</a>.</li></ol></section>
+<section id="disclosure"><h2>Research disclosure</h2><div class="status-note"><p>This article presents a conceptual economic framework and AtoposDB's research and design direction. Illustrative scenarios and curves are not production benchmarks. Comparative performance, operating costs and customer outcomes remain subject to empirical qualification.</p></div><p>Our research continues to evolve. We welcome constructive criticism, alternative interpretations and evidence that challenges our assumptions.</p></section>
+</article></div></main>
+  <footer class="site-footer wrap">
+      <a class="footer-brand" href="#top" aria-label="Lateral Thinking Machines, back to top"><img class="footer-logo" src="/assets/ltm-logo-monochrome.svg" width="155" height="58" alt=""></a>
+      <p>© 2026 Lateral Thinking Machines</p>
+      <a href="/overview/">Technical overview</a>
+      <a href="/research/" hreflang="en">AI Memory research</a>
+      <div class="footer-social" data-social-links="footer">
+<a class="github-link social-labeled-link" data-external-service="github" href="https://github.com/LateralThinkingMachine" aria-label="GitHub" title="GitHub"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg><span>GitHub</span></a>
+<a class="medium-link social-labeled-link" data-external-service="medium" href="https://lateralthinkingmachines.medium.com/" aria-label="Medium" title="Medium"><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><text x="10" y="17" font-family="Georgia,serif" font-size="22" font-weight="700" text-anchor="middle">M</text></svg><span>Medium</span></a>
+<a class="x-link social-labeled-link" data-external-service="x" href="https://x.com/atoposdb" aria-label="Follow Lateral Thinking Machines on X" title="Follow Lateral Thinking Machines on X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg><span>X</span></a>
+<a class="note-link social-labeled-link" data-external-service="note" href="https://note.com/atoposdb" aria-label="note" title="note"><svg width="32" height="32" viewBox="0 0 493 493" fill="none" aria-hidden="true" focusable="false"><rect x="1" y="1" width="490.2" height="490.2" rx="104" fill="white"/><path d="M139.2 141.7C180.4 141.7 236.8 139.6 277.3 140.7C331.6 142.1 352.1 165.8 352.8 224.2C353.5 257.3 352.8 351.9 352.8 351.9H294C294 269.1 294.3 255.4 294 229.3C293.3 206.3 286.8 195.4 269.1 193.3C250.4 191.2 198 193 198 193V352H139.2V141.7Z" fill="#040000"/><rect x="1" y="1" width="490.2" height="490.2" rx="104" stroke="#EBEBEB" stroke-width="2"/></svg><span>note</span></a>
+<a class="zenn-link social-labeled-link" data-external-service="zenn" href="https://zenn.dev/atopos" aria-label="Zenn" title="Zenn"><svg width="18" height="18" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0.704257 63.3904H13.9954C14.6991 63.3904 15.3245 62.9994 15.7154 62.4522L52.3052 2.32928C52.7743 1.54745 52.227 0.609253 51.2888 0.609253H38.7013C38.0758 0.609253 37.5286 0.921986 37.2158 1.46927L0.0787912 62.2958C-0.155759 62.7649 0.156975 63.3904 0.704257 63.3904Z"/><path d="M46.5188 62.4527L63.7972 34.6976C64.3445 33.8376 63.7191 32.743 62.7027 32.743H50.1934C49.7243 32.743 49.2552 32.9776 49.0206 33.3685L31.273 61.749C30.8039 62.4527 31.3512 63.3909 32.2112 63.3909H44.9551C45.5806 63.3909 46.206 63.0781 46.5188 62.4527Z"/></svg><span>Zenn</span></a>
+</div>
+    </footer>
+</body>
+</html>

@@ -74,5 +74,27 @@
     ],
     "collection": "ai-memory",
     "work": "controlled-recall-memory-policy"
+  },
+  {
+    "platform": "zenn",
+    "title": "権限を取り消した後、AIの要約とキャッシュは使えるのか？――小さなコードで境界を考える",
+    "description": "AI Memory Engineering — Part 2 / Lateral Thinking Machines この記事で分かること：過去の記録を残すことと、現在その情報を利用・開示できることの違い。文書から作られた要約や回答キャッシュを、元の情報の権限変更と一緒に扱うための最小限の例を示します。 前回の記事では、記憶の内容が訂正されたあとも、エージェントに以前渡した入力を記録できることを確認しました。 では、その情報へのアクセ…",
+    "url": "https://zenn.dev/atopos/articles/ai-memory-revocation-derived-data",
+    "publishedAt": "2026-12-02T06:19:38Z",
+    "lang": "und",
+    "type": "Engineering",
+    "topics": [],
+    "source": "rss"
+  },
+  {
+    "platform": "zenn",
+    "title": "AIメモリの「履歴対応」をどう比較するか：5つの質問と公開ドキュメントの読み方",
+    "description": "AI Memory Engineering — Part 3 / Lateral Thinking Machines この記事で分かること：AIメモリの「履歴対応」が何を意味するのかを、5つの質問に分解する方法。LangGraph、Mem0、Graphiti、Letta、XTDB、DuckPGQの公式公開資料から何が確認でき、実験しないと何が分からないかを整理します。 「このAIメモリは、過去を扱えますか？」 一見、答えやすい質問です…",
+    "url": "https://zenn.dev/atopos/articles/ai-memory-history-evaluation",
+    "publishedAt": "2026-12-02T06:19:37Z",
+    "lang": "und",
+    "type": "Engineering",
+    "topics": [],
+    "source": "rss"
   }
 ]

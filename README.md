@@ -19,7 +19,7 @@ Edit the page bodies in `templates/index.html` and `templates/overview.html`, th
 ```sh
 node scripts/build.mjs
 node --test tests/*.test.cjs
-python3 -m unittest discover -s tests -p 'test_sync_publications.py'
+python3 -m unittest discover -s tests -p 'test_*.py'
 ```
 
 Start a local preview from the repository root:
@@ -129,13 +129,15 @@ References: [GitHub custom domains](https://docs.github.com/en/pages/configuring
 
 ## Insights publication hub
 
-The English-language [Insights hub](https://lateralthinkingmachines.ai/insights/) brings together first-party research, selected X posts, and publications from Zenn, note and Medium. The build combines the first-party Research index with external editions in `scripts/publications.json`. The library and the three recent works shown on each localized homepage use this shared registry.
+The English-language [Insights hub](https://lateralthinkingmachines.ai/insights/) brings together first-party research and publications from X, Zenn, note and Medium. The build combines the first-party Research index with external editions in `scripts/publications.json`. The library and the three recent works shown on each localized homepage use this shared registry.
 
-Use `work` for editions of the same article and `collection` for publications on a related subject. Keep the title, language, link and date of each edition. Short X posts use descriptive editorial titles. Browse the collection with JavaScript disabled, or use the interactive filters to find an edition and share its URL.
+Use `work` for editions of the same article and `collection` for publications on a related subject. Keep the title, language, link and date of each edition. Editors can give short X posts descriptive titles. Browse the collection with JavaScript disabled, or use the interactive filters to find an edition and share its URL.
 
 ### Publication sources
 
-The initial release was checked against the public Research index, both official X embeds, and the official publisher feeds on 2 December 2026. The Zenn feed returned an empty archive. The note feed and article agreed on the Japanese title and publication date. [Research](https://lateralthinkingmachines.ai/research/) · [Edited-message post](https://x.com/AtoposDB/status/2127223897406022002) · [Session-continuity post](https://x.com/AtoposDB/status/2127224560177287408) · [Zenn feed](https://zenn.dev/atopos/feed?all=1) · [note feed](https://note.com/atoposdb/rss)
+The website refreshes Zenn, X, Medium and note every four hours. It checks new Zenn articles against their public canonical pages. X discovery reads original posts from `@AtoposDB` when the repository has an `X_BEARER_TOKEN` Actions secret. Each platform can publish while another is unavailable. The build verifies discovered editions against the live Insights cards. [Research](https://lateralthinkingmachines.ai/research/) · [Zenn article feed](https://zenn.dev/atopos/feed) · [note feed](https://note.com/atoposdb/rss)
+
+At launch, editors checked the two curated X posts against their official embeds and the Japanese note edition against its public article and feed. [Edited-message post](https://x.com/AtoposDB/status/2127223897406022002) · [Session-continuity post](https://x.com/AtoposDB/status/2127224560177287408)
 
 The Medium author feed and AtoposDB publication feed carried the same two English essays. Their titles and article IDs identify the editions. For *AI Memory landscape*, the author feed gives 30 November and the publication feed gives 1 December. Insights uses the earlier original publication time. The Lateral Thinking Machines publication feed returned no entries at launch. [Author feed](https://lateralthinkingmachines.medium.com/feed) · [AtoposDB publication feed](https://medium.com/feed/atoposdb) · [Lateral Thinking Machines publication feed](https://medium.com/feed/lateral-thinking-machines)
 

@@ -7,8 +7,10 @@ on:
     paths:
       - '.github/workflows/insights-sync.yml'
       - 'scripts/sync-publications.py'
+      - 'scripts/x_publications.py'
+      - 'scripts/verify-publication-cards.py'
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '17 */4 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,7 +26,7 @@ jobs:
           persist-credentials: false
       - name: Check generated pages and regression tests
         run: |
-          python3 -m unittest discover -s tests -p 'test_sync_publications.py'
+          python3 -m unittest discover -s tests -p 'test_*.py'
           node scripts/build.mjs
           git diff --exit-code
           node --test tests/*.test.cjs
@@ -37,11 +39,46 @@ jobs:
       contents: write
     outputs:
       revision: ${{ steps.publish.outputs.revision }}
+      failed_sources: ${{ steps.sources.outputs.failed_sources }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Collect, render and verify
+      - name: Collect Zenn, X, Medium and note
+        id: collect
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+        run: python3 scripts/sync-publications.py --scheduled --report "$RUNNER_TEMP/insights-sync.json"
+      - name: Summarize source health
+        id: sources
+        if: ${{ !cancelled() && steps.collect.outcome != 'skipped' }}
         run: |
-          python3 scripts/sync-publications.py
+          report="$RUNNER_TEMP/insights-sync.json"
+          {
+            echo '### Publication discovery'
+            echo '| Platform | Status | Discovered | Added | Updated | Pending |'
+            echo '| --- | --- | ---: | ---: | ---: | ---: |'
+            jq -r '.sources | to_entries[] | "| \(.key) | \(.value.status) | \(.value.discovered) | \(.value.added) | \(.value.updated) | \(.value.pending // [] | length) |"' "$report"
+            if jq -e '(.sources.zenn.pending // []) | length > 0' "$report" > /dev/null; then
+              echo
+              echo 'Awaiting public confirmation on Zenn'
+              echo
+              jq -r '.sources.zenn.pending[] | "- \(.url) (\(.reason))"' "$report"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          failed=$(jq -r '[.sources | to_entries[] | select(.value.status == "failed") | .key] | join(", ")' "$report")
+          echo "failed_sources=$failed" >> "$GITHUB_OUTPUT"
+          if jq -e '.sources.x.status == "unconfigured"' "$report" > /dev/null; then
+            echo "::warning::X discovery is unconfigured. Set the repository's X_BEARER_TOKEN Actions secret to enable it."
+          fi
+      - name: Save discovery report for the Pages check
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: insights-sync-report
+          path: ${{ runner.temp }}/insights-sync.json
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+      - name: Render and verify
+        run: |
           node scripts/build.mjs
           node --test tests/*.test.cjs
       - name: Commit the refreshed registry and generated pages together
@@ -71,6 +108,11 @@ jobs:
         with:
           ref: ${{ needs.refresh.outputs.revision }}
           persist-credentials: false
+      - name: Load discovery report
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: insights-sync-report
+          path: ${{ runner.temp }}/insights-report
       - name: Verify branch Pages publishes the synchronized revision
         run: |
           repo="repos/$GITHUB_REPOSITORY"
@@ -96,6 +138,7 @@ jobs:
           for attempt in {1..40}; do
             state="$(latest_build)"
             if [[ "$state" == "$REVISION built" ]] && curl -fsS --max-time 12 "$url" -o "$RUNNER_TEMP/insights.html" && cmp -s insights/index.html "$RUNNER_TEMP/insights.html"; then
+              python3 scripts/verify-publication-cards.py "$RUNNER_TEMP/insights.html" "$RUNNER_TEMP/insights-report/insights-sync.json" >> "$GITHUB_STEP_SUMMARY"
               echo "Public Insights matches the generated HTML at $REVISION" >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
@@ -110,4 +153,16 @@ jobs:
             sleep 10
           done
           echo "::error::Public Insights did not match $REVISION before the deadline (last Pages build: $state)."
+          exit 1
+  source-health:
+    needs: [refresh, pages]
+    if: ${{ !cancelled() && needs.refresh.result == 'success' && needs.refresh.outputs.failed_sources != '' }}
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Report failed sources after processing healthy platforms
+        env:
+          FAILED_SOURCES: ${{ needs.refresh.outputs.failed_sources }}
+        run: |
+          echo "::error::Publication discovery failed for $FAILED_SOURCES. See the refresh job for source details."
           exit 1

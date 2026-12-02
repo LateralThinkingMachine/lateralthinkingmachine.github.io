@@ -1,0 +1,55 @@
+name: Validate and refresh Insights
+on:
+  push:
+    branches: ['insights-release-20261202']
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: insights-${{ github.event_name == 'push' && github.ref || 'refresh' }}
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Check reproducibility and regression tests
+        run: |
+          python3 -m unittest discover -s tests -p 'test_sync_publications.py'
+          node scripts/build.mjs
+          git diff --exit-code
+          node --test tests/*.test.cjs
+  refresh:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'push'
+    needs: validate
+    permissions:
+      contents: write
+      pages: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+      - name: Refresh RSS registry and regenerate
+        run: |
+          python3 scripts/sync-publications.py
+          node scripts/build.mjs
+          node --test tests/*.test.cjs
+      - name: Publish changed files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then
+            echo "No publication changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u
+          git commit -m "Refresh Insights publication registry"
+          git push origin HEAD:main
+          # Branch-based Pages does not build automatically from a GITHUB_TOKEN push.
+          gh api --method POST "repos/${{ github.repository }}/pages/builds"

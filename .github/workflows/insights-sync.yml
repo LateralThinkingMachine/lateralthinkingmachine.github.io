@@ -1,0 +1,113 @@
+name: Validate and refresh Insights
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/insights-sync.yml'
+      - 'scripts/sync-publications.py'
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: insights-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check generated pages and regression tests
+        run: |
+          python3 -m unittest discover -s tests -p 'test_sync_publications.py'
+          node scripts/build.mjs
+          git diff --exit-code
+          node --test tests/*.test.cjs
+  refresh:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      revision: ${{ steps.publish.outputs.revision }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Collect, render and verify
+        run: |
+          python3 scripts/sync-publications.py
+          node scripts/build.mjs
+          node --test tests/*.test.cjs
+      - name: Commit the refreshed registry and generated pages together
+        id: publish
+        run: |
+          if ! git diff --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -u
+            git commit -m "Refresh Insights publication registry"
+            # A concurrent edit rejects this push; the next refresh starts from the new main.
+            git push origin HEAD:main
+          fi
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  pages:
+    needs: refresh
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      pages: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REVISION: ${{ needs.refresh.outputs.revision }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ needs.refresh.outputs.revision }}
+          persist-credentials: false
+      - name: Verify branch Pages publishes the synchronized revision
+        run: |
+          repo="repos/$GITHUB_REPOSITORY"
+          if [[ "$(gh api "$repo/pages" --jq '[.build_type,.source.branch,.source.path]|join(" ")')" != 'legacy main /' ]]; then
+            echo "::error::The Pages publishing source has changed. Review the refresh deployment configuration."
+            exit 1
+          fi
+          current_main() { gh api "$repo/git/ref/heads/main" --jq .object.sha; }
+          latest_build() { gh api "$repo/pages/builds/latest" --jq '[.commit,.status]|join(" ")'; }
+          if [[ "$(current_main)" != "$REVISION" ]]; then
+            echo "A newer main revision superseded $REVISION."
+            exit 0
+          fi
+          state="$(latest_build)"
+          case "$state" in
+            "$REVISION built"|"$REVISION building"|"$REVISION queued") ;;
+            *)
+              # GITHUB_TOKEN pushes do not start branch-based Pages builds.
+              gh api --method POST "$repo/pages/builds"
+              ;;
+          esac
+          url="https://lateralthinkingmachines.ai/insights/?revision=$REVISION"
+          for attempt in {1..40}; do
+            state="$(latest_build)"
+            if [[ "$state" == "$REVISION built" ]] && curl -fsS --max-time 12 "$url" -o "$RUNNER_TEMP/insights.html" && cmp -s insights/index.html "$RUNNER_TEMP/insights.html"; then
+              echo "Public Insights matches the generated HTML at $REVISION" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            if [[ "$(current_main)" != "$REVISION" ]]; then
+              echo "A newer main revision superseded $REVISION."
+              exit 0
+            fi
+            if [[ "$state" == "$REVISION errored" ]]; then
+              echo "::error::Pages failed to build revision $REVISION"
+              exit 1
+            fi
+            sleep 10
+          done
+          echo "::error::Public Insights did not match $REVISION before the deadline (last Pages build: $state)."
+          exit 1

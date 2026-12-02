@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <title>Insights — Lateral Thinking Machines</title>
+    <meta name="description" content="Research, engineering, and perspectives on how humans and machines think, remember, and learn.">
+    <link rel="canonical" href="https://lateralthinkingmachines.ai/insights/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Lateral Thinking Machines">
+    <meta property="og:title" content="Insights — Lateral Thinking Machines">
+    <meta property="og:description" content="Research, engineering, and perspectives on how humans and machines think, remember, and learn.">
+    <meta property="og:url" content="https://lateralthinkingmachines.ai/insights/">
+    <meta property="og:image" content="https://lateralthinkingmachines.ai/assets/ltm-banner-6000x2000.png">
+    <meta property="og:image:alt" content="Lateral Thinking Machines — memory and context for AI agents">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@AtoposDB">
+    <meta name="twitter:title" content="Insights — Lateral Thinking Machines">
+    <meta name="twitter:description" content="Research, engineering, and perspectives on how humans and machines think, remember, and learn.">
+    <meta name="twitter:image" content="https://lateralthinkingmachines.ai/assets/ltm-banner-6000x2000.png">
+    <link rel="icon" type="image/png" sizes="1254x1254" href="/favicon-layered-l.png">
+    <link rel="stylesheet" href="/styles.css?v=20261202-insights">
+    <link rel="stylesheet" href="/insights/index.css?v=20261202">
+    <script src="/navigation.js?v=20261201-state-1" defer></script>
+    <script src="/insights/index.js?v=20261202" defer></script>
+    <script type="application/ld+json">{{schema}}</script>
+  </head>
+  {{header}}
+    <main id="main" class="wrap insights-content">
+      <section class="insights-intro" aria-labelledby="insights-title">
+        <p class="eyebrow">Lateral Thinking Machines / Insights</p>
+        <h1 id="insights-title">Thinking beyond the obvious.</h1>
+        <p class="insights-lede">Research, engineering, and perspectives on how humans and machines think, remember, and learn.</p>
+        <nav class="channel-strip" aria-label="Publishing channels">
+          {{channelLinks}}
+        </nav>
+        <p class="insights-tagline">Five channels. One connected body of knowledge.</p>
+      </section>
+
+      <section class="insights-feature" aria-labelledby="featured-heading">
+        <a class="featured-link" href="{{featuredUrl}}">
+          <div class="feature-copy">
+            <p class="eyebrow">Featured research</p>
+            <h2 id="featured-heading">{{featuredTitle}}</h2>
+            <p class="feature-description">{{featuredDescription}}</p>
+            <div class="feature-footer">{{featuredDate}}<span class="publication-action">Read the research →</span></div>
+          </div>
+          <figure class="feature-art">
+            <svg viewBox="671 203 608 357" width="608" height="357" role="img" aria-label="Illustrative chart showing lifecycle cost overtaking reuse value.">
+              <image href="/research/ai-memory-economics/memory-economics.svg" width="1320" height="880"/>
+            </svg>
+            <figcaption>Reuse value and lifecycle cost · Illustrative</figcaption>
+          </figure>
+        </a>
+      </section>
+
+      <section class="insights-library" aria-labelledby="library-title">
+        <div class="library-heading">
+          <h2 id="library-title">Latest publications</h2>
+          <p id="publication-count" role="status" aria-live="polite">{{count}}</p>
+        </div>
+        <div id="publication-controls" role="search" aria-label="Filter publications" hidden>
+          <div class="publication-tabs" role="group" aria-label="Platform">
+            <button type="button" data-filter-platform="all" aria-controls="publication-grid" aria-pressed="true">All</button>
+            {{platformTabs}}
+          </div>
+          <div class="publication-filters">
+            <label class="search-label">Search<input type="search" id="publication-search" aria-controls="publication-grid" placeholder="Titles, descriptions or topics" autocomplete="off"></label>
+            <label>Topic<select id="publication-topic" aria-controls="publication-grid">{{topics}}</select></label>
+            <label>Content type<select id="publication-type" aria-controls="publication-grid">{{types}}</select></label>
+            <label>Language<select id="publication-language" aria-controls="publication-grid">{{languages}}</select></label>
+          </div>
+          <div class="filter-actions">
+            <button type="button" class="publication-reset" id="publication-reset">Reset filters</button>
+          </div>
+        </div>
+        <div id="publication-grid" class="publication-grid">
+{{cards}}
+        </div>
+        <div class="publication-empty" id="publication-empty" hidden>
+          <h3>No matching publications.</h3>
+          <p>Try another search or filter. Visit the <a href="#channels-title">channel directory</a> for the original archives.</p>
+          <button type="button" class="publication-reset" id="publication-empty-reset">Show all publications</button>
+        </div>
+      </section>
+
+      <section class="insights-collections" aria-labelledby="collections-title">
+        <h2 id="collections-title">Collections</h2>
+        <div class="collection-grid">
+          {{collections}}
+        </div>
+      </section>
+      <section class="insights-channels" aria-labelledby="channels-title">
+        <h2 id="channels-title">Publishing channels</h2>
+        <div class="channel-directory">
+{{directory}}
+        </div>
+      </section>
+    </main>
+    {{footer}}

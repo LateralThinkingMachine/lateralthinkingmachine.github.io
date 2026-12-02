@@ -314,3 +314,20 @@ h2 { font-size: clamp(1.9rem, 3.2vw, 2.5rem); line-height: 1.2; font-weight: 550
   .hero-actions .button { white-space: normal; }
   .example-links { flex-direction: column; align-items: flex-start; gap: 18px; }
 }
+
+/* Insights — latest publications shared by all localized homepages. */
+.publication-preview { padding-block: 56px; text-align: center; }
+.publication-preview-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin: 24px 0; text-align: start; }
+.publication-preview-card { border: 1px solid var(--line); min-width: 0; }
+.publication-preview-card a { display: block; padding: 22px; color: var(--ink); text-decoration: none; height: 100%; }
+.publication-preview-card a:hover { background: #f6f7f9; }
+.publication-preview-card h3 { margin-top: 10px; font-size: 1.05rem; line-height: 1.4; font-weight: 550; overflow-wrap: anywhere; }
+.publication-preview-meta { color: var(--muted); font-size: .76rem; line-height: 1.5; }
+.publication-preview-more { display: inline-block; margin-top: 8px; }
+@media (max-width: 1000px) {
+  .publication-preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .publication-preview-grid { grid-template-columns: minmax(0, 1fr); }
+  .publication-preview { padding-block: 40px; }
+}

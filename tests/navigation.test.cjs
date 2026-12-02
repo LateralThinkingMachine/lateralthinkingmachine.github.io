@@ -283,6 +283,37 @@ test("focus can traverse the header and closes panels only when it exits", () =>
   assert.equal(h.document.activeElement, h.outside);
 });
 
+test("a pointer can activate a panel link when WebKit blurs the trigger before click", () => {
+  for (const panelName of ["menu", "languages"]) {
+    const h = setup();
+    const panel = h[panelName];
+    h.activate(panel);
+    panel.trigger.focus();
+    h.document.emit("pointerdown", { target: panel.link });
+    h.outside.focus();
+    h.header.emit("focusout", { relatedTarget: null });
+    h.flush();
+    assert.equal(panel.open, true, "the link must remain under the pointer until release");
+    h.document.emit("pointerup", { target: panel.link });
+    const event = panel.emit("click", { target: panel.link });
+    assert.equal(event.defaultPrevented, false);
+    assert.equal(panel.open, false);
+  }
+});
+
+test("a released or cancelled pointer leaves keyboard focus dismissal available", () => {
+  for (const end of ["pointerup", "pointercancel"]) {
+    const h = setup();
+    h.activate(h.languages);
+    h.document.emit("pointerdown", { target: h.languages.link });
+    h.document.emit(end, { target: h.languages.link });
+    h.outside.focus();
+    h.header.emit("focusout", { relatedTarget: null });
+    h.flush();
+    assert.equal(h.languages.open, false);
+  }
+});
+
 test("hover does not hide another panel's focused links", () => {
   const h = setup();
   h.activate(h.languages);

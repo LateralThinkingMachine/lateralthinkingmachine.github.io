@@ -90,5 +90,5 @@
   window.addEventListener('popstate', restoreFromUrl);
   window.addEventListener('pageshow', restoreFromUrl);
   restoreFromUrl();
-  controls.hidden = false;
+  controls.disabled = false;
 })();

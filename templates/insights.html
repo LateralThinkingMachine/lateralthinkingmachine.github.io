@@ -21,9 +21,10 @@
     <meta name="twitter:image" content="https://lateralthinkingmachines.ai/assets/ltm-banner-6000x2000.png">
     <link rel="icon" type="image/png" sizes="1254x1254" href="/favicon-layered-l.png">
     <link rel="stylesheet" href="/styles.css?v=20261202-insights">
-    <link rel="stylesheet" href="/insights/index.css?v=20261202">
-    <script src="/navigation.js?v=20261201-state-1" defer></script>
-    <script src="/insights/index.js?v=20261202" defer></script>
+    <link rel="stylesheet" href="/insights/index.css?v=20261202-2">
+    <noscript><style>.library-search, .collection-links { display: none; }</style></noscript>
+    <script src="/navigation.js?v=20261202-pointer" defer></script>
+    <script src="/insights/index.js?v=20261202-2" defer></script>
     <script type="application/ld+json">{{schema}}</script>
   </head>
   {{header}}
@@ -60,20 +61,23 @@
           <h2 id="library-title">Latest publications</h2>
           <p id="publication-count" role="status" aria-live="polite">{{count}}</p>
         </div>
-        <div id="publication-controls" role="search" aria-label="Filter publications" hidden>
-          <div class="publication-tabs" role="group" aria-label="Platform">
-            <button type="button" data-filter-platform="all" aria-controls="publication-grid" aria-pressed="true">All</button>
-            {{platformTabs}}
-          </div>
-          <div class="publication-filters">
-            <label class="search-label">Search<input type="search" id="publication-search" aria-controls="publication-grid" placeholder="Titles, descriptions or topics" autocomplete="off"></label>
-            <label>Topic<select id="publication-topic" aria-controls="publication-grid">{{topics}}</select></label>
-            <label>Content type<select id="publication-type" aria-controls="publication-grid">{{types}}</select></label>
-            <label>Language<select id="publication-language" aria-controls="publication-grid">{{languages}}</select></label>
-          </div>
-          <div class="filter-actions">
-            <button type="button" class="publication-reset" id="publication-reset">Reset filters</button>
-          </div>
+        <div class="library-search" role="search" aria-label="Publication library">
+          <fieldset id="publication-controls" disabled>
+            <legend class="visually-hidden">Filter publications</legend>
+            <div class="publication-tabs" role="group" aria-label="Platform">
+              <button type="button" data-filter-platform="all" aria-controls="publication-grid" aria-pressed="true">All</button>
+              {{platformTabs}}
+            </div>
+            <div class="publication-filters">
+              <label class="search-label">Search<input type="search" id="publication-search" aria-controls="publication-grid" placeholder="Titles, descriptions or topics" autocomplete="off"></label>
+              <label>Topic<select id="publication-topic" aria-controls="publication-grid">{{topics}}</select></label>
+              <label>Content type<select id="publication-type" aria-controls="publication-grid">{{types}}</select></label>
+              <label>Language<select id="publication-language" aria-controls="publication-grid">{{languages}}</select></label>
+            </div>
+            <div class="filter-actions">
+              <button type="button" class="publication-reset" id="publication-reset">Reset filters</button>
+            </div>
+          </fieldset>
         </div>
         <div id="publication-grid" class="publication-grid">
 {{cards}}
@@ -87,9 +91,10 @@
 
       <section class="insights-collections" aria-labelledby="collections-title">
         <h2 id="collections-title">Collections</h2>
-        <div class="collection-grid">
+        <div class="collection-grid collection-links">
           {{collections}}
         </div>
+        <noscript><div class="collection-grid">{{staticCollections}}</div></noscript>
       </section>
       <section class="insights-channels" aria-labelledby="channels-title">
         <h2 id="channels-title">Publishing channels</h2>

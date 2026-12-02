@@ -14,6 +14,7 @@
   let enterTimer;
   let leaveTimer;
   let pointerInMenu = false;
+  let pointerDownInHeader = false;
   let suppressHover = false;
 
   const cancelTimers = () => {
@@ -112,9 +113,15 @@
   }
 
   document.addEventListener("pointerdown", event => {
-    if (!header.contains(event.target)) closeAll();
+    pointerDownInHeader = header.contains(event.target);
+    if (!pointerDownInHeader) closeAll();
   });
+  const clearPointer = () => { pointerDownInHeader = false; };
+  document.addEventListener("pointerup", clearPointer);
+  document.addEventListener("pointercancel", clearPointer);
+  window.addEventListener("blur", clearPointer);
   document.addEventListener("keydown", event => {
+    clearPointer();
     if (event.key !== "Escape") return;
     const active = panels.find(panel => panel.details.open);
     if (!active) return;
@@ -128,6 +135,9 @@
       if (!header.contains(event.relatedTarget)) closeAll();
       return;
     }
+    // WebKit can blur a summary to the body when a panel link is pressed.
+    // Keep the link beneath the pointer until its native click runs.
+    if (pointerDownInHeader) return;
     window.queueMicrotask(() => {
       if (!header.contains(document.activeElement)) closeAll();
     });

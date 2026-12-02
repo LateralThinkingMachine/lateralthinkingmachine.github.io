@@ -29,6 +29,11 @@ test('the static library and eight localized previews use the same current regis
   }
   assert.ok(html.includes('href="/insights/" hreflang="en" aria-current="page"'));
   assert.doesNotMatch(html, /Illustrative entry|Placeholder publication/);
+  assert.match(html, /<fieldset id="publication-controls" disabled>/);
+  const fallback = html.match(/<noscript><div class="collection-grid">([\s\S]*?)<\/noscript>/)[1];
+  assert.match(fallback, /<h3>AI Memory<\/h3>/);
+  assert.match(fallback, /<h3>Lateral Thinking<\/h3>/);
+  assert.ok(fallback.includes('href="/research/ai-memory-economics/"'));
   for (const [prefix, lang] of [['', 'en'], ['ja/', 'ja'], ['zh-hans/', 'zh-Hans'], ['ko/', 'ko'], ['es/', 'es'], ['fr/', 'fr'], ['de/', 'de'], ['pt-br/', 'pt-BR']]) {
     const preview = renderLatest(rows, lang);
     assert.ok(read(prefix + 'index.html').includes(preview), prefix);
@@ -94,6 +99,7 @@ function filters(query) {
   const field = name => ids.get('publication-' + name);
   field('grid').querySelectorAll = () => cards;
   field('controls').querySelectorAll = () => tabs;
+  field('controls').disabled = true;
   for (const [name, options] of [['type', ['Essay', 'Research']], ['topic', ['AI Memory', 'Philosophy']], ['language', ['en', 'ja']]]) {
     field(name).options = ['all', ...options].map(value => ({ value }));
   }
@@ -111,6 +117,7 @@ function filters(query) {
 
 test('filters match individual editions before grouping and preserve collection and URL state', () => {
   const view = filters('?collection=ai-memory&utm_source=research#library-title');
+  assert.equal(view.field('controls').disabled, false);
   assert.deepEqual(view.active(), ['medium', 'note']);
   view.select('language', 'en');
   assert.deepEqual(view.active(), ['research']);

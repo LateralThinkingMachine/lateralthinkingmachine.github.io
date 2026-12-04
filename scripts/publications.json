@@ -107,5 +107,36 @@
     "type": "Essay",
     "topics": [],
     "source": "rss"
+  },
+  {
+    "platform": "medium",
+    "title": "“No Results” Has Dependencies Too",
+    "description": "An empty answer depends on the population searched, the selection rule, time and coverage. A worked example shows when a saved “none” can stop being reusable while its earlier snapshot remains valid.",
+    "url": "https://medium.com/lateral-thinking-machines/no-results-has-dependencies-too-6a698beb5797",
+    "publishedAt": "2026-12-04T02:14:47.603Z",
+    "lang": "en",
+    "type": "Essay",
+    "topics": [
+      "AI Memory",
+      "AI Agents",
+      "Engineering"
+    ],
+    "collection": "ai-memory",
+    "source": "editorial"
+  },
+  {
+    "platform": "x",
+    "title": "Empty answers depend on the searched population",
+    "description": "An AI agent can retain “no urgent tickets” after a new match arrives. Check population, rule, time and coverage before reusing the answer.",
+    "url": "https://x.com/AtoposDB/status/2128675051633512666",
+    "publishedAt": "2026-12-04",
+    "lang": "en",
+    "type": "Short post",
+    "topics": [
+      "AI Memory",
+      "AI Agents"
+    ],
+    "collection": "ai-memory",
+    "source": "editorial"
   }
 ]

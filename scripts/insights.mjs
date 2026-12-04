@@ -203,7 +203,7 @@ function renderCard(entry, i, editions) {
 }
 
 function renderDirectory(channel) {
-  const extra = channel.id === 'medium' ? `<p class="medium-publications">Publications · <a href="https://medium.com/lateral-thinking-machines">Lateral Thinking Machines</a> · <a href="https://medium.com/atoposdb">AtoposDB</a></p>` : '';
+  const extra = channel.id === 'medium' ? `<p class="medium-publications"><a href="https://medium.com/lateral-thinking-machines">Lateral Thinking Machines</a> for concepts and broader research. <a href="https://medium.com/atoposdb">AtoposDB</a> for technical write-ups about AtoposDB.</p>` : '';
   return `          <article class="channel-card">${icon(channel.id)}<div>
             <h3><a href="${escape(channel.href)}">${channel.label} <span aria-hidden="true">↗</span></a></h3>
             <p class="channel-purpose">${escape(channel.title)}</p><p>${escape(channel.description)}</p>

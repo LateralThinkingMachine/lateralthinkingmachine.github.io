@@ -138,5 +138,21 @@
     ],
     "collection": "ai-memory",
     "source": "editorial"
+  },
+  {
+    "platform": "note",
+    "title": "AIの要約に、意見の違いを残す理由",
+    "description": "架空の読書会を例に、AIの要約へ決定の条件、残る意見、見直す時点を記録する方法を考えます。",
+    "url": "https://note.com/atoposdb/n/n560f5f76a674",
+    "publishedAt": "2026-12-05T17:04:18.000+09:00",
+    "lang": "ja",
+    "type": "Essay",
+    "topics": [
+      "Human-Computer Interaction",
+      "Philosophy",
+      "Lateral Thinking"
+    ],
+    "collection": "lateral-thinking",
+    "source": "editorial"
   }
 ]

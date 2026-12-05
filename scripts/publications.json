@@ -154,5 +154,21 @@
     ],
     "collection": "lateral-thinking",
     "source": "editorial"
+  },
+  {
+    "platform": "x",
+    "title": "決めたことと、まだ違うこと。",
+    "description": "AIの要約から試行の条件が抜けると、継続的な合意と読まれる可能性を示し、決定・条件・残る意見・見直す時点を記録する考え方を紹介します。",
+    "url": "https://x.com/AtoposDB/status/2129129823532650727",
+    "publishedAt": "2026-12-05T08:24:41.000Z",
+    "lang": "ja",
+    "type": "Short post",
+    "topics": [
+      "Human-Computer Interaction",
+      "Philosophy",
+      "Lateral Thinking"
+    ],
+    "collection": "lateral-thinking",
+    "source": "editorial"
   }
 ]

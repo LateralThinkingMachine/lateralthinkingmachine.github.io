@@ -170,5 +170,18 @@
     ],
     "collection": "lateral-thinking",
     "source": "editorial"
+  },
+  {
+    "platform": "x",
+    "title": "この評価は、どの根拠に対応する？",
+    "description": "資料Aの評価が資料Bを参照していても、JSON Schemaと自己ハッシュの検証を通る例を紹介。入力ダイジェストと参照先を照合し、記録の整合と実行の証明の違いを示します。",
+    "url": "https://x.com/AtoposDB/status/2129614464366559336",
+    "publishedAt": "2026-12-07T01:30:29+09:00",
+    "lang": "ja",
+    "type": "Short post",
+    "topics": [
+      "Engineering"
+    ],
+    "source": "editorial"
   }
 ]

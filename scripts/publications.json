@@ -183,5 +183,16 @@
       "Engineering"
     ],
     "source": "editorial"
+  },
+  {
+    "platform": "zenn",
+    "title": "AIメモリの訂正を設計する：SQLiteで「当時の記録」と「訂正後の記録」を分ける",
+    "description": "AI Memory Engineering — Part 1 / Lateral Thinking Machines この記事で分かること：値の上書きで失われる情報、valid time と system time の違い、過去のエージェント実行に渡した入力を記録する意味。PythonとSQLiteだけで小さな例を動かします。 AIエージェントの記憶に、間違いが見つかったとします。 一般的なアプリケーションなら、誤った値を新しい値に更…",
+    "url": "https://zenn.dev/atopos/articles/ai-memory-temporal-corrections",
+    "publishedAt": "2026-12-06T16:16:46Z",
+    "lang": "und",
+    "type": "Engineering",
+    "topics": [],
+    "source": "rss"
   }
 ]

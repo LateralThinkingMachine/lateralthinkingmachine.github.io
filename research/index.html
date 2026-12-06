@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="/research/index.css?v=20261201-minimal-1">
     <script src="/research/index.js?v=20261201-state-1" defer></script>
     <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"CollectionPage","name":"AI memory research","url":"https://lateralthinkingmachines.ai/research/","description":"Research on AI memory, historical context, evidence and access policy.","publisher":{"@type":"Organization","name":"Lateral Thinking Machines","url":"https://lateralthinkingmachines.ai/"},"mainEntity":{"@type":"ItemList","numberOfItems":3,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://lateralthinkingmachines.ai/research/ai-memory-economics/","name":"The Hidden Cost of AI Memory"},{"@type":"ListItem","position":2,"url":"https://lateralthinkingmachines.ai/research/controlled-recall-memory-policy/","name":"Controlled recall and memory policy"},{"@type":"ListItem","position":3,"url":"https://lateralthinkingmachines.ai/research/ai-memory-landscape/","name":"The AI memory landscape"}]}}
+      {"@context":"https://schema.org","@type":"CollectionPage","name":"AI memory research","url":"https://lateralthinkingmachines.ai/research/","description":"Research on AI memory, historical context, evidence and access policy.","publisher":{"@type":"Organization","name":"Lateral Thinking Machines","url":"https://lateralthinkingmachines.ai/"},"mainEntity":{"@type":"ItemList","numberOfItems":4,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://lateralthinkingmachines.ai/research/json-hash-evidence-binding/","name":"JSON Schemaと自己ハッシュを通る「根拠の取り違え」を検出する"},{"@type":"ListItem","position":2,"url":"https://lateralthinkingmachines.ai/research/ai-memory-economics/","name":"The Hidden Cost of AI Memory"},{"@type":"ListItem","position":3,"url":"https://lateralthinkingmachines.ai/research/controlled-recall-memory-policy/","name":"Controlled recall and memory policy"},{"@type":"ListItem","position":4,"url":"https://lateralthinkingmachines.ai/research/ai-memory-landscape/","name":"The AI memory landscape"}]}}
     </script>
   </head>
   <body id="top" class="research-page research-index">
@@ -77,7 +77,7 @@
         </summary>
         <section class="header-panel language-panel" id="language-options" data-panel-content aria-labelledby="language-title">
           <h2 id="language-title">Choose your language</h2>
-          <p class="language-intro">Explore our main site in your language. Research is available in English.</p>
+          <p class="language-intro">Explore our main site in your language. Research articles retain their original language.</p>
           <ul class="language-grid"><li><a href="/" lang="en" hreflang="en" aria-current="true"><span class="language-name">English</span><span class="language-detail" lang="en">International</span><span class="language-current" lang="en">Current language</span></a></li>
             <li><a href="/ja/" lang="ja" hreflang="ja"><span class="language-name">日本語</span><span class="language-detail" lang="en">Japanese</span></a></li>
             <li><a href="/zh-hans/" lang="zh-Hans" hreflang="zh-Hans"><span class="language-name">简体中文</span><span class="language-detail" lang="en">Simplified Chinese</span></a></li>
@@ -103,6 +103,7 @@
             <label class="visually-hidden" for="research-category">Filter research by topic</label>
             <select id="research-category" aria-controls="research-articles">
               <option value="all">All topics</option>
+              <option value="engineering">Engineering</option>
               <option value="economics">Memory economics</option>
               <option value="policy">Memory policy</option>
               <option value="landscape">Landscape</option>
@@ -120,10 +121,18 @@
 
         <div class="library-heading">
           <h2 id="articles-title">Research articles</h2>
-          <p class="article-count" id="result-count" role="status" aria-live="polite" aria-atomic="true">3 articles</p>
+          <p class="article-count" id="result-count" role="status" aria-live="polite" aria-atomic="true">4 articles</p>
         </div>
 
         <div class="research-grid" id="research-articles">
+          <article class="research-card" data-category="engineering" data-language="ja" data-type="Engineering" lang="ja" data-search="JSON Schema self hash evidence binding reference negative test Python 検証 根拠 参照 ダイジェスト 負例">
+            <a class="research-card-link" href="/research/json-hash-evidence-binding/" hreflang="ja" aria-labelledby="evidence-binding-title">
+              <p class="research-card-topic">Engineering</p>
+              <h3 id="evidence-binding-title">JSON Schemaと自己ハッシュを通る「根拠の取り違え」を検出する</h3>
+              <p class="research-card-description">JSON Schemaと自己ハッシュを通る根拠の取り違えを、7ケースのPythonデモで再現。参照と入力ダイジェストの対応を検査し、記録の整合と実行の証明を区別します。</p>
+              <div class="research-card-footer"><time datetime="2026-12-07T01:24:13.061+09:00">7 Dec 2026</time><span class="research-card-action">日本語で読む</span></div>
+            </a>
+          </article>
           <article class="research-card" data-category="economics" data-search="ai memory economics hidden cost lifecycle costs maintenance correction recomputation reuse compounding asset liability permissions temporal graph ROI">
             <a class="research-card-link" href="/research/ai-memory-economics/" aria-labelledby="economics-title">
               <p class="research-card-topic">Memory economics</p>

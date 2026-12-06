@@ -1,0 +1,22 @@
+/* The Japanese engineering article shares the existing research layout. */
+.research-article .article-header h1 { font-size: clamp(2rem, 4.6vw, 3.8rem); line-height: 1.45; letter-spacing: -.025em; }
+.evidence-article { line-height: 1.95; overflow-wrap: anywhere; }
+.research-article .evidence-article h2 { margin-top: 54px; line-height: 1.55; scroll-margin-top: 34px; }
+.research-article .evidence-article h3 { margin-top: 34px; line-height: 1.65; }
+.evidence-article code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .9em; }
+.evidence-article :not(pre) > code { padding: .12em .3em; border-radius: 3px; background: #f2f3f5; }
+.evidence-article pre { max-width: 100%; margin: 24px 0; padding: 22px; overflow-x: auto; border: 1px solid var(--line); border-radius: 4px; background: #f6f7f9; text-align: left; tab-size: 4; }
+.evidence-article pre code { display: block; width: max-content; min-width: 100%; font-size: .8125rem; line-height: 1.7; white-space: pre; overflow-wrap: normal; }
+.evidence-article figure { margin: 30px 0; }
+.evidence-article img { display: block; width: 100%; height: auto; margin: 0; border: 1px solid var(--line); border-radius: 4px; }
+.evidence-article figcaption { margin-top: 12px; color: var(--muted); font-size: .875rem; line-height: 1.7; }
+.evidence-article .code-details { max-width: 100%; margin: 28px 0; border: 1px solid var(--line); border-radius: 4px; }
+.evidence-article .code-details summary { padding: 18px 20px; font-weight: 600; cursor: pointer; }
+.evidence-article .code-details summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.evidence-article .code-details pre { margin: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+.evidence-article hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+@media (max-width: 760px) {
+  .research-article .contents ol { columns: 1; }
+  .evidence-article pre { padding: 16px; }
+  .research-article .evidence-article h2 { margin-top: 42px; }
+}

@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>JSON Schemaと自己ハッシュを通る「根拠の取り違え」を検出する | Lateral Thinking Machines</title>
+  <meta name="description" content="JSON Schemaと自己ハッシュを通る根拠の取り違えを、7ケースのPythonデモで再現。参照と入力ダイジェストの対応を検査し、記録の整合と実行の証明を区別します。">
+  <meta name="author" content="Lateral Thinking Machines">
+  <link rel="canonical" href="https://lateralthinkingmachines.ai/research/json-hash-evidence-binding/">
+  <link rel="icon" type="image/png" href="/favicon-layered-l.png">
+  <link rel="stylesheet" href="/styles.css?v=20261201-home-logo">
+  <link rel="stylesheet" href="/research/site.css?v=20261201-ui-2">
+  <link rel="stylesheet" href="/research/controlled-recall-memory-policy/article.css?v=20261201-ui-2">
+  <link rel="stylesheet" href="/research/json-hash-evidence-binding/article.css?v=20261207">
+  <script src="/navigation.js?v=20261202-pointer" defer></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Lateral Thinking Machines">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="JSON Schemaと自己ハッシュを通る「根拠の取り違え」を検出する">
+  <meta property="og:description" content="JSON Schemaと自己ハッシュを通る根拠の取り違えを、7ケースのPythonデモで再現。参照と入力ダイジェストの対応を検査し、記録の整合と実行の証明を区別します。">
+  <meta property="og:url" content="https://lateralthinkingmachines.ai/research/json-hash-evidence-binding/">
+  <meta property="og:image" content="https://lateralthinkingmachines.ai/assets/publications/json-hash-evidence-binding/x.png">
+  <meta property="og:image:alt" content="Japanese diagram titled “Which evidence does this assessment correspond to?” Two cards compare the recorded input digest for evidence A, input_digest = H(A), with the current reference to evidence B, evidence_ref → B / H(B). A not-equal sign between them marks the mismatch. Below, structure and hash checks pass, while the binding check rejects the record. A note explains that this checks consistency between records and does not prove the assessment actually ran on the stated input. The footer reads “Lateral Thinking Machines” and identifies the example as synthetic data.">
+  <meta property="article:published_time" content="2026-12-07T01:24:13.061+09:00">
+  <meta property="article:modified_time" content="2026-12-07T01:24:13.061+09:00">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@AtoposDB">
+  <meta name="twitter:title" content="JSON Schemaと自己ハッシュを通る「根拠の取り違え」を検出する">
+  <meta name="twitter:description" content="JSON Schemaと自己ハッシュを通る根拠の取り違えを、7ケースのPythonデモで再現。参照と入力ダイジェストの対応を検査し、記録の整合と実行の証明を区別します。">
+  <meta name="twitter:image" content="https://lateralthinkingmachines.ai/assets/publications/json-hash-evidence-binding/x.png">
+  <meta name="twitter:image:alt" content="Japanese diagram titled “Which evidence does this assessment correspond to?” Two cards compare the recorded input digest for evidence A, input_digest = H(A), with the current reference to evidence B, evidence_ref → B / H(B). A not-equal sign between them marks the mismatch. Below, structure and hash checks pass, while the binding check rejects the record. A note explains that this checks consistency between records and does not prove the assessment actually ran on the stated input. The footer reads “Lateral Thinking Machines” and identifies the example as synthetic data.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"JSON Schemaと自己ハッシュを通る「根拠の取り違え」を検出する","description":"JSON Schemaと自己ハッシュを通る根拠の取り違えを、7ケースのPythonデモで再現。参照と入力ダイジェストの対応を検査し、記録の整合と実行の証明を区別します。","datePublished":"2026-12-07T01:24:13.061+09:00","dateModified":"2026-12-07T01:24:13.061+09:00","author":{"@type":"Organization","name":"Lateral Thinking Machines","url":"https://lateralthinkingmachines.ai/"},"publisher":{"@type":"Organization","name":"Lateral Thinking Machines","url":"https://lateralthinkingmachines.ai/"},"mainEntityOfPage":"https://lateralthinkingmachines.ai/research/json-hash-evidence-binding/","image":"https://lateralthinkingmachines.ai/assets/publications/json-hash-evidence-binding/x.png","inLanguage":"ja","isAccessibleForFree":true}</script>
+</head>
+<body id="top" class="research-page research-article">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <div class="header-backdrop" aria-hidden="true"></div>
+    <header lang="en" class="global-header" data-site-header>
+      <a class="header-home" href="/" aria-label="Lateral Thinking Machines — Home"><img class="header-logo" src="/assets/ltm-logo-light.svg" width="310" height="116" alt=""></a>
+      <details class="header-disclosure menu-disclosure" data-header-panel="menu" name="header-panels">
+        <summary class="header-pill menu-trigger" data-panel-trigger aria-controls="main-menu">
+          <svg class="menu-lines" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg class="menu-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          <span class="visually-hidden" data-trigger-label data-open-label="Open menu" data-close-label="Close menu">Open menu</span>
+        </summary>
+        <div class="header-panel nav-panel" id="main-menu" data-panel-content>
+          <nav class="menu-links" aria-label="Main navigation">
+            <a class="menu-home" href="/">Home</a>
+            <a href="/#atoposdb">AtoposDB</a>
+            <a href="/#enny">Enny</a>
+            <a href="/#why-memory">Why AtoposDB</a>
+            <a href="/overview/" >Technical overview</a>
+            <a href="/research/" hreflang="en" aria-current="location">AI Memory research</a>
+            <a href="/insights/" hreflang="en">Insights</a>
+            <div class="menu-social" data-social-links="header">
+<a class="menu-github social-text-link" data-external-service="github" href="https://github.com/LateralThinkingMachine">GitHub</a>
+<a class="medium-link social-text-link" data-external-service="medium" href="https://lateralthinkingmachines.medium.com/">Medium</a>
+<a class="x-link social-icon-link" data-external-service="x" href="https://x.com/atoposdb" aria-label="Follow Lateral Thinking Machines on X" title="Follow Lateral Thinking Machines on X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>
+<a class="note-link social-icon-link" data-external-service="note" href="https://note.com/atoposdb" aria-label="note" title="note"><svg width="32" height="32" viewBox="0 0 493 493" fill="none" aria-hidden="true" focusable="false"><rect x="1" y="1" width="490.2" height="490.2" rx="104" fill="white"/><path d="M139.2 141.7C180.4 141.7 236.8 139.6 277.3 140.7C331.6 142.1 352.1 165.8 352.8 224.2C353.5 257.3 352.8 351.9 352.8 351.9H294C294 269.1 294.3 255.4 294 229.3C293.3 206.3 286.8 195.4 269.1 193.3C250.4 191.2 198 193 198 193V352H139.2V141.7Z" fill="#040000"/><rect x="1" y="1" width="490.2" height="490.2" rx="104" stroke="#EBEBEB" stroke-width="2"/></svg></a>
+<a class="zenn-link social-icon-link" data-external-service="zenn" href="https://zenn.dev/atopos" aria-label="Zenn" title="Zenn"><svg width="18" height="18" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0.704257 63.3904H13.9954C14.6991 63.3904 15.3245 62.9994 15.7154 62.4522L52.3052 2.32928C52.7743 1.54745 52.227 0.609253 51.2888 0.609253H38.7013C38.0758 0.609253 37.5286 0.921986 37.2158 1.46927L0.0787912 62.2958C-0.155759 62.7649 0.156975 63.3904 0.704257 63.3904Z"/><path d="M46.5188 62.4527L63.7972 34.6976C64.3445 33.8376 63.7191 32.743 62.7027 32.743H50.1934C49.7243 32.743 49.2552 32.9776 49.0206 33.3685L31.273 61.749C30.8039 62.4527 31.3512 63.3909 32.2112 63.3909H44.9551C45.5806 63.3909 46.206 63.0781 46.5188 62.4527Z"/></svg></a>
+</div>
+          </nav>
+          <div class="menu-overview">
+            <div class="menu-intro">
+              <h2>Lateral Thinking Machines</h2>
+              <p>We’re building the foundations for people and AI agents to carry useful knowledge forward.</p>
+            </div>
+            <a class="menu-feature" href="/overview/">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg>
+              <div><p class="menu-feature-eyebrow">AtoposDB</p><h3>Experience becomes expertise.</h3><p>Preserve the evidence, decisions, and corrections behind persistent agent work.</p><span class="menu-feature-link">Read the technical overview</span></div>
+            </a>
+          </div>
+        </div>
+      </details>
+      <details class="header-disclosure language-disclosure" data-header-panel="languages" name="header-panels">
+        <summary class="header-pill language-trigger" data-panel-trigger aria-controls="language-options">
+          <svg class="globe-icon" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M4.5 7.5h15M4.5 16.5h15"/></svg>
+          <svg class="menu-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          <span class="visually-hidden" data-trigger-label data-open-label="Choose language" data-close-label="Close language selector">Choose language</span>
+        </summary>
+        <section class="header-panel language-panel" id="language-options" data-panel-content aria-labelledby="language-title">
+          <h2 id="language-title">Choose your language</h2>
+          <p class="language-intro">Explore our main site in your language. Research articles retain their original language.</p>
+          <ul class="language-grid"><li><a href="/" lang="en" hreflang="en"><span class="language-name">English</span><span class="language-detail" lang="en">International</span></a></li>
+            <li><a href="/ja/" lang="ja" hreflang="ja"><span class="language-name">日本語</span><span class="language-detail" lang="en">Japanese</span></a></li>
+            <li><a href="/zh-hans/" lang="zh-Hans" hreflang="zh-Hans"><span class="language-name">简体中文</span><span class="language-detail" lang="en">Simplified Chinese</span></a></li>
+            <li><a href="/ko/" lang="ko" hreflang="ko"><span class="language-name">한국어</span><span class="language-detail" lang="en">Korean</span></a></li>
+            <li><a href="/es/" lang="es" hreflang="es"><span class="language-name">Español</span><span class="language-detail" lang="en">Spanish</span></a></li>
+            <li><a href="/fr/" lang="fr" hreflang="fr"><span class="language-name">Français</span><span class="language-detail" lang="en">French</span></a></li>
+            <li><a href="/de/" lang="de" hreflang="de"><span class="language-name">Deutsch</span><span class="language-detail" lang="en">German</span></a></li>
+            <li><a href="/pt-br/" lang="pt-BR" hreflang="pt-BR"><span class="language-name">Português</span><span class="language-detail" lang="pt-BR">Brasil</span></a></li></ul>
+        </section>
+      </details>
+    </header>
+
+  <main id="main" class="wrap research-content">
+    <nav class="breadcrumb" aria-label="パンくずリスト"><a href="/research/" hreflang="en">Research</a><span aria-hidden="true">/</span><span>検証と根拠</span></nav>
+    <header class="article-header">
+      <p class="eyebrow" lang="en">Engineering · JSON / Python</p>
+      <h1>JSON Schemaと自己ハッシュを通る「根拠の取り違え」を検出する</h1>
+      <p class="byline"><span lang="en">Lateral Thinking Machines</span><span aria-hidden="true">·</span><time datetime="2026-12-07T01:24:13.061+09:00">2026年12月7日</time><span aria-hidden="true">·</span><span>日本語</span></p>
+    </header>
+    <div class="article-layout">
+      <aside class="contents"><nav aria-label="目次"><p>目次</p><ol><li><a href="#section-1">Aの評価が、Bを参照してしまう</a></li><li><a href="#section-2">五つの検査は、それぞれ別の問いに答える</a></li><li><a href="#section-3">対応の検査まで到達する負例を作る</a></li><li><a href="#section-4">すべてPASSでも、実行の証明にはならない</a></li><li><a href="#section-5">手元で再現する</a></li><li><a href="#section-6">自分の検証器に持ち帰るなら</a></li></ol></nav></aside>
+      <article class="prose evidence-article">
+<p>資料Aについて作った評価に、資料Bへの参照が付いている。</p>
+<p>この状態で評価の自己ハッシュを計算し直すと、JSON Schemaの検証も、ハッシュの照合も成功する場合があります。Bが実在し、その参照ダイジェストまで一致していても、Aについての評価をBに結び付けた取り違えは残ります。</p>
+<p>この記事では、架空の検品データを使い、この不一致をPythonで再現します。追加する条件は、<strong>評価に記録された入力ダイジェストと、参照先の根拠のダイジェストが一致すること</strong>です。</p>
+<p>持ち帰りは、関係を検査するコードと、その検査まで到達する負例の作り方です。検査範囲は保存された記録同士の対応に限ります。実際に何が入力され、どう判断されたかの証明は含みません。</p>
+<h2 id="section-1">Aの評価が、Bを参照してしまう</h2>
+<p>工作教室で紙のしおりを検品する、という架空の場面にします。IDも観察内容も説明用に作ったものです。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="比較表 1"><table>
+<thead>
+<tr>
+<th scope="col">根拠</th>
+<th scope="col">ID</th>
+<th scope="col">対象</th>
+<th scope="col">観察</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td><code>packet-lark</code></td>
+<td>赤いしおり</td>
+<td><code>flat</code>：平ら</td>
+</tr>
+<tr>
+<td>B</td>
+<td><code>packet-wren</code></td>
+<td>青いしおり</td>
+<td><code>bent</code>：折れ曲がっている</td>
+</tr>
+</tbody></table></div>
+<p>デモの判定関数は、<code>flat</code>なら<code>keep</code>、それ以外なら<code>hold</code>を返します。Aから作る評価には、参照先を示す<code>evidence_ref</code>、入力のダイジェストを記録する<code>input_digest</code>、判定結果の<code>verdict</code>を保存します。</p>
+<p>取り違えの例では、<code>evidence_ref</code>をBへの正しい参照に差し替え、評価の自己ハッシュも計算し直します。<code>input_digest</code>と<code>verdict</code>はAのままです。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="比較表 2"><table>
+<thead>
+<tr>
+<th scope="col">評価の項目</th>
+<th scope="col">正常系：<code>matched</code></th>
+<th scope="col">取り違え：<code>wrong_packet</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>evidence_ref</code></td>
+<td>AのIDと<code>H(A)</code></td>
+<td>BのIDと<code>H(B)</code></td>
+</tr>
+<tr>
+<td><code>input_digest</code></td>
+<td><code>H(A)</code></td>
+<td><code>H(A)</code></td>
+</tr>
+<tr>
+<td><code>verdict</code></td>
+<td><code>keep</code></td>
+<td><code>keep</code></td>
+</tr>
+<tr>
+<td>評価の自己ハッシュ</td>
+<td>現在の内容と一致</td>
+<td>差し替え後に再計算し、一致</td>
+</tr>
+<tr>
+<td>入力と参照先の対応</td>
+<td>一致</td>
+<td><strong>不一致</strong></td>
+</tr>
+</tbody></table></div>
+<p><code>H(A)</code>と<code>H(B)</code>は説明用の記号です。実際のコードではSHA-256のダイジェストを使います。</p>
+<figure><img src="https://lateralthinkingmachines.ai/assets/publications/json-hash-evidence-binding/article.png" alt="根拠Aの入力ダイジェストH(A)を記録した評価が、根拠BとH(B)を参照しています。評価の自己ハッシュは再計算済みで、構造とハッシュの検査は通りますが、入力と参照先の対応は不一致として拒否されます。" loading="lazy" decoding="async"><figcaption>架空の検品データによる対応検査の例です。記録の一致は、実際の評価実行や判定の正しさを証明しません。</figcaption></figure>
+<p>壊れたJSON、存在しない参照先、計算の合わない自己ハッシュはありません。残っている誤りは、<strong>Bを参照しているのに、評価入力としてAを記録していること</strong>です。</p>
+<h2 id="section-2">五つの検査は、それぞれ別の問いに答える</h2>
+<p>デモでは、次の順序で検査します。途中で失敗した場合、後続の検査は実行しません。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="比較表 3"><table>
+<thead>
+<tr>
+<th scope="col">段階</th>
+<th scope="col">確かめること</th>
+<th scope="col">この検査だけでは分からないこと</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>parse</code>：構文</td>
+<td>JSONとして読めるか。重複キーなど、本例で拒否する入力を含まないか</td>
+<td>必須項目や型が合うか</td>
+</tr>
+<tr>
+<td><code>schema</code>：構造・値</td>
+<td>定義した型、必須項目、値の制約を満たすか</td>
+<td>別レコードとの対応が合うか</td>
+</tr>
+<tr>
+<td><code>self_hash</code>：自己ハッシュ</td>
+<td>各レコードの現在の内容と、添付されたダイジェストが一致するか</td>
+<td>作成者や内容の正しさ</td>
+</tr>
+<tr>
+<td><code>reference</code>：参照</td>
+<td>根拠のIDが一意で、参照先が存在し、参照ダイジェストも一致するか</td>
+<td>評価に記録された入力が、その参照先と一致するか</td>
+</tr>
+<tr>
+<td><code>binding</code>：入力との対応</td>
+<td><code>input_digest</code>が、解決した参照先のダイジェストと一致するか</td>
+<td>実際にその入力で評価したか</td>
+</tr>
+</tbody></table></div>
+<p>JSON Schemaの<code>properties</code>、<code>required</code>、<code>additionalProperties</code>などは、オブジェクトに必要な条件を定義するためのものです。<a href="https://json-schema.org/understanding-json-schema/reference/object">公式リファレンス</a>で役割を確認できます。許容する値や条件もスキーマに書けるので、「スキーマでは意味を何も検査できない」という話ではありません。</p>
+<p>今回のスキーマには、別レコードを探して入力ダイジェストを照合する処理がありません。その関係をアプリケーション側で明示します。ここで使う<code>evidence_ref</code>はデータ内の参照フィールドであり、<a href="https://json-schema.org/understanding-json-schema/structuring#dollarref">スキーマを参照するJSON Schemaの<code>$ref</code></a>とは別のものです。</p>
+<p>自己ハッシュは、レコードの最上位にある<code>self_digest</code>だけを除いてSHA-256を計算します。入れ子の参照や入力ダイジェストは計算対象です。Pythonの<a href="https://docs.python.org/3.12/library/hashlib.html"><code>hashlib</code></a>でバイト列から計算します。</p>
+<h2 id="section-3">対応の検査まで到達する負例を作る</h2>
+<p>参照先の存在とダイジェストを照合した後に、次の条件を確かめます。</p>
+<pre tabindex="0"><code class="language-python">assessment[&quot;input_digest&quot;] == target[&quot;self_digest&quot;]
+</code></pre>
+<p>ただし、この一行を追加するだけでは、検査が期待どおり働くかは分かりません。負例が手前の検査で止まると、この比較は実行されないためです。</p>
+<p>たとえば参照先だけを変更し、評価の自己ハッシュを直し忘れると、<code>self_hash</code>で止まります。参照のIDだけBにしてダイジェストをAのままにすれば、<code>reference</code>で止まります。</p>
+<p><code>wrong_packet</code>では、BのIDとダイジェストを組にして設定し、評価の自己ハッシュも作り直します。<strong>検査したい対応関係だけを不一致にし、手前の検査条件をすべて満たす</strong>のが要点です。</p>
+<p>2026年12月7日、Python 3.12.16、<code>jsonschema</code> 4.26.0、Linuxで実行し、次の結果を確認しました。掲載コードと実行用ファイルも一致しています。</p>
+<pre tabindex="0"><code class="language-text">case               parse      schema     self_hash  reference  binding
+bad_json           FAIL       SKIP       SKIP       SKIP       SKIP
+matched            PASS       PASS       PASS       PASS       PASS
+bad_schema         PASS       FAIL       SKIP       SKIP       SKIP
+bad_self_hash      PASS       PASS       FAIL       SKIP       SKIP
+bad_reference      PASS       PASS       PASS       FAIL       SKIP
+wrong_packet       PASS       PASS       PASS       PASS       FAIL
+rewritten_claim    PASS       PASS       PASS       PASS       PASS
+All 7 expected outcomes matched.
+</code></pre>
+<p><code>wrong_packet</code>は前の四段階が<code>PASS</code>で、<code>binding</code>だけが<code>FAIL</code>です。入力として記録されたAと、参照先Bの食い違いを検出できました。</p>
+<p><code>SKIP</code>は、先の検査で止まったため未実行という意味です。末尾の行は、7ケースがそれぞれの期待結果と一致したことを示しています。すべての入力を受理したという意味ではありません。</p>
+<h2 id="section-4">すべてPASSでも、実行の証明にはならない</h2>
+<p>最後の<code>rewritten_claim</code>は、検査の限界を確認するためのケースです。<code>wrong_packet</code>からさらに<code>input_digest</code>をBの値へ書き換え、自己ハッシュも再計算します。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="比較表 4"><table>
+<thead>
+<tr>
+<th scope="col">項目</th>
+<th scope="col"><code>wrong_packet</code></th>
+<th scope="col"><code>rewritten_claim</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>参照先</td>
+<td>B</td>
+<td>B</td>
+</tr>
+<tr>
+<td>記録した入力</td>
+<td>A</td>
+<td>Bへ書き換え</td>
+</tr>
+<tr>
+<td>判定結果</td>
+<td>Aから作った<code>keep</code></td>
+<td><code>keep</code>のまま</td>
+</tr>
+<tr>
+<td><code>binding</code></td>
+<td><code>FAIL</code></td>
+<td><code>PASS</code></td>
+</tr>
+</tbody></table></div>
+<p><code>rewritten_claim</code>はすべての検査を通ります。検査器は保存された入力の記載と参照先を照合しているだけで、検品処理を再実行したり、<code>verdict</code>が観察内容から導かれるかを確かめたりしていないためです。</p>
+<p>内容とハッシュの両方を編集できる相手に対して、自己ハッシュだけで作成者の真正性を保証することもできません。</p>
+<p>実際の評価入力との対応を扱うなら、入力を渡す側で対象を固定し、その記録を誰が作成・変更できるかも設計する必要があります。AIに結果JSONと入力ダイジェストを書かせるだけでは、その入力が実際に渡された証明にはなりません。このデモはモデル呼び出しを一度も行いません。</p>
+<h2 id="section-5">手元で再現する</h2>
+<p><a href="https://lateralthinkingmachines.ai/assets/publications/json-hash-evidence-binding/evidence-binding-demo.zip">コード・7件の入力・スキーマ・実行記録をまとめたZIP</a>を公開しています。下の完全なコードだけを<code>demo.py</code>として保存しても、7ケースを実行できます。</p>
+<p>依存ライブラリを新しく用意する場合のコマンド例です。macOS/Linuxを想定しています。</p>
+<pre tabindex="0"><code class="language-bash">python3 -m venv .venv
+.venv/bin/python -m pip install &quot;jsonschema==4.26.0&quot;
+.venv/bin/python demo.py
+</code></pre>
+<p>今回の検証では、同バージョンがインストール済みの環境で実行しました。新規インストール手順自体の実行記録は含みません。ZIP内の入力を一件ずつ検査するときは、展開したディレクトリで次のように実行します。</p>
+<pre tabindex="0"><code class="language-bash">.venv/bin/python demo.py fixtures/matched.json
+.venv/bin/python demo.py fixtures/wrong_packet.json
+.venv/bin/python demo.py fixtures/rewritten_claim.json
+</code></pre>
+<p>終了コードは順に<code>0</code>、<code>1</code>、<code>0</code>です。<code>wrong_packet</code>の<code>1</code>は意図した拒否です。引数なしの実行は各ケースの期待結果との一致を検査し、一致すれば<code>0</code>を返します。</p>
+<h3>直列化の範囲</h3>
+<p>ハッシュ用の直列化は、このデモ専用です。ASCII文字列、配列、文字列キーのオブジェクトに対象を限定し、キーの順序と区切り文字を固定してUTF-8にします。数値、真偽値、<code>null</code>は対象外です。重複キーや<code>NaN</code>などは読み込み時に拒否します。</p>
+<p>Pythonの<a href="https://docs.python.org/3.12/library/json.html"><code>sort_keys</code>と<code>separators</code></a>を指定するだけで、任意のJSONについて<a href="https://www.rfc-editor.org/rfc/rfc8785.html">RFC 8785のJCS</a>への適合が保証されるわけではありません。本例をJCSの実装や適合試験として扱わないでください。</p>
+<p>スキーマ自体は<code>Draft202012Validator.check_schema</code>で確認し、各データは<code>is_valid</code>で検証します。APIは<a href="https://python-jsonschema.readthedocs.io/en/stable/validate/">python-jsonschemaの公式ドキュメント</a>に沿っています。</p>
+<details class="code-details"><summary>完全なコード：demo.py</summary>
+<pre tabindex="0"><code class="language-python">&quot;&quot;&quot;Public teaching example: record consistency, not authenticity or model proof.&quot;&quot;&quot;
+import hashlib
+import json
+import sys
+from copy import deepcopy
+from pathlib import Path
+
+from jsonschema import Draft202012Validator
+
+
+def obj(**properties):
+    return {&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: properties,
+            &quot;required&quot;: list(properties), &quot;additionalProperties&quot;: False}
+
+
+TEXT = {&quot;type&quot;: &quot;string&quot;, &quot;pattern&quot;: &quot;^[ -~]+$&quot;}
+HEX = {&quot;type&quot;: &quot;string&quot;, &quot;pattern&quot;: &quot;^[0-9a-f]{64}$&quot;,
+       &quot;minLength&quot;: 64, &quot;maxLength&quot;: 64}
+PACKET = obj(id=TEXT, item=TEXT, finding={&quot;enum&quot;: [&quot;flat&quot;, &quot;bent&quot;]},
+             self_digest=HEX)
+ASSESSMENT = obj(id=TEXT, evidence_ref=obj(id=TEXT, digest=HEX),
+                 input_digest=HEX, verdict={&quot;enum&quot;: [&quot;keep&quot;, &quot;hold&quot;]},
+                 self_digest=HEX)
+SCHEMA = {&quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+          **obj(packets={&quot;type&quot;: &quot;array&quot;, &quot;items&quot;: PACKET, &quot;minItems&quot;: 1},
+                assessment=ASSESSMENT)}
+Draft202012Validator.check_schema(SCHEMA)
+VALIDATOR = Draft202012Validator(SCHEMA)
+STAGES = (&quot;parse&quot;, &quot;schema&quot;, &quot;self_hash&quot;, &quot;reference&quot;, &quot;binding&quot;)
+
+
+def bounded_bytes(value):
+    # This demo accepts only objects, arrays, and ASCII strings; no numbers.
+    def check(v):
+        if type(v) is str and v.isascii():
+            return
+        if type(v) is list:
+            for x in v:
+                check(x)
+            return
+        if type(v) is dict:
+            for k, x in v.items():
+                check(k)
+                check(x)
+            return
+        raise ValueError(&quot;outside demo serialization domain&quot;)
+    check(value)
+    return json.dumps(value, sort_keys=True, separators=(&quot;,&quot;, &quot;:&quot;),
+                      ensure_ascii=True, allow_nan=False).encode(&quot;utf-8&quot;)
+
+
+def digest(record):
+    body = {k: v for k, v in record.items() if k != &quot;self_digest&quot;}
+    return hashlib.sha256(bounded_bytes(body)).hexdigest()
+
+
+def seal(record):
+    return {**record, &quot;self_digest&quot;: digest(record)}
+
+
+def ref(packet):
+    return {&quot;id&quot;: packet[&quot;id&quot;], &quot;digest&quot;: packet[&quot;self_digest&quot;]}
+
+
+def inspect(packet):
+    return seal({&quot;id&quot;: &quot;review-one&quot;, &quot;evidence_ref&quot;: ref(packet),
+                 &quot;input_digest&quot;: packet[&quot;self_digest&quot;],
+                 &quot;verdict&quot;: &quot;keep&quot; if packet[&quot;finding&quot;] == &quot;flat&quot; else &quot;hold&quot;})
+
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(&quot;duplicate JSON key&quot;)
+        result[key] = value
+    return result
+
+
+def reject_constant(value):
+    raise ValueError(&quot;non-JSON number: &quot; + value)
+
+
+def validate(raw):
+    status = dict.fromkeys(STAGES, &quot;SKIP&quot;)
+    try:
+        bundle = json.loads(raw, object_pairs_hook=unique_object,
+                            parse_constant=reject_constant)
+    except ValueError:
+        status[&quot;parse&quot;] = &quot;FAIL&quot;
+        return status
+    status[&quot;parse&quot;] = &quot;PASS&quot;
+    if not VALIDATOR.is_valid(bundle):
+        status[&quot;schema&quot;] = &quot;FAIL&quot;
+        return status
+    status[&quot;schema&quot;] = &quot;PASS&quot;
+    packets, assessment = bundle[&quot;packets&quot;], bundle[&quot;assessment&quot;]
+    if not all(r[&quot;self_digest&quot;] == digest(r) for r in [*packets, assessment]):
+        status[&quot;self_hash&quot;] = &quot;FAIL&quot;
+        return status
+    status[&quot;self_hash&quot;] = &quot;PASS&quot;
+    index = {p[&quot;id&quot;]: p for p in packets}
+    target = index.get(assessment[&quot;evidence_ref&quot;][&quot;id&quot;])
+    if (len(index) != len(packets) or target is None
+            or assessment[&quot;evidence_ref&quot;][&quot;digest&quot;] != target[&quot;self_digest&quot;]):
+        status[&quot;reference&quot;] = &quot;FAIL&quot;
+        return status
+    status[&quot;reference&quot;] = &quot;PASS&quot;
+    status[&quot;binding&quot;] = (&quot;PASS&quot; if assessment[&quot;input_digest&quot;]
+                         == target[&quot;self_digest&quot;] else &quot;FAIL&quot;)
+    return status
+
+
+def cases():
+    a = seal({&quot;id&quot;: &quot;packet-lark&quot;, &quot;item&quot;: &quot;red-bookmark&quot;, &quot;finding&quot;: &quot;flat&quot;})
+    b = seal({&quot;id&quot;: &quot;packet-wren&quot;, &quot;item&quot;: &quot;blue-bookmark&quot;, &quot;finding&quot;: &quot;bent&quot;})
+    good = {&quot;packets&quot;: [a, b], &quot;assessment&quot;: inspect(a)}
+    wrong = deepcopy(good)
+    wrong[&quot;assessment&quot;][&quot;evidence_ref&quot;] = ref(b)
+    wrong[&quot;assessment&quot;] = seal(wrong[&quot;assessment&quot;])
+    tampered = deepcopy(good)
+    tampered[&quot;assessment&quot;][&quot;verdict&quot;] = &quot;hold&quot;  # No new self-hash.
+    missing = deepcopy(good)
+    del missing[&quot;assessment&quot;][&quot;verdict&quot;]
+    missing[&quot;assessment&quot;] = seal(missing[&quot;assessment&quot;])
+    bad_ref = deepcopy(good)
+    bad_ref[&quot;assessment&quot;][&quot;evidence_ref&quot;][&quot;id&quot;] = b[&quot;id&quot;]
+    bad_ref[&quot;assessment&quot;] = seal(bad_ref[&quot;assessment&quot;])
+    rewritten = deepcopy(wrong)
+    rewritten[&quot;assessment&quot;][&quot;input_digest&quot;] = b[&quot;self_digest&quot;]
+    rewritten[&quot;assessment&quot;] = seal(rewritten[&quot;assessment&quot;])
+    fixtures = {&quot;matched&quot;: good, &quot;bad_schema&quot;: missing,
+                &quot;bad_self_hash&quot;: tampered, &quot;bad_reference&quot;: bad_ref,
+                &quot;wrong_packet&quot;: wrong, &quot;rewritten_claim&quot;: rewritten}
+    return {&quot;bad_json&quot;: &quot;{&quot;, **{k: json.dumps(v) for k, v in fixtures.items()}}
+
+
+EXPECTED = {
+    &quot;bad_json&quot;: (&quot;FAIL&quot;, &quot;SKIP&quot;, &quot;SKIP&quot;, &quot;SKIP&quot;, &quot;SKIP&quot;),
+    &quot;matched&quot;: (&quot;PASS&quot;, &quot;PASS&quot;, &quot;PASS&quot;, &quot;PASS&quot;, &quot;PASS&quot;),
+    &quot;bad_schema&quot;: (&quot;PASS&quot;, &quot;FAIL&quot;, &quot;SKIP&quot;, &quot;SKIP&quot;, &quot;SKIP&quot;),
+    &quot;bad_self_hash&quot;: (&quot;PASS&quot;, &quot;PASS&quot;, &quot;FAIL&quot;, &quot;SKIP&quot;, &quot;SKIP&quot;),
+    &quot;bad_reference&quot;: (&quot;PASS&quot;, &quot;PASS&quot;, &quot;PASS&quot;, &quot;FAIL&quot;, &quot;SKIP&quot;),
+    &quot;wrong_packet&quot;: (&quot;PASS&quot;, &quot;PASS&quot;, &quot;PASS&quot;, &quot;PASS&quot;, &quot;FAIL&quot;),
+    &quot;rewritten_claim&quot;: (&quot;PASS&quot;, &quot;PASS&quot;, &quot;PASS&quot;, &quot;PASS&quot;, &quot;PASS&quot;),
+}
+
+
+def main():
+    if len(sys.argv) == 2:
+        result = validate(Path(sys.argv[1]).read_text(encoding=&quot;utf-8&quot;))
+        print(json.dumps(result, indent=2))
+        return 0 if all(v == &quot;PASS&quot; for v in result.values()) else 1
+    print(f&quot;{&#39;case&#39;:&lt;18} &quot; + &quot; &quot;.join(f&quot;{s:&lt;10}&quot; for s in STAGES).rstrip())
+    for name, raw in cases().items():
+        observed = tuple(validate(raw).values())
+        if observed != EXPECTED[name]:
+            raise AssertionError((name, observed, EXPECTED[name]))
+        print(f&quot;{name:&lt;18} &quot; + &quot; &quot;.join(f&quot;{s:&lt;10}&quot; for s in observed).rstrip())
+    print(f&quot;All {len(EXPECTED)} expected outcomes matched.&quot;)
+    return 0
+
+
+if __name__ == &quot;__main__&quot;:
+    raise SystemExit(main())
+</code></pre>
+</details>
+
+
+<h2 id="section-6">自分の検証器に持ち帰るなら</h2>
+<p>まず、満たすべき関係を文章にします。本例なら「評価に記録した入力ダイジェストは、参照を解決して得た根拠のダイジェストと一致する」です。その文章に対応する正常系と、手前の検査を通る負例を用意します。</p>
+<p>次に、記録を整合するように書き換えたケースも確かめます。受理される場合は、そこから何を主張できないのかを明記します。本例の<code>rewritten_claim</code>がその役割を持ちます。</p>
+<p>参照解決の前提も必要です。本例はひとつの束の中で根拠のIDが一意であることを確認し、読み込んだメモリ上のデータだけを検査します。外部ストレージを使う場合は、対象の種類、版、名前空間など、取り違えを避ける識別を定める必要があります。検査後の差し替え、権限、署名、入力サイズや再帰深さの制限は本例の対象外です。</p>
+<p>入力をひとつの変更不能なオブジェクトとして渡し、その場で判定まで終える処理なら、参照と入力識別を二重に持たせる必要がない場合もあります。評価を保存し、後から別の処理が参照し直す構成で、どの関係が崩れうるかを考えると適用箇所を選べます。</p>
+<p>「検証済み」と記録するときに、<strong>何の検査に合格したのか</strong>も残す。構造、自己ハッシュ、参照、入力との対応を分けておけば、確認できた範囲と、まだ確認していない範囲を読み取れます。</p>
+<hr>
+<p>関連する記事：<a href="https://zenn.dev/atopos/articles/ai-memory-history-evaluation">AIメモリの「履歴対応」をどう比較するか：5つの質問と公開ドキュメントの読み方</a>。今回は、その検証例を作るときに必要な「関係を検査する負例」の設計を、独立した小さなコードで扱いました。</p>
+
+      </article>
+    </div>
+  </main>
+  <footer lang="en" class="site-footer wrap">
+      <a class="footer-brand" href="#top" aria-label="Lateral Thinking Machines, back to top"><img class="footer-logo" src="/assets/ltm-logo-monochrome.svg" width="155" height="58" alt=""></a>
+      <p>© 2026 Lateral Thinking Machines</p>
+      <a href="/overview/">Technical overview</a>
+      <a href="/research/" hreflang="en">AI Memory research</a>
+      <a href="/insights/" hreflang="en">Insights</a>
+      <div class="footer-social" data-social-links="footer">
+<a class="github-link social-labeled-link" data-external-service="github" href="https://github.com/LateralThinkingMachine" aria-label="GitHub" title="GitHub"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg><span>GitHub</span></a>
+<a class="medium-link social-labeled-link" data-external-service="medium" href="https://lateralthinkingmachines.medium.com/" aria-label="Medium" title="Medium"><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><use href="/assets/medium-mark.svg#mark"/></svg><span>Medium</span></a>
+<a class="x-link social-labeled-link" data-external-service="x" href="https://x.com/atoposdb" aria-label="Follow Lateral Thinking Machines on X" title="Follow Lateral Thinking Machines on X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg><span>X</span></a>
+<a class="note-link social-labeled-link" data-external-service="note" href="https://note.com/atoposdb" aria-label="note" title="note"><svg width="32" height="32" viewBox="0 0 493 493" fill="none" aria-hidden="true" focusable="false"><rect x="1" y="1" width="490.2" height="490.2" rx="104" fill="white"/><path d="M139.2 141.7C180.4 141.7 236.8 139.6 277.3 140.7C331.6 142.1 352.1 165.8 352.8 224.2C353.5 257.3 352.8 351.9 352.8 351.9H294C294 269.1 294.3 255.4 294 229.3C293.3 206.3 286.8 195.4 269.1 193.3C250.4 191.2 198 193 198 193V352H139.2V141.7Z" fill="#040000"/><rect x="1" y="1" width="490.2" height="490.2" rx="104" stroke="#EBEBEB" stroke-width="2"/></svg><span>note</span></a>
+<a class="zenn-link social-labeled-link" data-external-service="zenn" href="https://zenn.dev/atopos" aria-label="Zenn" title="Zenn"><svg width="18" height="18" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0.704257 63.3904H13.9954C14.6991 63.3904 15.3245 62.9994 15.7154 62.4522L52.3052 2.32928C52.7743 1.54745 52.227 0.609253 51.2888 0.609253H38.7013C38.0758 0.609253 37.5286 0.921986 37.2158 1.46927L0.0787912 62.2958C-0.155759 62.7649 0.156975 63.3904 0.704257 63.3904Z"/><path d="M46.5188 62.4527L63.7972 34.6976C64.3445 33.8376 63.7191 32.743 62.7027 32.743H50.1934C49.7243 32.743 49.2552 32.9776 49.0206 33.3685L31.273 61.749C30.8039 62.4527 31.3512 63.3909 32.2112 63.3909H44.9551C45.5806 63.3909 46.206 63.0781 46.5188 62.4527Z"/></svg><span>Zenn</span></a>
+</div>
+    </footer>
+</body>
+</html>

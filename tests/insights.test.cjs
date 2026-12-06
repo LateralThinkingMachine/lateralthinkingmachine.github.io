@@ -49,7 +49,9 @@ test('edition identity handles Medium aliases, chronological offsets, and langua
   const alias = { ...first, url: 'https://lateralthinkingmachines.medium.com/same-story-adcb12345678' };
   const second = { ...external.find(e => e.platform === 'x'), url: 'https://x.com/AtoposDB/status/1',
     title: 'Conversation', publishedAt: '2026-12-04T18:00:00Z', lang: 'und' };
-  const rows = registry(research, [first, alias, second]);
+  // Keep this ordering fixture independent of new real publications.
+  const earlierResearch = research.replace(/datetime="[^"]+"/g, 'datetime="2026-11-29"');
+  const rows = registry(earlierResearch, [first, alias, second]);
   assert.equal(rows.filter(e => e.platform === 'medium').length, 1);
   assert.equal(rows[0].url, second.url);
   assert.equal(rows[1].lang, 'fr-CA');
@@ -61,6 +63,22 @@ test('edition identity handles Medium aliases, chronological offsets, and langua
   assert.ok(preview.includes('Canadian French'));
   assert.ok(preview.includes('Language unspecified'));
   assert.ok(!preview.includes('hreflang="und"'));
+});
+
+test('first-party Japanese engineering articles retain language, format and stable work identity', async () => {
+  const { registry, renderLatest } = await hub;
+  const rows = registry(research, external);
+  const article = rows.find(entry => entry.url === '/research/json-hash-evidence-binding/');
+  assert.ok(article);
+  assert.equal(article.lang, 'ja');
+  assert.equal(article.type, 'Engineering');
+  assert.equal(article.work, 'json-hash-evidence-binding');
+  const original = rows.find(entry => entry.url === '/research/controlled-recall-memory-policy/');
+  assert.equal(original.lang, 'en');
+  assert.equal(original.type, 'Research');
+  const preview = renderLatest([article]);
+  assert.match(preview, /hreflang="ja"/);
+  assert.match(preview, /Japanese/);
 });
 
 test('invalid records fail the build and feed text is always rendered as text', async () => {

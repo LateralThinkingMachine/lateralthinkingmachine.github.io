@@ -61,7 +61,7 @@ const memoryResearch = new Map([
 
 function researchEntries(html) {
   const rows = [];
-  for (const [, card] of html.matchAll(/<article class="research-card"[^>]*>([\s\S]*?)<\/article>/g)) {
+  for (const [, attributes, card] of html.matchAll(/<article class="research-card"([^>]*)>([\s\S]*?)<\/article>/g)) {
     const url = textFromCard(card, /<a class="research-card-link" href="([^"]+)"/);
     const work = url.split('/').filter(Boolean).at(-1);
     const topic = textFromCard(card, /<p class="research-card-topic">([^<]+)<\/p>/);
@@ -69,7 +69,8 @@ function researchEntries(html) {
     rows.push({
       platform: 'research', url, work, topics,
       collection: memoryResearch.has(work) ? 'ai-memory' : '',
-      lang: 'en', type: 'Research',
+      lang: attributes.match(/\bdata-language="([^"]+)"/)?.[1] || 'en',
+      type: attributes.match(/\bdata-type="([^"]+)"/)?.[1] || 'Research',
       title: textFromCard(card, /<h3[^>]*>([^<]+)<\/h3>/),
       description: textFromCard(card, /<p class="research-card-description">([^<]+)<\/p>/),
       publishedAt: textFromCard(card, /<time datetime="([^"]+)"/),
@@ -225,7 +226,7 @@ export function renderInsights(rows, research) {
     .replace(/<body[^>]*>/, '<body id="top" class="insights-page">')
     .replace('href="/research/" hreflang="en" aria-current="page"', 'href="/research/" hreflang="en"')
     .replace('href="/insights/" hreflang="en"', 'href="/insights/" hreflang="en" aria-current="page"')
-    .replace('Research is available in English.', 'The Insights interface is in English. Each publication retains its original language.')
+    .replace(/Research is available in English\.|Research articles retain their original language\./, 'The Insights interface is in English. Each publication retains its original language.')
     .replace(' aria-current="true"', '').replace('<span class="language-current" lang="en">Current language</span>', '');
   const footer = addNav(research.slice(research.indexOf('<footer class="site-footer')).trimEnd())
     .replace('href="/insights/" hreflang="en"', 'href="/insights/" hreflang="en" aria-current="page"');

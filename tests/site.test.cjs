@@ -23,7 +23,7 @@ const locales = [
 const read = relative => fs.readFileSync(path.join(root, relative), "utf8");
 const page = locale => read(`${locale.route.slice(1)}index.html`);
 const routes = locales.flatMap(locale => [locale, { ...locale, route: locale.route + "overview/", overview: true }]);
-const standalonePages = ["research/index.html", "research/ai-memory-landscape/index.html", "research/controlled-recall-memory-policy/index.html", "research/ai-memory-economics/index.html", "insights/index.html", "404.html"];
+const standalonePages = ["research/index.html", "research/ai-memory-landscape/index.html", "research/controlled-recall-memory-policy/index.html", "research/ai-memory-economics/index.html", "research/json-hash-evidence-binding/index.html", "insights/index.html", "404.html"];
 const copy = locale => JSON.parse(read(`locales/${locale.tag}.json`));
 const decode = value => value.replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos);/gi, (_, entity) => {
   if (entity.startsWith("#x")) return String.fromCodePoint(parseInt(entity.slice(2), 16));
@@ -138,10 +138,10 @@ test("each language has self-canonical metadata and a complete reciprocal altern
   }
 });
 
-test("the sitemap lists translated routes and the English research routes without false alternates", () => {
+test("the sitemap lists translated routes and the research routes without false alternates", () => {
   const sitemap = read("sitemap.xml");
   const entries = elements(sitemap, "url");
-  const researchUrls = ["/research/", "/research/ai-memory-landscape/", "/research/controlled-recall-memory-policy/", "/research/ai-memory-economics/", "/insights/"].map(route => origin + route);
+  const researchUrls = ["/research/", "/research/ai-memory-landscape/", "/research/controlled-recall-memory-policy/", "/research/ai-memory-economics/", "/research/json-hash-evidence-binding/", "/insights/"].map(route => origin + route);
   assert.equal(entries.length, routes.length + researchUrls.length);
   assert.deepEqual(entries.map(entry => text(elements(entry.body, "loc")[0].body)).sort(), [...routes.map(locale => origin + locale.route), ...researchUrls].sort());
   for (const entry of entries) {

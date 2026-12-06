@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1200" viewBox="0 0 1800 1200">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9" fill="#7B8389"/></marker></defs>
+<rect width="1800" height="1200" fill="#FCFBF8"/>
+<text x="90" y="76" font-family="Noto Sans CJK JP, sans-serif" font-size="23" font-weight="600" fill="#5E666C" text-anchor="start" letter-spacing="1">検証の境界 / EVIDENCE BINDING</text>
+<text x="90" y="155" font-family="Noto Sans CJK JP, sans-serif" font-size="55" font-weight="700" fill="#1F252A" text-anchor="start">JSONとハッシュが正しくても、</text>
+<text x="90" y="232" font-family="Noto Sans CJK JP, sans-serif" font-size="55" font-weight="700" fill="#1F252A" text-anchor="start">根拠の対応は、別に確かめる。</text>
+<rect x="90" y="305" width="485" height="225" rx="20" fill="white" stroke="#D9DDDF" stroke-width="2"/>
+<text x="125" y="358" font-family="Noto Sans CJK JP, sans-serif" font-size="27" font-weight="600" fill="#B95E43" text-anchor="start">根拠A / packet-lark</text>
+<text x="125" y="410" font-family="Noto Sans CJK JP, sans-serif" font-size="29" font-weight="400" fill="#1F252A" text-anchor="start">赤いしおり · 折れなし</text>
+<text x="125" y="465" font-family="Noto Sans CJK JP, sans-serif" font-size="29" font-weight="400" fill="#1F252A" text-anchor="start">digest = H(A)</text>
+<rect x="90" y="580" width="485" height="225" rx="20" fill="white" stroke="#D9DDDF" stroke-width="2"/>
+<text x="125" y="635" font-family="Noto Sans CJK JP, sans-serif" font-size="27" font-weight="600" fill="#476B91" text-anchor="start">根拠B / packet-wren</text>
+<text x="125" y="688" font-family="Noto Sans CJK JP, sans-serif" font-size="29" font-weight="400" fill="#1F252A" text-anchor="start">青いしおり · 折れあり</text>
+<text x="125" y="743" font-family="Noto Sans CJK JP, sans-serif" font-size="29" font-weight="400" fill="#1F252A" text-anchor="start">digest = H(B)</text>
+<rect x="805" y="305" width="905" height="500" rx="20" fill="#F4F4F0" stroke="#D9DDDF" stroke-width="2"/>
+<text x="850" y="365" font-family="Noto Sans CJK JP, sans-serif" font-size="37" font-weight="700" fill="#1F252A" text-anchor="start">評価R</text>
+<text x="850" y="410" font-family="Noto Sans CJK JP, sans-serif" font-size="27" font-weight="400" fill="#5E666C" text-anchor="start">Aから作った評価の参照先をBに付け替える</text>
+<rect x="850" y="447" width="815" height="83" rx="12" fill="white" stroke="#D9DDDF" stroke-width="2"/>
+<text x="875" y="500" font-family="Noto Sans CJK JP, sans-serif" font-size="34" font-weight="600" fill="#B95E43" text-anchor="start">input_digest = H(A)</text>
+<rect x="850" y="550" width="815" height="83" rx="12" fill="white" stroke="#D9DDDF" stroke-width="2"/>
+<text x="875" y="603" font-family="Noto Sans CJK JP, sans-serif" font-size="34" font-weight="600" fill="#476B91" text-anchor="start">evidence_ref → B / H(B)</text>
+<text x="850" y="697" font-family="Noto Sans CJK JP, sans-serif" font-size="31" font-weight="500" fill="#1F252A" text-anchor="start">self_digest は再計算済み</text>
+<text x="850" y="755" font-family="Noto Sans CJK JP, sans-serif" font-size="26" font-weight="400" fill="#5E666C" text-anchor="start">自己ハッシュも、参照先のハッシュも通過</text>
+<line x1="575" y1="445" x2="775" y2="490" stroke="#7B8389" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="680" y="362" font-family="Noto Sans CJK JP, sans-serif" font-size="23" font-weight="500" fill="#B95E43" text-anchor="middle">記録した入力</text>
+<text x="680" y="394" font-family="Noto Sans CJK JP, sans-serif" font-size="23" font-weight="500" fill="#B95E43" text-anchor="middle">ダイジェスト</text>
+<line x1="575" y1="690" x2="775" y2="592" stroke="#7B8389" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="678" y="705" font-family="Noto Sans CJK JP, sans-serif" font-size="24" font-weight="500" fill="#476B91" text-anchor="middle">参照先</text>
+<rect x="90" y="855" width="490" height="130" rx="20" fill="white" stroke="#D9DDDF" stroke-width="2"/>
+<text x="118" y="902" font-family="Noto Sans CJK JP, sans-serif" font-size="24" font-weight="500" fill="#5E666C" text-anchor="start">JSONの構造</text>
+<text x="118" y="955" font-family="Noto Sans CJK JP, sans-serif" font-size="35" font-weight="700" fill="#417461" text-anchor="start">通過</text>
+<rect x="655" y="855" width="490" height="130" rx="20" fill="white" stroke="#D9DDDF" stroke-width="2"/>
+<text x="683" y="902" font-family="Noto Sans CJK JP, sans-serif" font-size="24" font-weight="500" fill="#5E666C" text-anchor="start">自己・参照ハッシュ</text>
+<text x="683" y="955" font-family="Noto Sans CJK JP, sans-serif" font-size="35" font-weight="700" fill="#417461" text-anchor="start">通過</text>
+<rect x="1220" y="855" width="490" height="130" rx="20" fill="white" stroke="#D9DDDF" stroke-width="2"/>
+<text x="1248" y="902" font-family="Noto Sans CJK JP, sans-serif" font-size="24" font-weight="500" fill="#5E666C" text-anchor="start">入力と参照先の対応</text>
+<text x="1248" y="955" font-family="Noto Sans CJK JP, sans-serif" font-size="35" font-weight="700" fill="#B95E43" text-anchor="start">拒否</text>
+<text x="90" y="1043" font-family="Noto Sans CJK JP, sans-serif" font-size="37" font-weight="700" fill="#B95E43" text-anchor="start">H(A) ≠ H(B)</text>
+<text x="430" y="1043" font-family="Noto Sans CJK JP, sans-serif" font-size="25" font-weight="400" fill="#5E666C" text-anchor="start">H(A)・H(B)は説明用の記号です。</text>
+<line x1="90" y1="1100" x2="1710" y2="1100" stroke="#D9DDDF" stroke-width="2"/>
+<text x="90" y="1145" font-family="Noto Sans CJK JP, sans-serif" font-size="22" font-weight="600" fill="#5E666C" text-anchor="start" letter-spacing="2">LATERAL THINKING MACHINES</text>
+<text x="1710" y="1145" font-family="Noto Sans CJK JP, sans-serif" font-size="22" font-weight="500" fill="#5E666C" text-anchor="end">合成データによる検証例</text>
+<text x="90" y="1075" font-family="Noto Sans CJK JP, sans-serif" font-size="23" font-weight="400" fill="#5E666C" text-anchor="start">記録同士の対応を検査する例です。実際の評価実行や、内容の正しさを証明するものではありません。</text>
+</svg>
